@@ -32,6 +32,16 @@ jobs:
           name: papayoo-reloaded-debug-apk
           path: app/build/outputs/apk/debug/*.apk
 
+      # Le schéma Room exporté à la compilation doit être enregistré dans le dépôt (tests de migration).
+      - name: Schéma Room enregistré
+        run: |
+          if [ -n "$(git status --porcelain app/schemas)" ]; then
+            echo "::error::Schéma Room modifié ou absent du dépôt : committer app/schemas/"
+            git status --porcelain app/schemas
+            find app/schemas -name '*.json' -exec cat {} \;
+            exit 1
+          fi
+
       - name: Unit tests
         run: ./gradlew :domain:test :app:testDebugUnitTest
 

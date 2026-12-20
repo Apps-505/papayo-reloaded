@@ -12,6 +12,7 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import kotlin.test.assertEquals
 import kotlin.test.assertIs
+import kotlin.test.assertTrue
 
 @RunWith(AndroidJUnit4::class)
 class PlayerRepositoryTest {
@@ -40,7 +41,7 @@ class PlayerRepositoryTest {
 
     @Test
     fun blankAndDuplicateNamesAreRefused() = runTest {
-        repository.addPlayer("Julie").getOrThrow()
+        assertTrue(repository.addPlayer("Julie").isSuccess)
         assertIs<PlayerNameError.Blank>(repository.addPlayer("   ").exceptionOrNull())
         assertIs<PlayerNameError.AlreadyUsed>(repository.addPlayer("JULIE").exceptionOrNull())
         assertEquals(1, repository.observePlayers().first().size)
