@@ -1,10 +1,10 @@
 import io.gitlab.arturbosch.detekt.extensions.DetektExtension
+import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
 // Fichier de build racine : déclare les plugins sans les appliquer,
 // puis applique les outils de qualité (ktlint, detekt) à tous les modules.
 plugins {
     alias(libs.plugins.android.application) apply false
-    alias(libs.plugins.kotlin.android) apply false
     alias(libs.plugins.kotlin.jvm) apply false
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.kover) apply false
@@ -13,10 +13,15 @@ plugins {
 }
 
 val detektKotlinVersion = libs.versions.detektKotlin.get()
+val ktlintVersion = libs.versions.ktlint.get()
 
 subprojects {
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
     apply(plugin = "io.gitlab.arturbosch.detekt")
+
+    extensions.configure<KtlintExtension> {
+        version.set(ktlintVersion)
+    }
 
     extensions.configure<DetektExtension> {
         buildUponDefaultConfig = true

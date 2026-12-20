@@ -1,7 +1,7 @@
 # 0003 — Règles du jeu et variantes retenues
 
 - Date : 2026-12-20
-- Statut : acceptée, avec des points à confirmer (en bas)
+- Statut : acceptée
 
 ## Règles de base
 
@@ -32,16 +32,13 @@ Un interrupteur général les désactive toutes ; réactivées, elles reprennent
 | Grand Chelem | Un joueur ramasse tous les Payoos et le Papayoo : il marque 0, chacun des autres 250. Avec Payoo 1 bonus, il garde son −10. |
 | Payoo 1 bonus | Le 1 garde sa valeur (+1) et donne en plus −10 à qui le ramasse. |
 | Pari | Facultatif, par joueur et par manche : on annonce ses points de plis. Réussi : l'annonce en négatif. Raté : pénalité égale à l'annonce, ou fixe (20 par défaut), au choix en début de partie. |
-| Écart tournant | Gauche ↔ droite : gauche, droite, gauche… (jamais en face). Rotation progressive : gauche, gauche +1, gauche +2… jusqu'au voisin de droite, puis une manche sans écart. |
+| Écart tournant | Gauche ↔ droite : gauche, droite, gauche… (jamais en face) ; en option, le cycle devient gauche, droite, manche sans écart. Rotation progressive : gauche, gauche +1, gauche +2… jusqu'au voisin de droite, puis une manche sans écart. |
 | Score exact | Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la partie continue. |
 
-## Points à confirmer
-
-Implémentés de façon provisoire ; chacun est couvert par un test qu'il suffira d'ajuster.
+## Précisions validées le 2026-12-20
 
 1. **Pari pendant un Grand Chelem** : le pari est jugé sur les points de plis réellement ramassés (0 pour les autres, 250 pour l'auteur), avant le remplacement par 0 / 250.
 2. **Pari réussi** : comparaison avec les points de plis, avant le bonus du Payoo 1.
 3. **Annonce de 0 réussie** : rapporte −0, donc rien.
-4. **Mode gauche ↔ droite** : pas de manche sans écart.
-5. **Classement avec ex æquo** : deux premiers ex æquo, puis troisième (et non deuxième).
-6. **Statistiques** : calculées sur le résultat de manche (après Grand Chelem, bonus et paris) ; « manche à 0 » = aucun point de plis ramassé ; victoires et places sur les parties terminées seulement.
+4. **Classement avec ex æquo** : deux premiers ex æquo, puis troisième (et non deuxième).
+5. **Statistiques** : calculées sur le résultat de manche (après Grand Chelem, bonus et paris) ; « manche à 0 » = aucun point de plis ramassé ; victoires et places sur les parties terminées seulement.

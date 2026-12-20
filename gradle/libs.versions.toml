@@ -3,10 +3,12 @@ agp = "9.5.3"
 kotlin = "2.5.0"
 coreKtx = "1.20.0"
 lifecycle = "2.8.7"
-activityCompose = "1.9.3"
+activityCompose = "1.13.0"
 composeBom = "2026.12.00"
 junit = "4.13.2"
 ktlintGradle = "15.0.1"
+# Version du moteur ktlint utilisé par le plugin (fixée pour des résultats reproductibles).
+ktlint = "1.8.0"
 detekt = "1.23.8"
 # Version de Kotlin avec laquelle detekt a été compilé (voir build.gradle.kts racine).
 detektKotlin = "2.0.21"
@@ -29,7 +31,6 @@ kotlin-test = { group = "org.jetbrains.kotlin", name = "kotlin-test", version.re
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-kotlin-android = { id = "org.jetbrains.kotlin.android", version.ref = "kotlin" }
 kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
 kotlin-compose = { id = "org.jetbrains.kotlin.plugin.compose", version.ref = "kotlin" }
 ktlint = { id = "org.jlleitschuh.gradle.ktlint", version.ref = "ktlintGradle" }
