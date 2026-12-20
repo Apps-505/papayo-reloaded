@@ -1,0 +1,36 @@
+name: Dependabot auto-merge
+
+# Fusionne une PR de Dependabot dès que la CI (« Android CI ») est verte sur son dernier commit.
+# Déclenché après la CI : le jeton a alors les droits d'écriture sur le dépôt.
+on:
+  workflow_run:
+    workflows: ["Android CI"]
+    types: [completed]
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  merge:
+    if: >
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]' &&
+      startsWith(github.event.workflow_run.head_branch, 'dependabot/')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fusionner la PR testée
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          BRANCH: ${{ github.event.workflow_run.head_branch }}
+          HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          # Seule la PR ouverte par Dependabot dont le dernier commit est celui testé est fusionnée.
+          PR=$(gh pr list --repo "$GITHUB_REPOSITORY" --head "$BRANCH" --author "app/dependabot" --state open \
+            --json number,headRefOid --jq ".[] | select(.headRefOid == \"$HEAD_SHA\") | .number")
+          if [ -z "$PR" ]; then
+            echo "Aucune PR ouverte pour ce commit (déjà fusionnée ou mise à jour depuis)."
+            exit 0
+          fi
+          gh pr merge "$PR" --repo "$GITHUB_REPOSITORY" --squash --delete-branch

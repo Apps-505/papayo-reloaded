@@ -10,6 +10,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 - Règles de fin et de reprise de partie dans le domaine (`GameLifecycle`), choix de variantes mémorisé (`VariantChoice`).
 - Option « manche sans écart » pour la rotation gauche ↔ droite.
 - Injection de dépendances avec Hilt.
+- Fusion automatique des PR de Dependabot quand la CI est verte.
 - Tests instrumentés (Room) lancés sur émulateur Android 12 dans la CI ; tests unitaires des conversions base ↔ domaine.
 
 ### Modifié
