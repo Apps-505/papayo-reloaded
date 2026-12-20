@@ -1,5 +1,7 @@
 package com.leclaude.papayooreloaded.screenshots
 
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
@@ -20,7 +22,9 @@ abstract class ScreenshotTest {
 
     protected fun capture(name: String, darkTheme: Boolean = false, content: @Composable () -> Unit) {
         composeRule.setContent {
-            PapayooTheme(darkTheme = darkTheme, dynamicColor = false, content = content)
+            PapayooTheme(darkTheme = darkTheme, dynamicColor = false) {
+                Surface(color = MaterialTheme.colorScheme.background, content = content)
+            }
         }
         composeRule.onRoot().captureRoboImage("src/test/snapshots/$name.png")
     }
