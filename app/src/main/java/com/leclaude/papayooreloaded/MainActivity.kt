@@ -6,8 +6,10 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import com.leclaude.papayooreloaded.ui.HomeScreen
 import com.leclaude.papayooreloaded.ui.theme.PapayooTheme
+import dagger.hilt.android.AndroidEntryPoint
 
 /** Point d'entrée unique de l'application. */
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)

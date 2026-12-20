@@ -1,0 +1,155 @@
+package com.leclaude.papayooreloaded.data.db
+
+import androidx.room.ColumnInfo
+import androidx.room.Embedded
+import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Index
+import androidx.room.PrimaryKey
+
+@Entity(tableName = "players", indices = [Index(value = ["name"], unique = true)])
+data class PlayerEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    val name: String,
+    @ColumnInfo(name = "created_at") val createdAt: Long,
+)
+
+/**
+ * Réglages de variantes, intégrés dans une partie et dans les derniers choix.
+ * Les valeurs énumérées sont stockées en texte (voir `VariantsMapper`).
+ */
+data class VariantsColumns(
+    @ColumnInfo(name = "grand_slam") val grandSlam: Boolean,
+    @ColumnInfo(name = "payoo_one_bonus") val payooOneBonus: Boolean,
+    @ColumnInfo(name = "bet_penalty") val betPenalty: String?,
+    @ColumnInfo(name = "bet_penalty_points") val betPenaltyPoints: Int?,
+    @ColumnInfo(name = "pass_rotation") val passRotation: String?,
+    @ColumnInfo(name = "pass_no_pass_round") val passNoPassRound: Boolean,
+    @ColumnInfo(name = "exact_score") val exactScore: Boolean,
+)
+
+@Entity(
+    tableName = "games",
+    foreignKeys = [
+        ForeignKey(
+            entity = GameEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["source_game_id"],
+            onDelete = ForeignKey.SET_NULL,
+        ),
+    ],
+    indices = [Index("source_game_id")],
+)
+data class GameEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    @ColumnInfo(name = "created_at") val createdAt: Long,
+    val target: Int,
+    @ColumnInfo(name = "finished_at") val finishedAt: Long?,
+    @ColumnInfo(name = "finished_manually") val finishedManually: Boolean,
+    @ColumnInfo(name = "source_game_id") val sourceGameId: Long?,
+    @Embedded(prefix = "variant_") val variants: VariantsColumns,
+)
+
+/** Place d'un joueur autour de la table : `seat` croît dans le sens des aiguilles d'une montre. */
+@Entity(
+    tableName = "game_players",
+    primaryKeys = ["game_id", "seat"],
+    foreignKeys = [
+        ForeignKey(
+            entity = GameEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["game_id"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+        ForeignKey(
+            entity = PlayerEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["player_id"],
+            onDelete = ForeignKey.RESTRICT,
+        ),
+    ],
+    indices = [Index(value = ["game_id", "player_id"], unique = true), Index("player_id")],
+)
+data class GamePlayerEntity(
+    @ColumnInfo(name = "game_id") val gameId: Long,
+    val seat: Int,
+    @ColumnInfo(name = "player_id") val playerId: Long,
+)
+
+@Entity(
+    tableName = "rounds",
+    foreignKeys = [
+        ForeignKey(
+            entity = GameEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["game_id"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+        ForeignKey(
+            entity = PlayerEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["papayoo_holder_id"],
+            onDelete = ForeignKey.RESTRICT,
+        ),
+        ForeignKey(
+            entity = PlayerEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["payoo_one_holder_id"],
+            onDelete = ForeignKey.RESTRICT,
+        ),
+    ],
+    indices = [
+        Index(value = ["game_id", "number"], unique = true),
+        Index("papayoo_holder_id"),
+        Index("payoo_one_holder_id"),
+    ],
+)
+data class RoundEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    @ColumnInfo(name = "game_id") val gameId: Long,
+    val number: Int,
+    val target: Int,
+    val inherited: Boolean,
+    @ColumnInfo(name = "papayoo_suit") val papayooSuit: String?,
+    @ColumnInfo(name = "papayoo_holder_id") val papayooHolderId: Long?,
+    @ColumnInfo(name = "payoo_one_holder_id") val payooOneHolderId: Long?,
+)
+
+/** Points des plis d'un joueur pour une manche, et son annonce s'il a parié. */
+@Entity(
+    tableName = "round_scores",
+    primaryKeys = ["round_id", "player_id"],
+    foreignKeys = [
+        ForeignKey(
+            entity = RoundEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["round_id"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+        ForeignKey(
+            entity = PlayerEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["player_id"],
+            onDelete = ForeignKey.RESTRICT,
+        ),
+    ],
+    indices = [Index("player_id")],
+)
+data class RoundScoreEntity(
+    @ColumnInfo(name = "round_id") val roundId: Long,
+    @ColumnInfo(name = "player_id") val playerId: Long,
+    @ColumnInfo(name = "trick_points") val trickPoints: Int,
+    val bet: Int?,
+)
+
+/** Une seule ligne (id 0) : derniers réglages de variantes choisis. */
+@Entity(tableName = "last_variants")
+data class LastVariantsEntity(
+    @PrimaryKey val id: Int = SINGLE_ROW_ID,
+    val enabled: Boolean,
+    @Embedded(prefix = "variant_") val variants: VariantsColumns,
+) {
+    companion object {
+        const val SINGLE_ROW_ID = 0
+    }
+}

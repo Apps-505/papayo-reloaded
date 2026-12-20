@@ -1,0 +1,165 @@
+package com.leclaude.papayooreloaded.data
+
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.leclaude.papayooreloaded.data.db.PapayooDatabase
+import com.leclaude.papayooreloaded.data.repository.DefaultGameRepository
+import com.leclaude.papayooreloaded.data.repository.DefaultPlayerRepository
+import com.leclaude.papayooreloaded.domain.model.BetPenalty
+import com.leclaude.papayooreloaded.domain.model.BetVariant
+import com.leclaude.papayooreloaded.domain.model.PassRotation
+import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.RoundInput
+import com.leclaude.papayooreloaded.domain.model.Suit
+import com.leclaude.papayooreloaded.domain.model.VariantChoice
+import com.leclaude.papayooreloaded.domain.model.Variants
+import com.leclaude.papayooreloaded.domain.rules.SavedGame
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.test.runTest
+import org.junit.After
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import kotlin.test.assertEquals
+import kotlin.test.assertFailsWith
+import kotlin.test.assertFalse
+import kotlin.test.assertNotNull
+import kotlin.test.assertNull
+import kotlin.test.assertTrue
+
+@RunWith(AndroidJUnit4::class)
+class GameRepositoryTest {
+
+    private lateinit var database: PapayooDatabase
+    private lateinit var games: DefaultGameRepository
+    private lateinit var seating: List<PlayerId>
+
+    private val variants = Variants(
+        grandSlam = true,
+        bet = BetVariant(BetPenalty.Fixed(points = 20)),
+        passRotation = PassRotation.LeftRight(withNoPassRound = true),
+    )
+
+    @Before
+    fun setUp() = runTest {
+        database = inMemoryDatabase()
+        val time = FakeTimeSource()
+        val players = DefaultPlayerRepository(database.playerDao(), time)
+        seating = listOf("Camille", "Paul", "Julie").map { players.addPlayer(it).getOrThrow().id }
+        games = DefaultGameRepository(database, database.gameDao(), database.lastVariantsDao(), time)
+    }
+
+    @After
+    fun tearDown() {
+        database.close()
+    }
+
+    private fun round(a: Int, b: Int, c: Int, bets: Map<PlayerId, Int> = emptyMap()) = RoundInput(
+        trickPoints = mapOf(seating[0] to a, seating[1] to b, seating[2] to c),
+        papayooSuit = Suit.CLUBS,
+        bets = bets,
+    )
+
+    private suspend fun game(id: Long): SavedGame = assertNotNull(games.observeGame(id).first())
+
+    @Test
+    fun createdGameKeepsSeatingTargetAndVariants() = runTest {
+        val id = games.createGame(
+            seating,
+            target = 300,
+            variantChoice = VariantChoice(enabled = true, variants = variants),
+        )
+        val saved = game(id)
+        assertEquals(seating, saved.setup.players)
+        assertEquals(300, saved.target)
+        assertEquals(variants, saved.setup.variants)
+        assertFalse(saved.isFinished)
+    }
+
+    @Test
+    fun disabledVariantsAreRememberedButNotApplied() = runTest {
+        val id = games.createGame(seating, 300, VariantChoice(enabled = false, variants = variants))
+        assertEquals(Variants.NONE, game(id).setup.variants)
+        assertEquals(VariantChoice(enabled = false, variants = variants), games.lastVariantChoice())
+    }
+
+    @Test
+    fun noChoiceYetGivesTheDefault() = runTest {
+        assertEquals(VariantChoice.DEFAULT, games.lastVariantChoice())
+    }
+
+    @Test
+    fun roundsAreStoredWithBetsAndTheGameEndsAtTheTarget() = runTest {
+        val id = games.createGame(seating, 200, VariantChoice(enabled = true, variants = variants))
+        games.addRound(id, round(100, 50, 100, bets = mapOf(seating[1] to 50)))
+        assertEquals(listOf(100, 0, 100), seating.map { game(id).progress.totals.getValue(it) })
+        games.addRound(id, round(100, 50, 100))
+        val saved = game(id)
+        assertTrue(saved.isFinished)
+        assertFalse(saved.finish!!.manual)
+        assertEquals(setOf(seating[1]), saved.progress.winners)
+        assertFailsWith<IllegalArgumentException> { games.addRound(id, round(100, 50, 100)) }
+    }
+
+    @Test
+    fun invalidRoundsAreRefused() = runTest {
+        val id = games.createGame(seating, 300, VariantChoice.DEFAULT)
+        assertFailsWith<IllegalArgumentException> { games.addRound(id, round(100, 100, 40)) }
+        assertTrue(game(id).records.isEmpty())
+    }
+
+    @Test
+    fun correctingOrDeletingARoundRecomputesTheEnd() = runTest {
+        val id = games.createGame(seating, 200, VariantChoice.DEFAULT)
+        games.addRound(id, round(50, 50, 150))
+        games.addRound(id, round(50, 50, 150))
+        assertTrue(game(id).isFinished)
+
+        games.replaceRound(id, number = 2, input = round(100, 120, 30))
+        val corrected = game(id)
+        assertFalse(corrected.isFinished)
+        assertEquals(180, corrected.progress.totals.getValue(seating[2]))
+
+        games.deleteLastRound(id)
+        assertEquals(1, game(id).records.size)
+    }
+
+    @Test
+    fun aGameCanBeFinishedEarlyAndResumed() = runTest {
+        val id = games.createGame(seating, 300, VariantChoice.DEFAULT)
+        games.addRound(id, round(50, 100, 100))
+        games.finishGame(id)
+        assertTrue(game(id).finish!!.manual)
+
+        games.resumeGame(id)
+        assertNull(game(id).finish)
+        assertEquals(300, game(id).target)
+    }
+
+    @Test
+    fun resumingAFinishedGameNeedsAHigherTarget() = runTest {
+        val id = games.createGame(seating, 150, VariantChoice.DEFAULT)
+        games.addRound(id, round(50, 50, 150))
+        assertFailsWith<IllegalArgumentException> { games.resumeGame(id) }
+        games.resumeGame(id, newTarget = 400)
+        val resumed = game(id)
+        assertFalse(resumed.isFinished)
+        assertEquals(400, resumed.target)
+        assertEquals(150, resumed.records.single().target)
+    }
+
+    @Test
+    fun duplicateCopiesEveryRoundAsInherited() = runTest {
+        val id = games.createGame(seating, 150, VariantChoice(enabled = true, variants = variants))
+        games.addRound(id, round(50, 50, 150))
+        val copyId = games.duplicateGame(id, newTarget = 500)
+
+        val copy = game(copyId)
+        assertEquals(id, copy.sourceGameId)
+        assertEquals(500, copy.target)
+        assertEquals(variants, copy.setup.variants)
+        assertEquals(listOf(true), copy.records.map { it.inherited })
+        assertEquals(game(id).progress.totals, copy.progress.totals)
+        assertTrue(game(id).isFinished)
+        assertEquals(listOf(copyId, id), games.observeGames().first().map { it.id })
+    }
+}

@@ -1,0 +1,157 @@
+package com.leclaude.papayooreloaded.data.repository
+
+import androidx.room.withTransaction
+import com.leclaude.papayooreloaded.core.TimeSource
+import com.leclaude.papayooreloaded.data.db.GameDao
+import com.leclaude.papayooreloaded.data.db.GameEntity
+import com.leclaude.papayooreloaded.data.db.GameMapper
+import com.leclaude.papayooreloaded.data.db.GameWithDetails
+import com.leclaude.papayooreloaded.data.db.LastVariantsDao
+import com.leclaude.papayooreloaded.data.db.LastVariantsEntity
+import com.leclaude.papayooreloaded.data.db.PapayooDatabase
+import com.leclaude.papayooreloaded.data.db.VariantsMapper
+import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.RoundInput
+import com.leclaude.papayooreloaded.domain.model.VariantChoice
+import com.leclaude.papayooreloaded.domain.rules.FinishState
+import com.leclaude.papayooreloaded.domain.rules.GameLifecycle
+import com.leclaude.papayooreloaded.domain.rules.GameSetup
+import com.leclaude.papayooreloaded.domain.rules.RoundRecord
+import com.leclaude.papayooreloaded.domain.rules.RoundScorer
+import com.leclaude.papayooreloaded.domain.rules.SavedGame
+import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.map
+import javax.inject.Inject
+
+class DefaultGameRepository @Inject constructor(
+    private val database: PapayooDatabase,
+    private val gameDao: GameDao,
+    private val lastVariantsDao: LastVariantsDao,
+    private val timeSource: TimeSource,
+) : GameRepository {
+
+    override fun observeGames(): Flow<List<SavedGame>> =
+        gameDao.observeAll().map { games -> games.map(GameMapper::toDomain) }
+
+    override fun observeGame(gameId: Long): Flow<SavedGame?> =
+        gameDao.observe(gameId).map { it?.let(GameMapper::toDomain) }
+
+    override suspend fun createGame(seating: List<PlayerId>, target: Int, variantChoice: VariantChoice): Long {
+        val setup = GameSetup(seating, variantChoice.effective)
+        require(target > 0) { "La cible doit être positive : $target" }
+        return database.withTransaction {
+            lastVariantsDao.save(
+                LastVariantsEntity(
+                    enabled = variantChoice.enabled,
+                    variants = VariantsMapper.toColumns(variantChoice.variants),
+                ),
+            )
+            gameDao.createGame(
+                GameEntity(
+                    createdAt = timeSource.now(),
+                    target = target,
+                    finishedAt = null,
+                    finishedManually = false,
+                    sourceGameId = null,
+                    variants = VariantsMapper.toColumns(setup.variants),
+                ),
+                setup.players.map { it.value },
+            )
+        }
+    }
+
+    override suspend fun lastVariantChoice(): VariantChoice = lastVariantsDao.get()
+        ?.let { VariantChoice(enabled = it.enabled, variants = VariantsMapper.toDomain(it.variants)) }
+        ?: VariantChoice.DEFAULT
+
+    override suspend fun addRound(gameId: Long, input: RoundInput) = database.withTransaction {
+        val (details, game) = load(gameId)
+        require(!game.isFinished) { "La partie $gameId est terminée" }
+        val record = RoundRecord(input = input, target = game.target)
+        requireValid(game, input)
+        gameDao.insertRoundWithScores(
+            GameMapper.toRoundEntity(gameId, game.records.size + 1, record),
+            GameMapper.toScoreEntities(input),
+        )
+        saveFinish(details.game, game.copy(records = game.records + record))
+    }
+
+    override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = database.withTransaction {
+        val (details, game) = load(gameId)
+        val old = requireNotNull(details.rounds.firstOrNull { it.round.number == number }) {
+            "La partie $gameId n'a pas de manche $number"
+        }
+        requireValid(game, input)
+        val record = GameMapper.toRecord(old).copy(input = input)
+        gameDao.replaceRound(
+            oldRoundId = old.round.id,
+            round = GameMapper.toRoundEntity(gameId, number, record),
+            scores = GameMapper.toScoreEntities(input),
+        )
+        val records = game.records.mapIndexed { index, existing -> if (index == number - 1) record else existing }
+        saveFinish(details.game, game.copy(records = records))
+    }
+
+    override suspend fun deleteLastRound(gameId: Long) = database.withTransaction {
+        val (details, game) = load(gameId)
+        val last =
+            requireNotNull(details.rounds.maxByOrNull { it.round.number }) { "La partie $gameId n'a aucune manche" }
+        gameDao.deleteRound(last.round.id)
+        saveFinish(details.game, game.copy(records = game.records.dropLast(1)))
+    }
+
+    override suspend fun finishGame(gameId: Long) = database.withTransaction {
+        val (details, game) = load(gameId)
+        require(!game.isFinished) { "La partie $gameId est déjà terminée" }
+        gameDao.updateGame(details.game.copy(finishedAt = timeSource.now(), finishedManually = true))
+    }
+
+    override suspend fun resumeGame(gameId: Long, newTarget: Int?) = database.withTransaction {
+        val (details, game) = load(gameId)
+        require(game.isFinished) { "La partie $gameId est déjà en cours" }
+        val target = GameLifecycle.targetForResume(game.progress, newTarget)
+        gameDao.updateGame(details.game.copy(target = target, finishedAt = null, finishedManually = false))
+    }
+
+    override suspend fun duplicateGame(gameId: Long, newTarget: Int?): Long = database.withTransaction {
+        val (details, game) = load(gameId)
+        val target = GameLifecycle.targetForResume(game.progress, newTarget)
+        val copyId = gameDao.createGame(
+            details.game.copy(
+                id = 0,
+                createdAt = timeSource.now(),
+                target = target,
+                finishedAt = null,
+                finishedManually = false,
+                sourceGameId = gameId,
+            ),
+            game.setup.players.map { it.value },
+        )
+        game.records.forEachIndexed { index, record ->
+            gameDao.insertRoundWithScores(
+                GameMapper.toRoundEntity(copyId, index + 1, record.copy(inherited = true)),
+                GameMapper.toScoreEntities(record.input),
+            )
+        }
+        copyId
+    }
+
+    private suspend fun load(gameId: Long): Pair<GameWithDetails, SavedGame> {
+        val details = requireNotNull(gameDao.get(gameId)) { "Partie $gameId introuvable" }
+        return details to GameMapper.toDomain(details)
+    }
+
+    /** Enregistre l'état de fin recalculé d'après les manches de [updated]. */
+    private suspend fun saveFinish(entity: GameEntity, updated: SavedGame) {
+        val finish: FinishState? = GameLifecycle.finishAfterChange(updated.progress, updated.finish, timeSource.now())
+        if (finish != updated.finish) {
+            val (finishedAt, manual) = GameMapper.toFinishColumns(finish)
+            gameDao.updateGame(entity.copy(finishedAt = finishedAt, finishedManually = manual))
+        }
+    }
+
+    private fun requireValid(game: SavedGame, input: RoundInput) {
+        val errors = RoundScorer.validate(input, game.setup.players, game.setup.variants)
+        require(errors.isEmpty()) { "Saisie de manche invalide : $errors" }
+    }
+}

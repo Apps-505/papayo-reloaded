@@ -1,5 +1,8 @@
 # Réglages detekt propres au projet, appliqués par-dessus la configuration par défaut.
 complexity:
+  TooManyFunctions:
+    # Les implémentations d'interfaces (dépôts) ne comptent que leurs fonctions propres.
+    ignoreOverridden: true
   LongParameterList:
     # Les paramètres avec valeur par défaut (options facultatives) ne comptent pas.
     ignoreDefaultParameters: true

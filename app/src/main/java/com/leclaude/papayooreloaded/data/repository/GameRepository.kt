@@ -1,0 +1,52 @@
+package com.leclaude.papayooreloaded.data.repository
+
+import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.RoundInput
+import com.leclaude.papayooreloaded.domain.model.VariantChoice
+import com.leclaude.papayooreloaded.domain.rules.SavedGame
+import kotlinx.coroutines.flow.Flow
+
+/**
+ * Parties et manches. Toutes les règles (validation, fin de partie, cibles) viennent du domaine ;
+ * une opération refusée lève une [IllegalArgumentException].
+ */
+interface GameRepository {
+    /** Toutes les parties, de la plus récente à la plus ancienne. */
+    fun observeGames(): Flow<List<SavedGame>>
+
+    fun observeGame(gameId: Long): Flow<SavedGame?>
+
+    /**
+     * Crée une partie. [seating] suit le sens des aiguilles d'une montre.
+     * Les variantes enregistrées sont celles de [variantChoice] ([VariantChoice.effective]),
+     * et ce choix devient le dernier choix proposé.
+     */
+    suspend fun createGame(seating: List<PlayerId>, target: Int, variantChoice: VariantChoice): Long
+
+    /** Derniers réglages de variantes, pour pré-remplir une nouvelle partie. */
+    suspend fun lastVariantChoice(): VariantChoice
+
+    /** Ajoute la manche suivante ; la partie se termine si la cible est atteinte. */
+    suspend fun addRound(gameId: Long, input: RoundInput)
+
+    /** Corrige la manche [number] (à partir de 1) ; la fin de partie est recalculée. */
+    suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput)
+
+    /** Supprime la dernière manche ; la fin de partie est recalculée. */
+    suspend fun deleteLastRound(gameId: Long)
+
+    /** Termine la partie sans attendre la cible ; le classement est celui du moment. */
+    suspend fun finishGame(gameId: Long)
+
+    /**
+     * Rouvre une partie terminée. Si un score atteint la cible, [newTarget] doit la relever
+     * au-dessus de tous les scores.
+     */
+    suspend fun resumeGame(gameId: Long, newTarget: Int? = null)
+
+    /**
+     * Crée une copie en cours de la partie, avec toutes ses manches (marquées héritées)
+     * et la même cible, ou [newTarget] (mêmes conditions que [resumeGame]). Renvoie l'id de la copie.
+     */
+    suspend fun duplicateGame(gameId: Long, newTarget: Int? = null): Long
+}
