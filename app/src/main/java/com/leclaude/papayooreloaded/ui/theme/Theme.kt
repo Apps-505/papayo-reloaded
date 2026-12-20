@@ -12,27 +12,22 @@ import androidx.compose.ui.platform.LocalContext
 
 private val Green = Color(0xFF1F5C4A)
 private val GreenLight = Color(0xFF8FD1B5)
-private val Coral = Color(0xFFE0603A)
+private val Coral = Color(0xFFB5401C)
 private val CoralLight = Color(0xFFFFB59C)
 
-private val LightColors = lightColorScheme(
-    primary = Green,
-    secondary = Coral,
-)
+private val LightColors = lightColorScheme(primary = Green, secondary = Coral)
 
-private val DarkColors = darkColorScheme(
-    primary = GreenLight,
-    secondary = CoralLight,
-)
+private val DarkColors = darkColorScheme(primary = GreenLight, secondary = CoralLight)
 
 /**
- * Thème de l'application. Les couleurs dynamiques d'Android 12+ (fond d'écran)
- * sont utilisées si [dynamicColor] est vrai ; sinon, la palette des maquettes.
+ * Thème de l'application : couleurs dynamiques d'Android 12+ (tirées du fond d'écran),
+ * clair ou sombre selon le téléphone. La palette des maquettes ([dynamicColor] faux)
+ * sert aux aperçus et aux tests d'écran, pour des captures identiques partout.
  */
 @Composable
 fun PapayooTheme(
     darkTheme: Boolean = isSystemInDarkTheme(),
-    dynamicColor: Boolean = false,
+    dynamicColor: Boolean = true,
     content: @Composable () -> Unit,
 ) {
     val colorScheme = when {
@@ -41,5 +36,5 @@ fun PapayooTheme(
         darkTheme -> DarkColors
         else -> LightColors
     }
-    MaterialTheme(colorScheme = colorScheme, content = content)
+    MaterialTheme(colorScheme = colorScheme, typography = PapayooTypography, content = content)
 }

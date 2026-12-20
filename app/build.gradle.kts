@@ -1,9 +1,11 @@
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
     alias(libs.plugins.hilt)
     alias(libs.plugins.room)
+    alias(libs.plugins.roborazzi)
 }
 
 // Clé de publication : fournie par la CI (Secrets GitHub) via des variables d'environnement.
@@ -80,6 +82,11 @@ android {
         getByName("androidTest").assets.directories.add("$projectDir/schemas")
     }
 
+    testOptions {
+        // Ressources Android (polices, chaînes) disponibles dans les tests Robolectric.
+        unitTests.isIncludeAndroidResources = true
+    }
+
     lint {
         // Tout avertissement du lint Android fait échouer la compilation.
         warningsAsErrors = true
@@ -91,6 +98,11 @@ android {
 
 room {
     schemaDirectory("$projectDir/schemas")
+}
+
+roborazzi {
+    // Captures de référence des tests d'écran, enregistrées dans le dépôt.
+    outputDir.set(file("src/test/snapshots"))
 }
 
 // Hilt lit les métadonnées Kotlin des classes compilées : sa bibliothèque de lecture
@@ -109,7 +121,12 @@ dependencies {
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
+    implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
+    implementation(libs.androidx.navigation.compose)
+    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
+    implementation(libs.kotlinx.serialization.json)
+    implementation(libs.reorderable)
 
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
@@ -117,6 +134,7 @@ dependencies {
     implementation(libs.androidx.compose.ui.tooling.preview)
     implementation(libs.androidx.compose.material3)
     debugImplementation(libs.androidx.compose.ui.tooling)
+    debugImplementation(libs.androidx.compose.ui.test.manifest)
 
     implementation(libs.androidx.room.runtime)
     implementation(libs.androidx.room.ktx)
@@ -129,6 +147,13 @@ dependencies {
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
+    testImplementation(libs.kotlinx.coroutines.test)
+    testImplementation(platform(libs.androidx.compose.bom))
+    testImplementation(libs.androidx.compose.ui.test.junit4)
+    testImplementation(libs.robolectric)
+    testImplementation(libs.roborazzi)
+    testImplementation(libs.roborazzi.compose)
+    testImplementation(libs.roborazzi.junit.rule)
 
     androidTestImplementation(libs.androidx.test.core)
     androidTestImplementation(libs.androidx.test.runner)

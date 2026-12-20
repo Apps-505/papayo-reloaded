@@ -1,5 +1,77 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Papayoo Reloaded</string>
-    <string name="home_under_construction">Under construction: the rules engine is ready, the screens are next.</string>
+    <string name="back">Back</string>
+    <string name="home_current_game">Current game</string>
+    <string name="home_new_game">New game</string>
+    <string name="home_recent_games">Recent games</string>
+    <string name="home_no_games">No game yet: start the first one!</string>
+    <string name="home_target">target %1$d</string>
+    <string name="home_finished_early">stopped before the target</string>
+    <string name="variant_grand_slam">Grand Slam</string>
+    <string name="variant_grand_slam_desc">All the Payoos and the Papayoo: 0 for them, 250 for each of the others.</string>
+    <string name="variant_payoo_one">Payoo 1 bonus</string>
+    <string name="variant_payoo_one_desc">The 1 keeps its value and gives −10 to whoever takes it.</string>
+    <string name="variant_bet">Bet</string>
+    <string name="variant_bet_desc">Optional each round. Exact announce: that many points off.</string>
+    <string name="variant_bet_penalty">Penalty for a missed bet</string>
+    <string name="variant_bet_penalty_equal">= announce</string>
+    <string name="variant_bet_penalty_fixed">Fixed</string>
+    <string name="variant_bet_penalty_points">Penalty points</string>
+    <string name="variant_rotation">Rotating pass</string>
+    <string name="variant_rotation_desc">Who receives the pass changes every round.</string>
+    <string name="variant_rotation_left_right">Left ↔ right</string>
+    <string name="variant_rotation_progressive">Rotation</string>
+    <string name="variant_rotation_no_pass">Round without pass at the end of the cycle</string>
+    <string name="variant_exact_score">Exact score</string>
+    <string name="variant_exact_score_desc">Landing exactly on the target halves the score (rounded down).</string>
+    <string name="pass_left">left</string>
+    <string name="pass_right">right</string>
+    <string name="pass_left_plus">left +%1$d</string>
+    <string name="pass_none">no pass</string>
+    <string name="pass_round">R%1$d %2$s</string>
+    <string name="new_game_players_title">Players around the table</string>
+    <string name="new_game_players_hint">Place them clockwise: the app works out who passes to whom.</string>
+    <string name="new_game_player_count_error">From 3 to 8 players</string>
+    <string name="new_game_remove_player">Remove %1$s</string>
+    <string name="new_game_move_player">Move %1$s</string>
+    <string name="new_game_move_up">Move up</string>
+    <string name="new_game_move_down">Move down</string>
+    <string name="new_game_seat_player">Add %1$s to the table</string>
+    <string name="new_game_new_player">New player</string>
+    <string name="new_game_player_name">Name</string>
+    <string name="new_game_name_blank">The name is empty</string>
+    <string name="new_game_name_taken">“%1$s” is already taken</string>
+    <string name="action_add">Add</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="action_ok">OK</string>
+    <string name="new_game_target">Target score</string>
+    <string name="new_game_target_other">Other…</string>
+    <string name="new_game_target_hint">The game ends as soon as a player reaches or passes the target. The lowest score wins.</string>
+    <string name="new_game_target_points">Points</string>
+    <string name="new_game_target_error">Enter a number from 1 to 9999</string>
+    <string name="new_game_variants">Variants</string>
+    <string name="new_game_variants_on">On: choose the ones for this game</string>
+    <string name="new_game_variants_off">Off: base rules only</string>
+    <string name="new_game_start">Start the game</string>
+    <plurals name="rounds_count">
+        <item quantity="one">%d round</item>
+        <item quantity="other">%d rounds</item>
+    </plurals>
+    <plurals name="players_count">
+        <item quantity="one">%d player</item>
+        <item quantity="other">%d players</item>
+    </plurals>
+    <plurals name="cards_each">
+        <item quantity="one">%d card each</item>
+        <item quantity="other">%d cards each</item>
+    </plurals>
+    <plurals name="pass_cards">
+        <item quantity="one">pass %d card</item>
+        <item quantity="other">pass %d cards</item>
+    </plurals>
+    <plurals name="home_winners">
+        <item quantity="one">%1$s wins</item>
+        <item quantity="other">%1$s win</item>
+    </plurals>
 </resources>

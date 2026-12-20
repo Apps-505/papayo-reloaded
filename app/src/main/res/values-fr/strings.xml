@@ -1,4 +1,81 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="home_under_construction">En construction : le moteur de règles est prêt, les écrans arrivent.</string>
+    <string name="back">Retour</string>
+    <string name="home_current_game">Partie en cours</string>
+    <string name="home_new_game">Nouvelle partie</string>
+    <string name="home_recent_games">Dernières parties</string>
+    <string name="home_no_games">Aucune partie pour l\'instant : lancez la première !</string>
+    <string name="home_target">cible %1$d</string>
+    <string name="home_finished_early">arrêtée avant la cible</string>
+    <string name="variant_grand_slam">Grand Chelem</string>
+    <string name="variant_grand_slam_desc">Tous les Payoos et le Papayoo : 0 pour lui, 250 pour chacun des autres.</string>
+    <string name="variant_payoo_one">Payoo 1 bonus</string>
+    <string name="variant_payoo_one_desc">Le 1 garde sa valeur et donne −10 à qui le ramasse.</string>
+    <string name="variant_bet">Pari</string>
+    <string name="variant_bet_desc">Facultatif à chaque manche. Annonce juste : autant de points en moins.</string>
+    <string name="variant_bet_penalty">Pénalité si l\'annonce est ratée</string>
+    <string name="variant_bet_penalty_equal">= annonce</string>
+    <string name="variant_bet_penalty_fixed">Fixe</string>
+    <string name="variant_bet_penalty_points">Points de pénalité</string>
+    <string name="variant_rotation">Écart tournant</string>
+    <string name="variant_rotation_desc">Le destinataire de l\'écart change à chaque manche.</string>
+    <string name="variant_rotation_left_right">Gauche ↔ droite</string>
+    <string name="variant_rotation_progressive">Rotation</string>
+    <string name="variant_rotation_no_pass">Manche sans écart en fin de cycle</string>
+    <string name="variant_exact_score">Score exact</string>
+    <string name="variant_exact_score_desc">Tomber pile sur la cible divise le score par deux (arrondi inférieur).</string>
+    <string name="pass_left">gauche</string>
+    <string name="pass_right">droite</string>
+    <string name="pass_left_plus">gauche +%1$d</string>
+    <string name="pass_none">sans écart</string>
+    <string name="pass_round">M%1$d %2$s</string>
+    <string name="new_game_players_title">Joueurs autour de la table</string>
+    <string name="new_game_players_hint">Placez-les dans le sens des aiguilles d\'une montre : l\'appli en déduit à qui chacun donne ses cartes.</string>
+    <string name="new_game_player_count_error">De 3 à 8 joueurs</string>
+    <string name="new_game_remove_player">Retirer %1$s</string>
+    <string name="new_game_move_player">Déplacer %1$s</string>
+    <string name="new_game_move_up">Monter</string>
+    <string name="new_game_move_down">Descendre</string>
+    <string name="new_game_seat_player">Ajouter %1$s à la table</string>
+    <string name="new_game_new_player">Nouveau joueur</string>
+    <string name="new_game_player_name">Nom</string>
+    <string name="new_game_name_blank">Le nom est vide</string>
+    <string name="new_game_name_taken">Le nom « %1$s » est déjà pris</string>
+    <string name="action_add">Ajouter</string>
+    <string name="action_cancel">Annuler</string>
+    <string name="action_ok">OK</string>
+    <string name="new_game_target">Score cible</string>
+    <string name="new_game_target_other">Autre…</string>
+    <string name="new_game_target_hint">La partie s\'arrête dès qu\'un joueur atteint ou dépasse la cible. Le plus petit score gagne.</string>
+    <string name="new_game_target_points">Points</string>
+    <string name="new_game_target_error">Entrez un nombre de 1 à 9999</string>
+    <string name="new_game_variants">Variantes</string>
+    <string name="new_game_variants_on">Activées : choisissez celles de cette partie</string>
+    <string name="new_game_variants_off">Désactivées : règles de base uniquement</string>
+    <string name="new_game_start">Commencer la partie</string>
+    <plurals name="rounds_count">
+        <item quantity="one">%d manche</item>
+        <item quantity="many">%d manches</item>
+        <item quantity="other">%d manches</item>
+    </plurals>
+    <plurals name="players_count">
+        <item quantity="one">%d joueur</item>
+        <item quantity="many">%d joueurs</item>
+        <item quantity="other">%d joueurs</item>
+    </plurals>
+    <plurals name="cards_each">
+        <item quantity="one">%d carte chacun</item>
+        <item quantity="many">%d cartes chacun</item>
+        <item quantity="other">%d cartes chacun</item>
+    </plurals>
+    <plurals name="pass_cards">
+        <item quantity="one">écart de %d carte</item>
+        <item quantity="many">écart de %d cartes</item>
+        <item quantity="other">écart de %d cartes</item>
+    </plurals>
+    <plurals name="home_winners">
+        <item quantity="one">%1$s gagne</item>
+        <item quantity="many">%1$s gagnent</item>
+        <item quantity="other">%1$s gagnent</item>
+    </plurals>
 </resources>
