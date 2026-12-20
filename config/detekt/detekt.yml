@@ -1,0 +1,21 @@
+# Réglages detekt propres au projet, appliqués par-dessus la configuration par défaut.
+complexity:
+  LongParameterList:
+    # Les paramètres avec valeur par défaut (options facultatives) ne comptent pas.
+    ignoreDefaultParameters: true
+
+naming:
+  FunctionNaming:
+    ignoreAnnotated:
+      - 'Composable'
+
+style:
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreAnnotated:
+      - 'Preview'
+  UnusedPrivateMember:
+    # Les aperçus Compose ne sont appelés que par l'éditeur.
+    ignoreAnnotated:
+      - 'Preview'

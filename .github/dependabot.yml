@@ -1,0 +1,17 @@
+# Propose chaque semaine les mises à jour des dépendances Gradle et des actions GitHub.
+version: 2
+updates:
+  - package-ecosystem: gradle
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      androidx-compose:
+        patterns: ['androidx.*']
+      kotlin:
+        patterns: ['org.jetbrains.kotlin*', 'org.jetbrains.kotlinx*']
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

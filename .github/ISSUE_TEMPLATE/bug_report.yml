@@ -1,0 +1,38 @@
+name: Bug
+description: Un comportement inattendu de l'application
+labels: [bug]
+body:
+  - type: textarea
+    id: steps
+    attributes:
+      label: Étapes pour reproduire
+      placeholder: "1. Créer une partie à 5 joueurs\n2. …"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Résultat attendu
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: Résultat obtenu
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version de l'application
+      placeholder: "0.1.0"
+  - type: input
+    id: device
+    attributes:
+      label: Téléphone et version d'Android
+      placeholder: "Pixel 8, Android 15"
+  - type: textarea
+    id: variants
+    attributes:
+      label: Variantes actives
+      description: Grand Chelem, Payoo 1 bonus, Pari, Écart tournant, Score exact

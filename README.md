@@ -1,0 +1,91 @@
+# Papayoo Reloaded
+
+Application Android pour **compter les points au Papayoo**, avec les variantes de la maison, des graphes de progression, des statistiques par joueur et l'historique des parties.
+
+> État actuel (0.1.0) : le **moteur de règles** est terminé et testé (module `domain`). Les écrans arrivent dans les prochaines versions, d'après les maquettes validées.
+
+## Fonctionnalités prévues
+
+- Création de partie : joueurs déjà connus proposés, placés autour de la table ; score cible ; variantes activables d'un seul interrupteur (les dernières variantes utilisées sont reprises).
+- Variantes : Grand Chelem, Payoo 1 bonus, Pari, Écart tournant (gauche ↔ droite ou rotation progressive), Score exact. Détail des règles : [docs/adr/0003-regles-du-jeu.md](docs/adr/0003-regles-du-jeu.md).
+- Début de manche : à qui chacun donne son écart et combien de cartes, couleur du Papayoo, paris.
+- Fin de manche : saisie rapide (total par joueur) ou détaillée (Payoos cochés), vérification du total de 250.
+- Partie : classement, graphe de progression (détail d'un joueur au toucher), correction d'une manche, arrêt anticipé.
+- Historique : reprendre une partie (même terminée, en relevant la cible) ou la dupliquer.
+- Statistiques par joueur, sur la partie en cours ou sur toutes les parties.
+- Plus tard : saisie par photo des plis (V2), synchronisation entre téléphones.
+
+## Prérequis
+
+| Outil | Version |
+|---|---|
+| Android Studio | Ladybug (2024.2) ou plus récent |
+| JDK | 17 (fourni par Android Studio) |
+| Appareil / émulateur | Android 12 (API 31) minimum |
+
+## Démarrer
+
+1. Ouvrir le dossier dans Android Studio et laisser la synchronisation Gradle se terminer.
+2. Lancer la configuration **app** sur un appareil ou un émulateur.
+
+Sans ordinateur : chaque push sur `main` produit un APK de debug, téléchargeable dans l'onglet **Actions** de GitHub (artefact `papayoo-reloaded-debug-apk`), et chaque version publiée est jointe à sa **Release**.
+
+En ligne de commande :
+
+```bash
+./gradlew assembleDebug                      # APK de debug : app/build/outputs/apk/debug/
+./gradlew :domain:test :app:testDebugUnitTest  # tests unitaires (JVM)
+./gradlew :domain:koverHtmlReport            # couverture : domain/build/reports/kover/html/
+./gradlew ktlintCheck detekt                 # style et analyse statique
+./gradlew ktlintFormat                       # corrige le style automatiquement
+./gradlew lintDebug                          # lint Android
+```
+
+## Organisation du code
+
+```
+domain/   Kotlin pur, sans Android : modèles, règles du jeu, statistiques
+  model/    Joueur, variantes, saisie d'une manche
+  rules/    Distribution, écart, score d'une manche, déroulement d'une partie, classement
+  stats/    Résumés statistiques, statistiques d'un joueur
+app/      Application Android (Compose, Material 3)
+```
+
+Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), les décisions dans [docs/adr/](docs/adr/), l'utilisation dans [docs/GUIDE.md](docs/GUIDE.md).
+
+## Tests
+
+| Type | Emplacement | Couvre |
+|---|---|---|
+| Unitaires (JVM) | `domain/src/test` | Table de distribution, rotation de l'écart, validation et score d'une manche (Grand Chelem, Payoo 1, paris), saisie détaillée, cumul et Score exact, cible relevée, manches héritées, classement avec ex æquo, statistiques |
+
+La couverture du module `domain` doit rester d'au moins 90 % (vérifiée par la CI).
+
+À venir avec les écrans et la base de données : tests instrumentés (Room, migrations) lancés sur émulateur en CI, et tests d'écran.
+
+## Conventions
+
+- Kotlin, style officiel, règles dans `.editorconfig` ; ktlint (style `android_studio`) et detekt (`config/detekt/detekt.yml`) bloquent la CI.
+- Identifiants et noms de fichiers en anglais ; documentation (KDoc, docs) en français.
+- Une classe publique principale par fichier, nommée comme le fichier (les petites classes très liées sont regroupées).
+- Les règles du jeu vivent uniquement dans `domain`, couvertes par des tests ; l'interface ne fait aucun calcul de score.
+- Toute modification du schéma Room incrémentera la version de la base et fournira une migration testée.
+- Chaînes d'interface uniquement dans `res/values` (anglais, par défaut) et `res/values-fr` (français).
+- Versions : [SemVer](https://semver.org/lang/fr/), historique dans [CHANGELOG.md](CHANGELOG.md).
+
+## Versions et Releases
+
+1. Mettre à jour `versionName` et `versionCode` dans `app/build.gradle.kts`, et le CHANGELOG.
+2. Pousser une étiquette `vX.Y.Z` : le workflow `release.yml` vérifie, compile et crée la Release GitHub avec les APK.
+
+## Signature
+
+Les versions de test sont signées avec une clé fixe, `app/debug.keystore`, enregistrée dans le dépôt : chaque nouvel APK s'installe par-dessus le précédent sans perdre les données. Cette clé ne doit pas servir à publier l'application.
+
+La version release est signée seulement si ces Secrets GitHub existent : `RELEASE_KEYSTORE_BASE64` (fichier de clé encodé en base64), `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`. Sinon, l'APK release n'est pas signé et seul l'APK de debug est installable. Si le dépôt devient public, il faudra aussi remplacer la clé de test.
+
+## Intégration continue
+
+- `android.yml`, à chaque push et pull request : ktlint, detekt, build debug (APK téléchargeable), tests unitaires, couverture Kover, lint Android, build release.
+- `release.yml`, à chaque étiquette `v*` : Release GitHub.
+- Dependabot propose chaque semaine les mises à jour Gradle et GitHub Actions.

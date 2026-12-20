@@ -1,0 +1,22 @@
+name: Idée ou évolution
+description: Proposer une fonctionnalité ou une variante de règle
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: Besoin
+      description: Ce qui manque ou ce qui gêne aujourd'hui.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposition
+    validations:
+      required: true
+  - type: textarea
+    id: rules
+    attributes:
+      label: Règles de jeu concernées
+      description: Cas limites, exemples chiffrés.

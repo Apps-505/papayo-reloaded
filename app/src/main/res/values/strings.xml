@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Papayoo Reloaded</string>
+    <string name="home_under_construction">Under construction: the rules engine is ready, the screens are next.</string>
+</resources>
