@@ -1,0 +1,495 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 1,
+    "identityHash": "d1867e20f5e1bc5a3312e414056895b7",
+    "entities": [
+      {
+        "tableName": "players",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `name` TEXT NOT NULL, `created_at` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "name",
+            "columnName": "name",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_players_name",
+            "unique": true,
+            "columnNames": [
+              "name"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_players_name` ON `${TABLE_NAME}` (`name`)"
+          }
+        ]
+      },
+      {
+        "tableName": "games",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `created_at` INTEGER NOT NULL, `target` INTEGER NOT NULL, `finished_at` INTEGER, `finished_manually` INTEGER NOT NULL, `source_game_id` INTEGER, `variant_grand_slam` INTEGER NOT NULL, `variant_payoo_one_bonus` INTEGER NOT NULL, `variant_bet_penalty` TEXT, `variant_bet_penalty_points` INTEGER, `variant_pass_rotation` TEXT, `variant_pass_no_pass_round` INTEGER NOT NULL, `variant_exact_score` INTEGER NOT NULL, FOREIGN KEY(`source_game_id`) REFERENCES `games`(`id`) ON UPDATE NO ACTION ON DELETE SET NULL )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "created_at",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "target",
+            "columnName": "target",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "finishedAt",
+            "columnName": "finished_at",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "finishedManually",
+            "columnName": "finished_manually",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "sourceGameId",
+            "columnName": "source_game_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "variants.grandSlam",
+            "columnName": "variant_grand_slam",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "variants.payooOneBonus",
+            "columnName": "variant_payoo_one_bonus",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "variants.betPenalty",
+            "columnName": "variant_bet_penalty",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "variants.betPenaltyPoints",
+            "columnName": "variant_bet_penalty_points",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "variants.passRotation",
+            "columnName": "variant_pass_rotation",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "variants.passNoPassRound",
+            "columnName": "variant_pass_no_pass_round",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "variants.exactScore",
+            "columnName": "variant_exact_score",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_games_source_game_id",
+            "unique": false,
+            "columnNames": [
+              "source_game_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_games_source_game_id` ON `${TABLE_NAME}` (`source_game_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "games",
+            "onDelete": "SET NULL",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "source_game_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "game_players",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`game_id` INTEGER NOT NULL, `seat` INTEGER NOT NULL, `player_id` INTEGER NOT NULL, PRIMARY KEY(`game_id`, `seat`), FOREIGN KEY(`game_id`) REFERENCES `games`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`player_id`) REFERENCES `players`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "gameId",
+            "columnName": "game_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "seat",
+            "columnName": "seat",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "playerId",
+            "columnName": "player_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "game_id",
+            "seat"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_game_players_game_id_player_id",
+            "unique": true,
+            "columnNames": [
+              "game_id",
+              "player_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_game_players_game_id_player_id` ON `${TABLE_NAME}` (`game_id`, `player_id`)"
+          },
+          {
+            "name": "index_game_players_player_id",
+            "unique": false,
+            "columnNames": [
+              "player_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_game_players_player_id` ON `${TABLE_NAME}` (`player_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "games",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "game_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "players",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "player_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "rounds",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `game_id` INTEGER NOT NULL, `number` INTEGER NOT NULL, `target` INTEGER NOT NULL, `inherited` INTEGER NOT NULL, `papayoo_suit` TEXT, `papayoo_holder_id` INTEGER, `payoo_one_holder_id` INTEGER, FOREIGN KEY(`game_id`) REFERENCES `games`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`papayoo_holder_id`) REFERENCES `players`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`payoo_one_holder_id`) REFERENCES `players`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "gameId",
+            "columnName": "game_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "number",
+            "columnName": "number",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "target",
+            "columnName": "target",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "inherited",
+            "columnName": "inherited",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "papayooSuit",
+            "columnName": "papayoo_suit",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "papayooHolderId",
+            "columnName": "papayoo_holder_id",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "payooOneHolderId",
+            "columnName": "payoo_one_holder_id",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_rounds_game_id_number",
+            "unique": true,
+            "columnNames": [
+              "game_id",
+              "number"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_rounds_game_id_number` ON `${TABLE_NAME}` (`game_id`, `number`)"
+          },
+          {
+            "name": "index_rounds_papayoo_holder_id",
+            "unique": false,
+            "columnNames": [
+              "papayoo_holder_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_rounds_papayoo_holder_id` ON `${TABLE_NAME}` (`papayoo_holder_id`)"
+          },
+          {
+            "name": "index_rounds_payoo_one_holder_id",
+            "unique": false,
+            "columnNames": [
+              "payoo_one_holder_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_rounds_payoo_one_holder_id` ON `${TABLE_NAME}` (`payoo_one_holder_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "games",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "game_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "players",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "papayoo_holder_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "players",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "payoo_one_holder_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "round_scores",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`round_id` INTEGER NOT NULL, `player_id` INTEGER NOT NULL, `trick_points` INTEGER NOT NULL, `bet` INTEGER, PRIMARY KEY(`round_id`, `player_id`), FOREIGN KEY(`round_id`) REFERENCES `rounds`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE , FOREIGN KEY(`player_id`) REFERENCES `players`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "roundId",
+            "columnName": "round_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "playerId",
+            "columnName": "player_id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "trickPoints",
+            "columnName": "trick_points",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "bet",
+            "columnName": "bet",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "round_id",
+            "player_id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_round_scores_player_id",
+            "unique": false,
+            "columnNames": [
+              "player_id"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_round_scores_player_id` ON `${TABLE_NAME}` (`player_id`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "rounds",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "round_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "players",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "player_id"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "last_variants",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER NOT NULL, `enabled` INTEGER NOT NULL, `variant_grand_slam` INTEGER NOT NULL, `variant_payoo_one_bonus` INTEGER NOT NULL, `variant_bet_penalty` TEXT, `variant_bet_penalty_points` INTEGER, `variant_pass_rotation` TEXT, `variant_pass_no_pass_round` INTEGER NOT NULL, `variant_exact_score` INTEGER NOT NULL, PRIMARY KEY(`id`))",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "enabled",
+            "columnName": "enabled",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "variants.grandSlam",
+            "columnName": "variant_grand_slam",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "variants.payooOneBonus",
+            "columnName": "variant_payoo_one_bonus",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "variants.betPenalty",
+            "columnName": "variant_bet_penalty",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "variants.betPenaltyPoints",
+            "columnName": "variant_bet_penalty_points",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "variants.passRotation",
+            "columnName": "variant_pass_rotation",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "variants.passNoPassRound",
+            "columnName": "variant_pass_no_pass_round",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "variants.exactScore",
+            "columnName": "variant_exact_score",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": false,
+          "columnNames": [
+            "id"
+          ]
+        }
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, 'd1867e20f5e1bc5a3312e414056895b7')"
+    ]
+  }
+}

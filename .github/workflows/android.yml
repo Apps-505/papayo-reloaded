@@ -38,6 +38,7 @@ jobs:
           if [ -n "$(git status --porcelain app/schemas)" ]; then
             echo "::error::Schéma Room modifié ou absent du dépôt : committer app/schemas/"
             git status --porcelain app/schemas
+            git diff app/schemas
             find app/schemas -name '*.json' -exec cat {} \;
             exit 1
           fi
