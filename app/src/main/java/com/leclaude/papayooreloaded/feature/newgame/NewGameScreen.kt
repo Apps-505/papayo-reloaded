@@ -111,7 +111,7 @@ fun NewGameScreen(state: NewGameUiState, actions: NewGameActions, modifier: Modi
                         player = player,
                         seat = state.seated.indexOf(player),
                         isDragging = isDragging,
-                        handleModifier = Modifier.draggableHandle(),
+                        dragHandle = { DragHandle(player.name, Modifier.draggableHandle()) },
                         actions = actions,
                     )
                 }
@@ -184,8 +184,8 @@ private fun SeatRow(
     player: Player,
     seat: Int,
     isDragging: Boolean,
-    handleModifier: Modifier,
     actions: NewGameActions,
+    dragHandle: @Composable () -> Unit,
 ) {
     val moveUp = stringResource(R.string.new_game_move_up)
     val moveDown = stringResource(R.string.new_game_move_down)
@@ -224,13 +224,19 @@ private fun SeatRow(
                     contentDescription = stringResource(R.string.new_game_remove_player, player.name),
                 )
             }
-            IconButton(onClick = {}, modifier = handleModifier.clearAndSetSemantics {}) {
-                Icon(
-                    painterResource(R.drawable.ic_drag_handle),
-                    contentDescription = stringResource(R.string.new_game_move_player, player.name),
-                )
-            }
+            dragHandle()
         }
+    }
+}
+
+/** Poignée de glisser-déposer ; masquée pour TalkBack, qui utilise les actions « Monter » / « Descendre ». */
+@Composable
+private fun DragHandle(name: String, modifier: Modifier = Modifier) {
+    IconButton(onClick = {}, modifier = modifier.clearAndSetSemantics {}) {
+        Icon(
+            painterResource(R.drawable.ic_drag_handle),
+            contentDescription = stringResource(R.string.new_game_move_player, name),
+        )
     }
 }
 
