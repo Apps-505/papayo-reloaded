@@ -9,7 +9,12 @@ val releaseKeystorePath: String? = System.getenv("RELEASE_KEYSTORE_PATH")
 
 android {
     namespace = "com.leclaude.papayooreloaded"
-    compileSdk = 37
+    // Compose récent exige l'API 37.1 (version mineure d'Android 17).
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.leclaude.papayooreloaded"
