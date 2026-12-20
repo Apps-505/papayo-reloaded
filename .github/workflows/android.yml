@@ -43,8 +43,9 @@ jobs:
             exit 1
           fi
 
-      - name: Unit tests
-        run: ./gradlew :domain:test :app:testDebugUnitTest
+      # Tests unitaires ; les tests d'écran comparent chaque capture à sa référence (app/src/test/snapshots).
+      - name: Unit and screenshot tests
+        run: ./gradlew :domain:test :app:verifyRoborazziDebug
 
       - name: Couverture (Kover, module domain)
         run: ./gradlew :domain:koverHtmlReport :domain:koverXmlReport :domain:koverVerify
@@ -66,6 +67,7 @@ jobs:
             domain/build/reports/
             build/reports/
             app/schemas/
+            app/build/outputs/roborazzi/
 
   # Tests instrumentés (base Room) sur un émulateur Android 12.
   instrumented:

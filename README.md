@@ -102,7 +102,7 @@ La version release est signée seulement si ces Secrets GitHub existent : `RELEA
 
 ## Intégration continue
 
-- `android.yml`, à chaque push et pull request : ktlint, detekt, build debug (APK téléchargeable), tests unitaires, couverture Kover, lint Android, build release ; tests instrumentés sur émulateur dans un second job.
+- `android.yml`, à chaque push et pull request : ktlint, detekt, build debug (APK téléchargeable), tests unitaires et tests d'écran, couverture Kover, lint Android, build release ; tests instrumentés sur émulateur dans un second job.
 - `release.yml`, à chaque étiquette `v*` : Release GitHub.
 - `screenshots.yml`, à la demande : enregistre et committe les captures de référence des tests d'écran.
 - Dependabot propose chaque semaine les mises à jour Gradle et GitHub Actions ; `dependabot-automerge.yml` fusionne chaque PR de Dependabot dès que la CI est verte sur son dernier commit. Une PR rouge reste ouverte, à corriger à la main.

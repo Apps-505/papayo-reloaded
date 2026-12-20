@@ -24,7 +24,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
 
       - name: Vérifications
-        run: ./gradlew ktlintCheck detekt :domain:test :app:testDebugUnitTest lintDebug
+        run: ./gradlew ktlintCheck detekt :domain:test :app:verifyRoborazziDebug lintDebug
 
       # La clé de publication vient des Secrets GitHub, jamais du dépôt.
       # Sans ces secrets, l'APK release n'est pas signé (non installable) ;
