@@ -4,6 +4,20 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
+### Ajouté
+
+- Base de données Room (joueurs, parties, places, manches, scores, derniers réglages de variantes) et dépôts `PlayerRepository` et `GameRepository` : création, manches, correction, fin anticipée, reprise avec cible relevée, duplication.
+- Règles de fin et de reprise de partie dans le domaine (`GameLifecycle`), choix de variantes mémorisé (`VariantChoice`).
+- Option « manche sans écart » pour la rotation gauche ↔ droite.
+- Injection de dépendances avec Hilt.
+- Tests instrumentés (Room) lancés sur émulateur Android 12 dans la CI ; tests unitaires des conversions base ↔ domaine.
+
+### Modifié
+
+- Identifiant de l'application : `com.leclaude.papayooreloaded`.
+- Outils : Android Gradle Plugin 9.5, Gradle 9.9, Kotlin 2.5, compilation contre l'API 37.1, ktlint 1.8 fixé.
+- Dépendances mises à jour (Dependabot).
+
 ## [0.1.0] - 2026-12-20
 
 ### Ajouté

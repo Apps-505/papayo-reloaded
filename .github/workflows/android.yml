@@ -84,6 +84,9 @@ jobs:
           arch: x86_64
           target: default
           disable-animations: true
+          # Partition de données réduite : l'espace disque du runner ne suffit pas pour la taille par défaut.
+          disk-size: 2048M
+          emulator-options: -no-window -gpu swiftshader_indirect -no-snapshot -noaudio -no-boot-anim -no-metrics
           script: ./gradlew connectedDebugAndroidTest
 
       - name: Upload instrumented test reports

@@ -2,7 +2,7 @@
 
 Application Android pour **compter les points au Papayoo**, avec les variantes de la maison, des graphes de progression, des statistiques par joueur et l'historique des parties.
 
-> État actuel (0.1.0) : le **moteur de règles** est terminé et testé (module `domain`). Les écrans arrivent dans les prochaines versions, d'après les maquettes validées.
+> État actuel : le **moteur de règles** (module `domain`) et la **base de données** (Room) sont terminés et testés. Les écrans arrivent dans les prochaines versions, d'après les maquettes validées.
 
 ## Fonctionnalités prévues
 
@@ -39,6 +39,7 @@ En ligne de commande :
 ./gradlew ktlintCheck detekt                 # style et analyse statique
 ./gradlew ktlintFormat                       # corrige le style automatiquement
 ./gradlew lintDebug                          # lint Android
+./gradlew connectedDebugAndroidTest          # tests instrumentés (appareil ou émulateur)
 ```
 
 ## Organisation du code
@@ -48,7 +49,10 @@ domain/   Kotlin pur, sans Android : modèles, règles du jeu, statistiques
   model/    Joueur, variantes, saisie d'une manche
   rules/    Distribution, écart, score d'une manche, déroulement d'une partie, classement
   stats/    Résumés statistiques, statistiques d'un joueur
-app/      Application Android (Compose, Material 3)
+app/      Application Android (Compose, Material 3, Hilt)
+  data/db/          Room : entités, DAO, conversions
+  data/repository/  Dépôts des joueurs et des parties
+  data/di/          Modules Hilt
 ```
 
 Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), les décisions dans [docs/adr/](docs/adr/), l'utilisation dans [docs/GUIDE.md](docs/GUIDE.md).
@@ -57,11 +61,13 @@ Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTUR
 
 | Type | Emplacement | Couvre |
 |---|---|---|
-| Unitaires (JVM) | `domain/src/test` | Table de distribution, rotation de l'écart, validation et score d'une manche (Grand Chelem, Payoo 1, paris), saisie détaillée, cumul et Score exact, cible relevée, manches héritées, classement avec ex æquo, statistiques |
+| Unitaires (JVM) | `domain/src/test` | Table de distribution, rotation de l'écart, validation et score d'une manche (Grand Chelem, Payoo 1, paris), saisie détaillée, cumul et Score exact, cible relevée, manches héritées, classement avec ex æquo, fin et reprise de partie, choix de variantes, statistiques |
+| Unitaires (JVM) | `app/src/test` | Conversions base ↔ domaine (variantes, parties, manches) |
+| Instrumentés | `app/src/androidTest` | Dépôts sur une vraie base Room : joueurs (tri, noms uniques), création de partie, variantes mémorisées, manches et paris, fin à la cible, correction, fin anticipée, reprise, duplication |
 
-La couverture du module `domain` doit rester d'au moins 90 % (vérifiée par la CI).
+La couverture du module `domain` doit rester d'au moins 90 % (vérifiée par la CI). Les tests instrumentés tournent sur un émulateur Android 12 dans la CI.
 
-À venir avec les écrans et la base de données : tests instrumentés (Room, migrations) lancés sur émulateur en CI, et tests d'écran.
+À venir avec les écrans : tests d'écran.
 
 ## Conventions
 
@@ -69,7 +75,7 @@ La couverture du module `domain` doit rester d'au moins 90 % (vérifiée par la 
 - Identifiants et noms de fichiers en anglais ; documentation (KDoc, docs) en français.
 - Une classe publique principale par fichier, nommée comme le fichier (les petites classes très liées sont regroupées).
 - Les règles du jeu vivent uniquement dans `domain`, couvertes par des tests ; l'interface ne fait aucun calcul de score.
-- Toute modification du schéma Room incrémentera la version de la base et fournira une migration testée.
+- Toute modification du schéma Room incrémente la version de la base et fournit une migration testée ; les schémas sont exportés dans `app/schemas/`.
 - Chaînes d'interface uniquement dans `res/values` (anglais, par défaut) et `res/values-fr` (français).
 - Versions : [SemVer](https://semver.org/lang/fr/), historique dans [CHANGELOG.md](CHANGELOG.md).
 
@@ -86,6 +92,6 @@ La version release est signée seulement si ces Secrets GitHub existent : `RELEA
 
 ## Intégration continue
 
-- `android.yml`, à chaque push et pull request : ktlint, detekt, build debug (APK téléchargeable), tests unitaires, couverture Kover, lint Android, build release.
+- `android.yml`, à chaque push et pull request : ktlint, detekt, build debug (APK téléchargeable), tests unitaires, couverture Kover, lint Android, build release ; tests instrumentés sur émulateur dans un second job.
 - `release.yml`, à chaque étiquette `v*` : Release GitHub.
 - Dependabot propose chaque semaine les mises à jour Gradle et GitHub Actions.

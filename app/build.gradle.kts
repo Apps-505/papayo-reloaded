@@ -93,6 +93,17 @@ room {
     schemaDirectory("$projectDir/schemas")
 }
 
+// Hilt lit les métadonnées Kotlin des classes compilées : sa bibliothèque de lecture
+// doit connaître la version de Kotlin du projet.
+val kotlinVersion = libs.versions.kotlin.get()
+configurations.configureEach {
+    resolutionStrategy.eachDependency {
+        if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
+            useVersion(kotlinVersion)
+        }
+    }
+}
+
 dependencies {
     implementation(project(":domain"))
 
