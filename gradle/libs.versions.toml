@@ -1,6 +1,6 @@
 [versions]
 agp = "8.7.3"
-kotlin = "2.0.21"
+kotlin = "2.5.0"
 coreKtx = "1.15.0"
 lifecycle = "2.8.7"
 activityCompose = "1.9.3"
@@ -10,7 +10,7 @@ ktlintGradle = "12.1.2"
 detekt = "1.23.7"
 # Version de Kotlin avec laquelle detekt a été compilé (voir build.gradle.kts racine).
 detektKotlin = "2.0.10"
-kover = "0.9.0"
+kover = "0.9.11"
 
 [libraries]
 androidx-core-ktx = { group = "androidx.core", name = "core-ktx", version.ref = "coreKtx" }
