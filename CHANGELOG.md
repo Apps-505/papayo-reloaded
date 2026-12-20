@@ -6,6 +6,11 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Ajouté
 
+- Écran d'accueil : partie en cours avec son classement, nouvelle partie, dernières parties terminées.
+- Écran « Nouvelle partie » : joueurs connus proposés, nouveau joueur, placement autour de la table par glisser-déposer (actions TalkBack « Monter » / « Descendre »), répartition des cartes, score cible (valeurs courantes ou libre), variantes avec interrupteur général et aperçu du cycle d'écart.
+- Couleurs dynamiques (clair / sombre selon le téléphone), polices Space Grotesk et Inter.
+- Tests d'écran Roborazzi et workflow d'enregistrement des références.
+
 - Base de données Room (joueurs, parties, places, manches, scores, derniers réglages de variantes) et dépôts `PlayerRepository` et `GameRepository` : création, manches, correction, fin anticipée, reprise avec cible relevée, duplication.
 - Règles de fin et de reprise de partie dans le domaine (`GameLifecycle`), choix de variantes mémorisé (`VariantChoice`).
 - Option « manche sans écart » pour la rotation gauche ↔ droite.

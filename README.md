@@ -2,7 +2,7 @@
 
 Application Android pour **compter les points au Papayoo**, avec les variantes de la maison, des graphes de progression, des statistiques par joueur et l'historique des parties.
 
-> État actuel : le **moteur de règles** (module `domain`) et la **base de données** (Room) sont terminés et testés. Les écrans arrivent dans les prochaines versions, d'après les maquettes validées.
+> État actuel : moteur de règles, base de données et premiers écrans (**accueil** et **nouvelle partie**). Les écrans de jeu (manche, saisie, partie) arrivent au lot suivant.
 
 ## Fonctionnalités prévues
 
@@ -40,6 +40,8 @@ En ligne de commande :
 ./gradlew ktlintFormat                       # corrige le style automatiquement
 ./gradlew lintDebug                          # lint Android
 ./gradlew connectedDebugAndroidTest          # tests instrumentés (appareil ou émulateur)
+./gradlew :app:verifyRoborazziDebug          # tests d'écran (comparaison aux références)
+./gradlew :app:recordRoborazziDebug          # tests d'écran (nouvelles références)
 ```
 
 ## Organisation du code
@@ -50,6 +52,9 @@ domain/   Kotlin pur, sans Android : modèles, règles du jeu, statistiques
   rules/    Distribution, écart, score d'une manche, déroulement d'une partie, classement
   stats/    Résumés statistiques, statistiques d'un joueur
 app/      Application Android (Compose, Material 3, Hilt)
+  feature/home/     Accueil : partie en cours, dernières parties
+  feature/newgame/  Nouvelle partie : joueurs, cible, variantes
+  ui/               Thème, polices, navigation, composants partagés
   data/db/          Room : entités, DAO, conversions
   data/repository/  Dépôts des joueurs et des parties
   data/di/          Modules Hilt
@@ -62,12 +67,13 @@ Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTUR
 | Type | Emplacement | Couvre |
 |---|---|---|
 | Unitaires (JVM) | `domain/src/test` | Table de distribution, rotation de l'écart, validation et score d'une manche (Grand Chelem, Payoo 1, paris), saisie détaillée, cumul et Score exact, cible relevée, manches héritées, classement avec ex æquo, fin et reprise de partie, choix de variantes, statistiques |
-| Unitaires (JVM) | `app/src/test` | Conversions base ↔ domaine (variantes, parties, manches) |
+| Unitaires (JVM) | `app/src/test` | Conversions base ↔ domaine, état de l'accueil, ViewModel de la nouvelle partie (placement, nouveau joueur, cible, variantes, création) |
+| Tests d'écran (Roborazzi) | `app/src/test/.../screenshots` | Accueil (avec parties, vide, sombre, français), nouvelle partie (joueurs, nombre insuffisant, variantes) ; références dans `app/src/test/snapshots/` |
 | Instrumentés | `app/src/androidTest` | Dépôts sur une vraie base Room : joueurs (tri, noms uniques), création de partie, variantes mémorisées, manches et paris, fin à la cible, correction, fin anticipée, reprise, duplication |
 
 La couverture du module `domain` doit rester d'au moins 90 % (vérifiée par la CI). Les tests instrumentés tournent sur un émulateur Android 12 dans la CI.
 
-À venir avec les écrans : tests d'écran.
+Après une modification volontaire de l'interface, mettre à jour les références avec le workflow « Screenshot references » (onglet Actions).
 
 ## Conventions
 
@@ -84,6 +90,10 @@ La couverture du module `domain` doit rester d'au moins 90 % (vérifiée par la 
 1. Mettre à jour `versionName` et `versionCode` dans `app/build.gradle.kts`, et le CHANGELOG.
 2. Pousser une étiquette `vX.Y.Z` : le workflow `release.yml` vérifie, compile et crée la Release GitHub avec les APK.
 
+## Licences
+
+Polices Space Grotesk et Inter : SIL Open Font License 1.1 (`docs/licenses/`).
+
 ## Signature
 
 Les versions de test sont signées avec une clé fixe, `app/debug.keystore`, enregistrée dans le dépôt : chaque nouvel APK s'installe par-dessus le précédent sans perdre les données. Cette clé ne doit pas servir à publier l'application.
@@ -94,4 +104,5 @@ La version release est signée seulement si ces Secrets GitHub existent : `RELEA
 
 - `android.yml`, à chaque push et pull request : ktlint, detekt, build debug (APK téléchargeable), tests unitaires, couverture Kover, lint Android, build release ; tests instrumentés sur émulateur dans un second job.
 - `release.yml`, à chaque étiquette `v*` : Release GitHub.
+- `screenshots.yml`, à la demande : enregistre et committe les captures de référence des tests d'écran.
 - Dependabot propose chaque semaine les mises à jour Gradle et GitHub Actions ; `dependabot-automerge.yml` fusionne chaque PR de Dependabot dès que la CI est verte sur son dernier commit. Une PR rouge reste ouverte, à corriger à la main.

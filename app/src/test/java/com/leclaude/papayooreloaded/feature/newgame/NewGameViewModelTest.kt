@@ -26,7 +26,8 @@ class NewGameViewModelTest {
 
     private val players = FakePlayerRepository(listOf(camille, paul, julie))
     private val games = FakeGameRepository(lastChoice = remembered)
-    private val viewModel = NewGameViewModel(players, games)
+    // Créé à la première utilisation, une fois le dispatcher de test installé par la règle.
+    private val viewModel by lazy { NewGameViewModel(players, games) }
 
     private val state get() = viewModel.uiState.value
 

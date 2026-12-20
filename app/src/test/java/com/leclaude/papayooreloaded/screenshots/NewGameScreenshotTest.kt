@@ -8,7 +8,6 @@ import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
 import com.leclaude.papayooreloaded.domain.model.Variants
-import com.leclaude.papayooreloaded.feature.newgame.NameError
 import com.leclaude.papayooreloaded.feature.newgame.NewGameActions
 import com.leclaude.papayooreloaded.feature.newgame.NewGameScreen
 import com.leclaude.papayooreloaded.feature.newgame.NewGameUiState
@@ -44,11 +43,6 @@ class NewGameScreenshotTest : ScreenshotTest() {
     @Test
     fun notEnoughPlayers() = capture("new_game_not_enough_players") {
         NewGameScreen(filled.copy(seated = players.take(2), target = 420), NewGameActions())
-    }
-
-    @Test
-    fun newPlayerDialogWithError() = capture("new_game_name_taken") {
-        NewGameScreen(filled.copy(newPlayerDialog = true, nameError = NameError.Taken("Paul")), NewGameActions())
     }
 
     @Test

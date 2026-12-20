@@ -79,7 +79,20 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 - **Schéma Room** : incrémenter `PapayooDatabase.version`, ajouter une migration et son test ; committer le nouveau schéma exporté dans `app/schemas/`.
 - **Synchronisation** (plus tard) : nouvelle implémentation des interfaces de dépôts, liée dans `data/di/DataModule.kt`.
 
+## Interface (`app/feature`, `app/ui`)
+
+Voir [ADR 0005](adr/0005-interface.md).
+
+| Écran | Fichiers | Rôle |
+|---|---|---|
+| Accueil | `feature/home/` | Partie en cours (classement), nouvelle partie, 3 dernières parties terminées |
+| Nouvelle partie | `feature/newgame/` | Joueurs (placement, nouveau joueur), score cible, variantes ; retour à l'accueil après création |
+
+- Chaque écran : `<Nom>Route` (ViewModel Hilt, navigation) et `<Nom>Screen` sans état, testé par des captures.
+- L'état de l'accueil est calculé par `HomeUiMapper` (fonction pure, testée) à partir des parties et des joueurs.
+- Navigation : `ui/navigation/PapayooNavHost.kt`.
+
 ## À venir
 
-- Écrans des maquettes et tests d'écran.
-- Export/import JSON des données.
+- Écrans de jeu : début de manche, saisie, partie en cours ; choix clair / sombre sur l'accueil.
+- Historique, statistiques, export/import JSON des données.
