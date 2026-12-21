@@ -40,7 +40,7 @@ object PlayerStatsUiMapper {
         val sorted = players.sortedBy { it.id.value }
         val index = sorted.indexOfFirst { it.id == player }
         if (index < 0) return PlayerStatsUiState(loading = false)
-        val current = GameLifecycle.current(games)?.takeIf { player in it.setup.players }
+        val current = GameLifecycle.current(games)?.takeIf { player in it.progress.allPlayers }
         val effective = if (current == null) StatsScope.ALL_GAMES else scope
         val stats = if (effective == StatsScope.CURRENT_GAME && current != null) {
             PlayerStats.of(player, listOf(current.forStats()), includeInherited = true)
@@ -48,8 +48,10 @@ object PlayerStatsUiMapper {
             PlayerStats.of(player, games.map { it.forStats() })
         }
         val standing = current?.takeIf { effective == StatsScope.CURRENT_GAME }?.progress?.let { progress ->
-            val ranked = progress.ranking.first { it.player == player }
-            CurrentStanding(ranked.place, progress.ranking.size, ranked.total)
+            // Un joueur parti de la partie n'a plus de place au classement.
+            progress.ranking.firstOrNull { it.player == player }?.let { ranked ->
+                CurrentStanding(ranked.place, progress.ranking.size, ranked.total)
+            }
         }
         return PlayerStatsUiState(
             loading = false,

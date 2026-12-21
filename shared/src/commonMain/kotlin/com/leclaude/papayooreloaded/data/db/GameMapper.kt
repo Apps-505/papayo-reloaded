@@ -9,6 +9,7 @@ import com.leclaude.papayooreloaded.domain.rules.FinishState
 import com.leclaude.papayooreloaded.domain.rules.GameSetup
 import com.leclaude.papayooreloaded.domain.rules.RoundRecord
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
+import com.leclaude.papayooreloaded.domain.rules.SetupChange
 
 /** Conversion entre les lignes de la base et les parties du domaine. */
 object GameMapper {
@@ -28,8 +29,49 @@ object GameMapper {
                 bets = details.draftBets.associate { PlayerId(it.playerId) to it.bet },
             ),
             lastActivityAt = maxOf(game.lastActivityAt, game.createdAt),
+            changes = details.changes.map(::toChange).sortedBy { it.beforeRound },
         )
     }
+
+    fun toChange(details: SetupChangeWithPlayers): SetupChange {
+        val change = details.change
+        val players = details.players.sortedBy { it.seat }
+        return SetupChange(
+            beforeRound = change.beforeRound,
+            setup = GameSetup(
+                players = players.map { PlayerId(it.playerId) },
+                variants = VariantsMapper.toDomain(change.variants),
+                firstDealer = PlayerId(change.nextDealerId),
+                dealerRotation = DealerRotation.valueOf(change.dealerRotation),
+            ),
+            arrivals = players.mapNotNull { player -> player.arrivalScore?.let { PlayerId(player.playerId) to it } }
+                .toMap(),
+            previousTarget = change.previousTarget,
+            target = change.target,
+        )
+    }
+
+    /** Ligne d'un changement ; l'identifiant est attribué à l'insertion. */
+    fun toChangeEntity(gameId: Long, change: SetupChange): SetupChangeEntity = SetupChangeEntity(
+        gameId = gameId,
+        beforeRound = change.beforeRound,
+        variants = VariantsMapper.toColumns(change.setup.variants),
+        nextDealerId = change.setup.firstDealer.value,
+        dealerRotation = change.setup.dealerRotation.name,
+        previousTarget = change.previousTarget,
+        target = change.target,
+    )
+
+    /** Joueurs d'un changement ; `changeId` est complété à l'insertion. */
+    fun toChangePlayerEntities(change: SetupChange): List<SetupChangePlayerEntity> =
+        change.setup.players.mapIndexed { seat, player ->
+            SetupChangePlayerEntity(
+                changeId = 0,
+                seat = seat,
+                playerId = player.value,
+                arrivalScore = change.arrivals[player],
+            )
+        }
 
     private fun setup(details: GameWithDetails): GameSetup {
         val players = details.players.sortedBy { it.seat }.map { PlayerId(it.playerId) }

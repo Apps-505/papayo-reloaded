@@ -14,6 +14,7 @@ import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
 import com.leclaude.papayooreloaded.domain.model.Variants
+import com.leclaude.papayooreloaded.domain.rules.GameEdit
 import com.leclaude.papayooreloaded.domain.rules.GameLifecycle
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import kotlinx.coroutines.flow.first
@@ -35,6 +36,7 @@ class GameRepositoryTest {
     private lateinit var database: PapayooDatabase
     private lateinit var games: DefaultGameRepository
     private lateinit var seating: List<PlayerId>
+    private lateinit var players: DefaultPlayerRepository
 
     private val variants = Variants(
         grandSlam = true,
@@ -46,7 +48,7 @@ class GameRepositoryTest {
     fun setUp() = runTest {
         database = inMemoryDatabase()
         val time = FakeTimeSource()
-        val players = DefaultPlayerRepository(database.playerDao(), time)
+        players = DefaultPlayerRepository(database.playerDao(), time)
         seating = listOf("Camille", "Paul", "Julie").map { players.addPlayer(it).getOrThrow().id }
         games = DefaultGameRepository(database, database.gameDao(), database.lastVariantsDao(), time)
     }
@@ -175,6 +177,56 @@ class GameRepositoryTest {
         assertEquals(mapOf(seating[1] to 20), game(id).draft.bets)
         games.addRound(id, round(100, 50, 100))
         assertEquals(RoundDraft.EMPTY, game(id).draft)
+    }
+
+    @Test
+    fun editingAGameStoresTheChangeForTheNextRound() = runTest {
+        val id = games.createGame(seating, 300, VariantChoice(enabled = true, variants = variants))
+        games.addRound(id, round(100, 50, 100))
+        val sam = players.addPlayer("Sam").getOrThrow().id
+        val newSeating = seating + sam
+        games.saveDraft(id, RoundDraft(papayooSuit = Suit.HEARTS, bets = mapOf(seating[0] to 50)))
+        games.editGame(
+            id,
+            GameEdit(newSeating, Variants.NONE, sam, DealerRotation.COUNTERCLOCKWISE, 400, mapOf(sam to 83)),
+        )
+
+        val edited = game(id)
+        val change = edited.changes.single()
+        assertEquals(2, change.beforeRound)
+        assertEquals(newSeating, change.setup.players)
+        assertEquals(mapOf(sam to 83), change.arrivals)
+        assertEquals(300 to 400, change.previousTarget to change.target)
+        assertEquals(400, edited.target)
+        assertEquals(sam, edited.progress.nextRound.dealer)
+        // Joueurs changés pendant une manche commencée : son début est effacé.
+        assertEquals(RoundDraft.EMPTY, edited.draft)
+
+        games.addRound(
+            id,
+            RoundInput(trickPoints = mapOf(seating[0] to 50, seating[1] to 50, seating[2] to 50, sam to 100)),
+        )
+        assertEquals(83 + 100, game(id).progress.totals.getValue(sam))
+        // Sam joue désormais : une manche à trois joueurs est refusée.
+        assertFailsWith<IllegalArgumentException> {
+            games.addRound(id, round(100, 50, 100))
+        }
+    }
+
+    @Test
+    fun changingOnlyVariantsDuringARoundKeepsItsStart() = runTest {
+        val id = games.createGame(seating, 300, VariantChoice(enabled = true, variants = variants))
+        val draft = RoundDraft(papayooSuit = Suit.HEARTS, bets = mapOf(seating[0] to 50))
+        games.saveDraft(id, draft)
+        val edit =
+            GameEdit(seating, variants.copy(grandSlam = false), seating[0], DealerRotation.CLOCKWISE, 300, emptyMap())
+        games.editGame(id, edit)
+        assertEquals(draft, game(id).draft)
+        games.editGame(id, edit.copy(variants = Variants.NONE))
+        assertEquals(RoundDraft(papayooSuit = Suit.HEARTS), game(id).draft)
+        // Retour aux paramètres d'origine : plus aucun changement.
+        games.editGame(id, edit.copy(variants = variants))
+        assertEquals(emptyList(), game(id).changes)
     }
 
     @Test

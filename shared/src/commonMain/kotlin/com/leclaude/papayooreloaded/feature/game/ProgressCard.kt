@@ -82,7 +82,10 @@ private fun SeriesDetail(series: ScoreSeries) {
                 horizontalArrangement = Arrangement.spacedBy(4.dp),
                 verticalArrangement = Arrangement.spacedBy(4.dp),
             ) {
-                series.cumulative.forEachIndexed { index, total ->
+                series.rounds.forEachIndexed { index, result ->
+                    val total = series.points[index + 1]
+                    // Manche jouée sans ce joueur : pas de case.
+                    if (result == null || total == null) return@forEachIndexed
                     Surface(shape = RoundedCornerShape(10.dp), color = MaterialTheme.colorScheme.surface) {
                         Column(
                             modifier = Modifier
@@ -97,7 +100,7 @@ private fun SeriesDetail(series: ScoreSeries) {
                             )
                             Text(total.toString(), style = ScoreTextStyle)
                             Text(
-                                text = signed(series.rounds[index]),
+                                text = signed(result),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )

@@ -44,6 +44,7 @@ import com.leclaude.papayooreloaded.resources.action_cancel
 import com.leclaude.papayooreloaded.resources.action_delete
 import com.leclaude.papayooreloaded.resources.action_finish
 import com.leclaude.papayooreloaded.resources.back
+import com.leclaude.papayooreloaded.resources.edit_game
 import com.leclaude.papayooreloaded.resources.game_dealer
 import com.leclaude.papayooreloaded.resources.game_finish_confirm_text
 import com.leclaude.papayooreloaded.resources.game_finish_confirm_title
@@ -60,6 +61,7 @@ import com.leclaude.papayooreloaded.resources.game_undo_confirm_text
 import com.leclaude.papayooreloaded.resources.home_target
 import com.leclaude.papayooreloaded.resources.home_winners
 import com.leclaude.papayooreloaded.resources.ic_arrow_back
+import com.leclaude.papayooreloaded.resources.ic_edit
 import com.leclaude.papayooreloaded.resources.ic_undo
 import com.leclaude.papayooreloaded.resources.points_remaining
 import com.leclaude.papayooreloaded.resources.rounds_count
@@ -79,6 +81,7 @@ fun GameRoute(
     onNextRound: () -> Unit,
     onEditRound: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    onEditGame: () -> Unit = {},
     onPlayerStats: (PlayerId, Boolean) -> Unit = { _, _ -> },
     viewModel: GameViewModel = koinViewModel(),
 ) {
@@ -89,6 +92,7 @@ fun GameRoute(
             onBack = onBack,
             onNextRound = onNextRound,
             onEditRound = onEditRound,
+            onEditGame = onEditGame,
             onFinish = viewModel::finishGame,
             onDeleteLastRound = viewModel::deleteLastRound,
             onPlayerStats = { player -> onPlayerStats(player, state.game?.finished == false) },
@@ -116,10 +120,10 @@ fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Mo
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item(key = "header") {
-                Header(game, onBack = actions.onBack, onUndo = { confirmUndo = true })
+                Header(game, onBack = actions.onBack, onUndo = { confirmUndo = true }, onEdit = actions.onEditGame)
             }
             if (game.finished) item(key = "finished") { FinishedBanner(game.winners) }
-            item(key = "ranking") { RankingCard(game.ranking, actions.onPlayerStats) }
+            item(key = "ranking") { RankingCard(game.ranking, game.departed, actions.onPlayerStats) }
             if (game.rounds.isNotEmpty()) {
                 item(key = "chart") {
                     ProgressCard(game, selected = selected, onSelect = { selected = it })
@@ -160,7 +164,7 @@ fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Mo
 }
 
 @Composable
-private fun Header(game: GameUi, onBack: () -> Unit, onUndo: () -> Unit) {
+private fun Header(game: GameUi, onBack: () -> Unit, onUndo: () -> Unit, onEdit: () -> Unit) {
     val date = Dates.dayMonth(game.createdAt, rememberDateNames())
     Row(verticalAlignment = Alignment.CenterVertically) {
         IconButton(onClick = onBack) {
@@ -178,6 +182,12 @@ private fun Header(game: GameUi, onBack: () -> Unit, onUndo: () -> Unit) {
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+        }
+        // Une partie terminée se reprend depuis l'historique ; en cours, ses paramètres se modifient.
+        if (!game.finished) {
+            IconButton(onClick = onEdit) {
+                Icon(painterResource(Res.drawable.ic_edit), contentDescription = stringResource(Res.string.edit_game))
+            }
         }
         if (game.rounds.isNotEmpty()) {
             IconButton(onClick = onUndo) {
@@ -208,49 +218,57 @@ private fun FinishedBanner(winners: List<String>) {
 }
 
 @Composable
-private fun RankingCard(ranking: List<GameRankingRow>, onPlayerStats: (PlayerId) -> Unit) {
-    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
-        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
-            ranking.forEachIndexed { index, row ->
-                if (index > 0) HorizontalDivider()
-                Row(
-                    modifier = Modifier
-                        .clickable(
-                            onClickLabel = stringResource(Res.string.game_player_stats),
-                            onClick = { onPlayerStats(row.playerId) },
-                        )
-                        .padding(vertical = 10.dp),
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.spacedBy(10.dp),
-                ) {
-                    Text("${row.place}.", style = ScoreTextStyle, modifier = Modifier.width(22.dp))
-                    PlayerAvatar(name = row.name, colorIndex = row.colorIndex, size = 28.dp)
-                    Column(modifier = Modifier.weight(1f)) {
-                        Text(row.name, style = MaterialTheme.typography.titleSmall)
-                        if (row.remaining > 0) {
+private fun RankingCard(ranking: List<GameRankingRow>, departed: List<DepartedRow>, onPlayerStats: (PlayerId) -> Unit) {
+    Column(verticalArrangement = Arrangement.spacedBy(16.dp)) {
+        Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+            Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
+                ranking.forEachIndexed { index, row ->
+                    if (index > 0) HorizontalDivider()
+                    Row(
+                        modifier = Modifier
+                            .clickable(
+                                onClickLabel = stringResource(Res.string.game_player_stats),
+                                onClick = { onPlayerStats(row.playerId) },
+                            )
+                            .padding(vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(10.dp),
+                    ) {
+                        Text("${row.place}.", style = ScoreTextStyle, modifier = Modifier.width(22.dp))
+                        PlayerAvatar(name = row.name, colorIndex = row.colorIndex, size = 28.dp)
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(row.name, style = MaterialTheme.typography.titleSmall)
+                            if (row.remaining > 0) {
+                                Text(
+                                    text = pluralStringResource(
+                                        Res.plurals.points_remaining,
+                                        row.remaining,
+                                        row.remaining,
+                                    ),
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                )
+                            }
+                        }
+                        row.lastRound?.let {
                             Text(
-                                text = pluralStringResource(Res.plurals.points_remaining, row.remaining, row.remaining),
+                                text = signed(it),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                             )
                         }
-                    }
-                    row.lastRound?.let {
                         Text(
-                            text = signed(it),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            text = row.total.toString(),
+                            style = ScoreTextStyle.copy(fontSize = 20.sp),
+                            textAlign = TextAlign.End,
+                            modifier = Modifier.width(52.dp),
                         )
                     }
-                    Text(
-                        text = row.total.toString(),
-                        style = ScoreTextStyle.copy(fontSize = 20.sp),
-                        textAlign = TextAlign.End,
-                        modifier = Modifier.width(52.dp),
-                    )
                 }
             }
         }
+        // Joueurs partis en cours de partie : hors classement.
+        if (departed.isNotEmpty()) DepartedCard(departed)
     }
 }
 
@@ -266,10 +284,11 @@ private fun RoundsCard(game: GameUi, onEditRound: (Int) -> Unit) {
             )
             TableRow(label = "", values = game.players.map { it.take(NAME_ABBREVIATION) }, header = true)
             game.rounds.forEach { round ->
+                game.changes.firstOrNull { it.beforeRound == round.number }?.let { ChangeLine(it) }
                 HorizontalDivider()
                 TableRow(
                     label = stringResource(Res.string.game_round_short, round.number),
-                    values = round.results.map(Int::toString),
+                    values = round.results.map { it?.toString() ?: "–" },
                     header = false,
                     modifier = Modifier
                         .heightIn(min = 44.dp)

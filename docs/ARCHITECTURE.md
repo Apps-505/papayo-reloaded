@@ -32,7 +32,8 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | `RoundInput` | Saisie d'une manche : points des plis, Papayoo, Payoo 1, paris |
 | `CardTally` | Saisie détaillée : Payoos cochés → points des plis, cartes manquantes ou en double |
 | `RoundScorer` | Validation de la saisie et score de la manche (Grand Chelem, Payoo 1 bonus, paris) |
-| `GameEngine` | Rejoue les manches : cumul, Score exact, cible atteinte |
+| `GameEngine` | Rejoue les manches et les changements de paramètres : règles de chaque manche (`RoundRules`), cumul, Score exact, cible atteinte |
+| `SetupChange`, `GameEditing` | Modifier une partie en cours : joueurs, variantes, donneur, sens, cible, à partir de la prochaine manche |
 | `Ranking` | Classement, ex æquo, gagnants |
 | `ValueSummary`, `PlayerStats` | Moyenne, médiane, min, max, écart type, paris, victoires… |
 
@@ -58,6 +59,8 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | `last_variants` | Une ligne : derniers réglages de variantes et état de l'interrupteur | `id` = 0 |
 | `draft_bets` | Paris annoncés au début de la manche en cours (la couleur du Papayoo est dans `games.draft_papayoo_suit`) | (`game_id`, `player_id`) |
 | `app_settings` | Une ligne : réglages de l'application (thème) | `id` = 0 |
+| `setup_changes` | Changement de paramètres en cours de partie, valable à partir de `before_round` : variantes, donneur de cette manche, sens, cible avant/après ([ADR 0012](adr/0012-modifier-une-partie.md)) | `id` auto ; (`game_id`, `before_round`) unique |
+| `setup_change_players` | Joueurs présents après un changement, à leur place ; score d'arrivée de ceux qui arrivent | (`change_id`, `seat`) |
 
 - Supprimer une partie supprime ses joueurs placés et ses manches (CASCADE) ; un joueur utilisé dans une partie ne peut pas être supprimé (RESTRICT).
 - Les variantes sont stockées en colonnes ; leurs codes texte (`VariantsMapper`) sont figés.

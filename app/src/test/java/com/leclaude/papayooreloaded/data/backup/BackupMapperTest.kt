@@ -49,7 +49,8 @@ class BackupMapperTest {
         )
         val otherApp = text.replace("\"papayoo-reloaded\"", "\"autre\"")
         assertEquals(BackupError.NOT_A_BACKUP, assertFailsWith<BackupException> { BackupMapper.decode(otherApp) }.error)
-        val newer = text.replace("\"version\": 1", "\"version\": 2")
+        val current = BackupFile.CURRENT_VERSION
+        val newer = text.replace("\"version\": $current", "\"version\": ${current + 1}")
         assertEquals(BackupError.NEWER_VERSION, assertFailsWith<BackupException> { BackupMapper.decode(newer) }.error)
     }
 

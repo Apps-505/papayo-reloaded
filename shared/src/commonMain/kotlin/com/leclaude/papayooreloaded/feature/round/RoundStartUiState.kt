@@ -29,7 +29,7 @@ sealed interface PassDirection {
     }
 }
 
-/** Un joueur à la table. [colorIndex] : sa place. */
+/** Un joueur à la table. [colorIndex] : sa couleur dans la partie (ordre d'arrivée). */
 data class SeatUi(val id: PlayerId, val name: String, val colorIndex: Int)
 
 data class PassUi(val from: SeatUi, val to: SeatUi)
@@ -58,26 +58,27 @@ data class RoundStartUiState(val loading: Boolean = true, val round: RoundStartU
 object RoundStartUiMapper {
     fun map(game: SavedGame, players: List<Player>): RoundStartUi {
         val names = players.associate { it.id to it.name }
-        val seating = game.setup.players
-        val seats = seating.mapIndexed { index, id -> SeatUi(id, names[id].orEmpty(), index) }
-        val rotation = game.setup.variants.passRotation
-        val round = game.progress.nextRoundNumber
-        val direction = { number: Int ->
-            PassDirection.of(PassPlanner.seatOffset(number, seating.size, rotation), seating.size, rotation)
+        // Règles de la manche à jouer : joueurs présents, variantes, donneur et rang dans le cycle d'écart.
+        val rules = game.progress.nextRound
+        val seating = rules.players
+        val seats = seating.map { id -> SeatUi(id, names[id].orEmpty(), game.progress.allPlayers.indexOf(id)) }
+        val rotation = rules.variants.passRotation
+        val direction = { passRound: Int ->
+            PassDirection.of(PassPlanner.seatOffset(passRound, seating.size, rotation), seating.size, rotation)
         }
         return RoundStartUi(
             gameId = game.id,
-            roundNumber = round,
-            dealer = names[game.setup.dealer(round)].orEmpty(),
-            direction = direction(round),
-            nextDirection = direction(round + 1),
+            roundNumber = rules.number,
+            dealer = names[rules.dealer].orEmpty(),
+            direction = direction(rules.passRound),
+            nextDirection = direction(rules.passRound + 1),
             cardsToPass = DealRules.cardsToPass(seating.size),
-            passes = PassPlanner.passes(round, seating, rotation).map { pass ->
+            passes = rules.passes.map { pass ->
                 PassUi(from = seats[seating.indexOf(pass.from)], to = seats[seating.indexOf(pass.to)])
             },
             seats = seats,
             papayooSuit = game.draft.papayooSuit,
-            betsEnabled = game.setup.variants.bet != null,
+            betsEnabled = rules.variants.bet != null,
             bets = game.draft.bets,
         )
     }

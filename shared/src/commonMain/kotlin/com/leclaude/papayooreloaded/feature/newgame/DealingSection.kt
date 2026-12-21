@@ -29,10 +29,17 @@ import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Choix du premier donneur : un seul joueur sélectionné (comportement de bouton radio). */
+/**
+ * Choix du donneur : un seul joueur sélectionné (comportement de bouton radio).
+ * [description] : texte lu par TalkBack (par défaut « Premier donneur : … »).
+ */
 @Composable
-internal fun DealerButton(name: String, selected: Boolean, onClick: () -> Unit) {
-    val description = stringResource(Res.string.new_game_dealer_button, name)
+internal fun DealerButton(
+    name: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    description: String = stringResource(Res.string.new_game_dealer_button, name),
+) {
     IconButton(
         onClick = onClick,
         modifier = Modifier.semantics(mergeDescendants = true) {

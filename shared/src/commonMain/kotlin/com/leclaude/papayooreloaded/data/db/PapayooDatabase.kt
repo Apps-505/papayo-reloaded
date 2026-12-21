@@ -8,7 +8,7 @@ import androidx.room3.RoomDatabaseConstructor
 
 /**
  * Base de l'application. Toute modification du schéma incrémente [version] et fournit une migration
- * (automatique quand Room sait la déduire), testée à partir des schémas exportés dans `app/schemas/`.
+ * (automatique quand Room sait la déduire), testée à partir des schémas exportés dans `shared/schemas/`.
  */
 @Database(
     entities = [
@@ -20,14 +20,18 @@ import androidx.room3.RoomDatabaseConstructor
         LastVariantsEntity::class,
         DraftBetEntity::class,
         AppSettingsEntity::class,
+        SetupChangeEntity::class,
+        SetupChangePlayerEntity::class,
     ],
-    version = 3,
+    version = 4,
     exportSchema = true,
     autoMigrations = [
         // 2 : premier donneur, sens de rotation, saisie du début de manche, réglages (colonnes et tables ajoutées).
         AutoMigration(from = 1, to = 2),
         // 3 : dernière activité d'une partie, dernier export, report du rappel de sauvegarde (colonnes ajoutées).
         AutoMigration(from = 2, to = 3),
+        // 4 : changements de paramètres en cours de partie (tables ajoutées).
+        AutoMigration(from = 3, to = 4),
     ],
 )
 @ConstructedBy(PapayooDatabaseConstructor::class)

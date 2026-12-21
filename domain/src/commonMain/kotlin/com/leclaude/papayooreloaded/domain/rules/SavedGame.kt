@@ -9,6 +9,8 @@ data class FinishState(val at: Long, val manual: Boolean)
  * Une partie enregistrée, telle que la couche données la fournit.
  *
  * @property sourceGameId partie d'origine si celle-ci est une copie (partie dupliquée).
+ * @property setup paramètres à la création ; ceux en vigueur sont dans [progress] (`progress.setup`).
+ * @property changes changements de paramètres en cours de partie (voir [GameEditing]).
  * @property draft saisie du début de la manche en cours (couleur du Papayoo, paris).
  * @property lastActivityAt dernière utilisation (création, reprise, début de manche, manche ajoutée,
  *   corrigée ou supprimée) ; jamais avant [createdAt].
@@ -23,8 +25,9 @@ data class SavedGame(
     val sourceGameId: Long? = null,
     val draft: RoundDraft = RoundDraft.EMPTY,
     val lastActivityAt: Long = createdAt,
+    val changes: List<SetupChange> = emptyList(),
 ) {
-    val progress: GameProgress by lazy { GameEngine.progress(setup, records, target) }
+    val progress: GameProgress by lazy { GameEngine.progress(setup, records, target, changes) }
 
     val isFinished: Boolean get() = finish != null
 }

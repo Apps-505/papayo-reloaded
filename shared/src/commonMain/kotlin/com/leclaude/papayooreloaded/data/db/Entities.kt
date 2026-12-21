@@ -203,3 +203,65 @@ data class AppSettingsEntity(
         const val SINGLE_ROW_ID = 0
     }
 }
+
+/**
+ * Changement de paramètres d'une partie commencée, valable à partir de la manche `before_round`
+ * (voir `SetupChange`). Les joueurs présents ensuite sont dans `setup_change_players`.
+ */
+@Entity(
+    tableName = "setup_changes",
+    foreignKeys = [
+        ForeignKey(
+            entity = GameEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["game_id"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+        ForeignKey(
+            entity = PlayerEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["next_dealer_id"],
+            onDelete = ForeignKey.RESTRICT,
+        ),
+    ],
+    indices = [Index(value = ["game_id", "before_round"], unique = true), Index("next_dealer_id")],
+)
+data class SetupChangeEntity(
+    @PrimaryKey(autoGenerate = true) val id: Long = 0,
+    @ColumnInfo(name = "game_id") val gameId: Long,
+    @ColumnInfo(name = "before_round") val beforeRound: Int,
+    @Embedded(prefix = "variant_") val variants: VariantsColumns,
+    /** Donneur de la manche `before_round`. */
+    @ColumnInfo(name = "next_dealer_id") val nextDealerId: Long,
+    @ColumnInfo(name = "dealer_rotation") val dealerRotation: String,
+    /** Cible avant et après le changement ; null si elle ne change pas. */
+    @ColumnInfo(name = "previous_target") val previousTarget: Int?,
+    val target: Int?,
+)
+
+/** Joueur présent après un changement, à sa place autour de la table ; `arrival_score` s'il arrive ou revient. */
+@Entity(
+    tableName = "setup_change_players",
+    primaryKeys = ["change_id", "seat"],
+    foreignKeys = [
+        ForeignKey(
+            entity = SetupChangeEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["change_id"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+        ForeignKey(
+            entity = PlayerEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["player_id"],
+            onDelete = ForeignKey.RESTRICT,
+        ),
+    ],
+    indices = [Index(value = ["change_id", "player_id"], unique = true), Index("player_id")],
+)
+data class SetupChangePlayerEntity(
+    @ColumnInfo(name = "change_id") val changeId: Long,
+    val seat: Int,
+    @ColumnInfo(name = "player_id") val playerId: Long,
+    @ColumnInfo(name = "arrival_score") val arrivalScore: Int?,
+)

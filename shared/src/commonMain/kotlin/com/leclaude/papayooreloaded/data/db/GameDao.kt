@@ -71,6 +71,22 @@ abstract class GameDao {
     @Insert
     abstract suspend fun insertDraftBets(bets: List<DraftBetEntity>)
 
+    @Insert
+    abstract suspend fun insertChange(change: SetupChangeEntity): Long
+
+    @Insert
+    abstract suspend fun insertChangePlayers(players: List<SetupChangePlayerEntity>)
+
+    @Query("DELETE FROM setup_changes WHERE game_id = :gameId AND before_round >= :fromRound")
+    abstract suspend fun deleteChangesFrom(gameId: Long, fromRound: Int)
+
+    /** Ajoute un changement de paramètres et ses joueurs, en une transaction. */
+    @Transaction
+    open suspend fun insertChangeWithPlayers(change: SetupChangeEntity, players: List<SetupChangePlayerEntity>) {
+        val changeId = insertChange(change)
+        insertChangePlayers(players.map { it.copy(changeId = changeId) })
+    }
+
     /** Remplace la saisie du début de manche, en une transaction. */
     @Transaction
     open suspend fun replaceDraft(gameId: Long, suit: String?, bets: List<DraftBetEntity>) {

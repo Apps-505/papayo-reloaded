@@ -48,9 +48,9 @@ private class ChartFrame(
 
     fun y(value: Int): Float = top + height * (maxValue - value) / (maxValue - minValue).coerceAtLeast(1)
 
-    /** Points d'une courbe : départ à 0, puis le score après chaque manche. */
-    fun points(cumulative: List<Int>): List<Offset> =
-        listOf(Offset(x(0), y(0))) + cumulative.mapIndexed { index, value -> Offset(x(index + 1), y(value)) }
+    /** Points d'une courbe (voir [ScoreSeries.points]) ; null quand le joueur n'est pas dans la partie. */
+    fun points(values: List<Int?>): List<Offset?> =
+        values.mapIndexed { index, value -> value?.let { Offset(x(index), y(it)) } }
 }
 
 /**
@@ -71,8 +71,8 @@ fun ScoreChart(
     val targetColor = MaterialTheme.colorScheme.secondary
     val gridColor = MaterialTheme.colorScheme.outlineVariant
     val description = stringResource(Res.string.game_chart_description)
-    val rounds = series.firstOrNull()?.cumulative?.size ?: 0
-    val values = series.flatMap { it.cumulative } + listOf(0, target)
+    val rounds = (series.firstOrNull()?.points?.size ?: 1) - 1
+    val values = series.flatMap { it.points.filterNotNull() } + listOf(0, target)
     val minValue = values.min()
     val maxValue = values.max()
     Canvas(
@@ -119,17 +119,19 @@ private fun tappedSeries(
     radius: Float,
     selected: Int?,
 ): Int? {
-    val nearest = series.indices.minByOrNull { distance(frame.points(series[it].cumulative), tap) }
-    val hit = nearest?.takeIf { distance(frame.points(series[it].cumulative), tap) < radius }
+    val nearest = series.indices.minByOrNull { distance(frame.points(series[it].points), tap) }
+    val hit = nearest?.takeIf { distance(frame.points(series[it].points), tap) < radius }
     return if (hit == null || hit == selected) null else hit
 }
 
 /** Courbe sélectionnée : trait épais, points et score à chaque manche. */
 private fun DrawScope.drawSelected(frame: ChartFrame, line: ScoreSeries, textMeasurer: TextMeasurer, style: TextStyle) {
     drawSeries(frame, line, alpha = 1f, width = 4.dp.toPx())
-    frame.points(line.cumulative).drop(1).forEachIndexed { round, point ->
+    frame.points(line.points).forEachIndexed { index, point ->
+        val value = line.points[index]
+        if (index == 0 || point == null || value == null) return@forEachIndexed
         drawCircle(playerColor(line.colorIndex), radius = 4.dp.toPx(), center = point)
-        val label = textMeasurer.measure(line.cumulative[round].toString(), style)
+        val label = textMeasurer.measure(value.toString(), style)
         drawText(label, topLeft = Offset(point.x - label.size.width / 2f, point.y - label.size.height - 4.dp.toPx()))
     }
 }
@@ -143,7 +145,8 @@ private fun Density.frame(width: Float, height: Float, rounds: Int, minValue: In
     values = minValue..maxValue,
 )
 
-private fun distance(points: List<Offset>, tap: Offset): Float = points.minOf { hypot(it.x - tap.x, it.y - tap.y) }
+private fun distance(points: List<Offset?>, tap: Offset): Float =
+    points.filterNotNull().minOfOrNull { hypot(it.x - tap.x, it.y - tap.y) } ?: Float.MAX_VALUE
 
 @Suppress("LongParameterList")
 private fun DrawScope.drawGrid(
@@ -184,10 +187,17 @@ private fun DrawScope.drawGrid(
 }
 
 private fun DrawScope.drawSeries(frame: ChartFrame, series: ScoreSeries, alpha: Float, width: Float) {
-    val points = frame.points(series.cumulative)
+    // Une absence (joueur parti puis revenu, ou arrivé en cours de partie) interrompt la courbe.
     val path = Path().apply {
-        moveTo(points.first().x, points.first().y)
-        points.drop(1).forEach { lineTo(it.x, it.y) }
+        var previous: Offset? = null
+        frame.points(series.points).forEach { point ->
+            when {
+                point == null -> Unit
+                previous == null -> moveTo(point.x, point.y)
+                else -> lineTo(point.x, point.y)
+            }
+            previous = point
+        }
     }
     drawPath(
         path,

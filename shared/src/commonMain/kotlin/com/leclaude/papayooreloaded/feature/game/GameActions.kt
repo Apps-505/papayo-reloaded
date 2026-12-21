@@ -7,6 +7,7 @@ data class GameActions(
     val onBack: () -> Unit = {},
     val onNextRound: () -> Unit = {},
     val onEditRound: (Int) -> Unit = {},
+    val onEditGame: () -> Unit = {},
     val onFinish: () -> Unit = {},
     val onDeleteLastRound: () -> Unit = {},
     val onPlayerStats: (PlayerId) -> Unit = {},

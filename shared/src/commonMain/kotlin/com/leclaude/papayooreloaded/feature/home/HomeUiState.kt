@@ -61,7 +61,7 @@ object HomeUiMapper {
                     total = ranked.total,
                     place = ranked.place,
                     progress = (ranked.total.toFloat() / game.target).coerceIn(0f, 1f),
-                    colorIndex = game.setup.players.indexOf(ranked.player),
+                    colorIndex = progress.allPlayers.indexOf(ranked.player),
                 )
             },
         )
@@ -71,8 +71,8 @@ object HomeUiMapper {
         val progress = game.progress
         return RecentGameUi(
             gameId = game.id,
-            winners = game.setup.players.filter { it in progress.winners }.map { names[it].orEmpty() },
-            playerCount = game.setup.players.size,
+            winners = progress.allPlayers.filter { it in progress.winners }.map { names[it].orEmpty() },
+            playerCount = progress.setup.players.size,
             roundsPlayed = progress.rounds.size,
             finishedAt = game.finish?.at ?: game.createdAt,
             grandSlam = progress.rounds.any { it.score.grandSlam != null },

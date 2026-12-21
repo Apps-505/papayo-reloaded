@@ -18,7 +18,8 @@ data class RoundHighlight(val total: Int, val playedAt: Long)
 /**
  * Statistiques d'un joueur sur un ensemble de parties.
  *
- * Les scores de manche sont les résultats de manche (après Grand Chelem, bonus et paris).
+ * Les scores de manche sont les résultats de manche (après Grand Chelem, bonus et paris), sur les seules manches
+ * où il était présent ; le score d'arrivée d'un joueur qui rejoint une partie n'est pas une manche.
  * Par défaut, les manches copiées depuis une autre partie (partie dupliquée) sont ignorées,
  * pour ne pas compter deux fois la même manche ; les statistiques d'une seule partie les incluent.
  *
@@ -28,8 +29,8 @@ data class RoundHighlight(val total: Int, val playedAt: Long)
  * @property roundsWithoutPoints manches où le joueur n'a ramassé aucun point dans ses plis.
  * @property papayooTaken manches où il a ramassé le Papayoo, parmi [papayooKnownRounds],
  *   manches où le détenteur du Papayoo a été saisi.
- * @property gamesPlayed parties où il figure, terminées ou non.
- * @property gamesFinished parties terminées où il figure : base des victoires et des places.
+ * @property gamesPlayed parties où il figure, terminées ou non, même s'il les a quittées en cours.
+ * @property gamesFinished parties terminées où il est encore présent à la fin : base des victoires et des places.
  * @property wins parties terminées où il est premier, seul ou ex æquo.
  * @property averagePlace place moyenne sur les parties terminées.
  * @property averageFinalScore score final moyen sur les parties terminées.
@@ -58,15 +59,16 @@ data class PlayerStats(
         const val RECENT_PLACES = 10
 
         fun of(player: PlayerId, games: List<GameForStats>, includeInherited: Boolean = false): PlayerStats {
-            val played = games.filter { player in it.progress.setup.players }.sortedBy { it.playedAt }
+            val played = games.filter { player in it.progress.allPlayers }.sortedBy { it.playedAt }
             val rounds = played.flatMap { game ->
                 game.progress.rounds
-                    .filter { includeInherited || !it.record.inherited }
+                    .filter { player in it.rules.players && (includeInherited || !it.record.inherited) }
                     .map { game.playedAt to it }
             }
             val scores = rounds.map { (_, round) -> round.score.players.getValue(player) }
             val totals = rounds.map { (date, round) -> RoundHighlight(round.score.totalOf(player), date) }
-            val finished = played.filter { it.finished }
+            // Places et score final : seulement s'il est encore là à la fin (un joueur parti est hors classement).
+            val finished = played.filter { it.finished && player in it.progress.totals }
             val places = finished.map { game -> game.progress.ranking.first { it.player == player }.place }
             return PlayerStats(
                 player = player,

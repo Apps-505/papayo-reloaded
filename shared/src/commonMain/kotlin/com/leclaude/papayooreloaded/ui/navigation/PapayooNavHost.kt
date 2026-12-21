@@ -27,6 +27,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.toRoute
+import com.leclaude.papayooreloaded.feature.editgame.EditGameRoute
 import com.leclaude.papayooreloaded.feature.game.GameRoute
 import com.leclaude.papayooreloaded.feature.history.HistoryRoute
 import com.leclaude.papayooreloaded.feature.home.HomeRoute
@@ -77,6 +78,10 @@ data class GameDestination(val gameId: Long)
 @Serializable
 @SerialName("manche")
 data class RoundStartDestination(val gameId: Long)
+
+@Serializable
+@SerialName("modifier")
+data class EditGameDestination(val gameId: Long)
 
 /** [roundNumber] : manche à corriger ; 0 pour saisir une nouvelle manche. */
 @Serializable
@@ -194,10 +199,14 @@ private fun androidx.navigation.NavGraphBuilder.gameScreens(navController: NavHo
             onBack = { navController.popBackStack() },
             onNextRound = { navController.navigate(RoundStartDestination(gameId)) },
             onEditRound = { navController.navigate(RoundEntryDestination(gameId, it)) },
+            onEditGame = { navController.navigate(EditGameDestination(gameId)) },
             onPlayerStats = { player, inProgress ->
                 navController.navigate(PlayerStatsDestination(player.value, currentGame = inProgress))
             },
         )
+    }
+    composable<EditGameDestination> {
+        EditGameRoute(onBack = { navController.popBackStack() })
     }
     composable<RoundStartDestination> { entry ->
         val gameId = entry.toRoute<RoundStartDestination>().gameId

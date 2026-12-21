@@ -8,6 +8,7 @@ import com.leclaude.papayooreloaded.data.repository.PlayerRepository
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.model.Variants
+import com.leclaude.papayooreloaded.domain.rules.RoundRules
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import com.leclaude.papayooreloaded.feature.game.GameViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -62,7 +63,10 @@ class RoundEntryViewModel(
             ->
             if (game == null || currentForm == null) return@combine RoundEntryUiState(loading = game == null)
             val names = players.associate { it.id to it.name }
-            val seats = game.setup.players.mapIndexed { index, id -> SeatUi(id, names[id].orEmpty(), index) }
+            val rules = rules(game)
+            val seats = rules.players.map { id ->
+                SeatUi(id, names[id].orEmpty(), game.progress.allPlayers.indexOf(id))
+            }
             val source = sourceRecord(game)
             val suit = source?.input?.papayooSuit ?: game.draft.papayooSuit
             val bets = source?.input?.bets ?: game.draft.bets
@@ -72,13 +76,13 @@ class RoundEntryViewModel(
                     roundNumber = if (editNumber > 0) editNumber else game.progress.nextRoundNumber,
                     editing = editNumber > 0,
                     seats = seats,
-                    variants = game.setup.variants,
+                    variants = rules.variants,
                     papayooSuit = suit,
                     form = currentForm,
                     evaluation = RoundEntryLogic.evaluate(
                         currentForm,
-                        game.setup.players,
-                        game.setup.variants,
+                        rules.players,
+                        rules.variants,
                         suit,
                         bets,
                     ),
@@ -92,9 +96,13 @@ class RoundEntryViewModel(
         viewModelScope.launch {
             val game = gameRepository.observeGame(gameId).first() ?: return@launch
             val initial = sourceRecord(game)?.let(RoundEntryForm::from) ?: RoundEntryForm()
-            form.value = initial.copy(detailPlayer = game.setup.players.first())
+            form.value = initial.copy(detailPlayer = rules(game).players.first())
         }
     }
+
+    /** Règles de la manche saisie : celles de la manche corrigée, ou celles de la prochaine manche. */
+    private fun rules(game: SavedGame): RoundRules =
+        if (editNumber > 0) game.progress.rounds[editNumber - 1].rules else game.progress.nextRound
 
     fun setMode(mode: EntryMode) = updateForm { it.copy(mode = mode) }
 

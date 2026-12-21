@@ -9,7 +9,13 @@ data class RoundWithScores(
     val scores: List<RoundScoreEntity>,
 )
 
-/** Une partie avec ses joueurs et ses manches, lue en une seule transaction. */
+data class SetupChangeWithPlayers(
+    @Embedded val change: SetupChangeEntity,
+    @Relation(parentColumns = ["id"], entityColumns = ["change_id"])
+    val players: List<SetupChangePlayerEntity>,
+)
+
+/** Une partie avec ses joueurs, ses manches et ses changements de paramètres, lue en une seule transaction. */
 data class GameWithDetails(
     @Embedded val game: GameEntity,
     @Relation(parentColumns = ["id"], entityColumns = ["game_id"])
@@ -18,4 +24,6 @@ data class GameWithDetails(
     val rounds: List<RoundWithScores>,
     @Relation(parentColumns = ["id"], entityColumns = ["game_id"])
     val draftBets: List<DraftBetEntity> = emptyList(),
+    @Relation(entity = SetupChangeEntity::class, parentColumns = ["id"], entityColumns = ["game_id"])
+    val changes: List<SetupChangeWithPlayers> = emptyList(),
 )

@@ -81,7 +81,25 @@ Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la part
   - saisie rapide : points des plis de chacun ;
   - saisie détaillée : Payoos et Papayoo cochés par joueur.
 - Toute manche enregistrée peut être corrigée : points, détenteurs, paris.
-- La dernière manche peut être supprimée.
+- La dernière manche peut être supprimée. Un changement de paramètres prévu après elle est supprimé aussi.
+
+### Modifier une partie en cours
+
+Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se reprend depuis l'historique). La modification vaut **à partir de la prochaine manche** ; une manche terminée garde toujours ses règles, y compris si on la corrige.
+
+- **Cible** : au-dessus du plus haut score des joueurs présents ensuite (scores d'arrivée compris) ; une cible déjà atteinte est refusée.
+- **Variantes** : peuvent changer même pendant une manche commencée (couleur du Papayoo ou paris saisis) ; elles s'appliquent alors à cette manche. Son début est gardé, sans les paris si ceux-ci sont désactivés.
+- **Joueurs** (de 3 à 8) :
+  - **arrivée** : le joueur démarre avec un score d'arrivée, proposé à la moyenne des scores des joueurs présents (arrondie à l'entier le plus proche) et modifiable. Ce score n'est pas une manche : il ne compte pas dans ses statistiques ;
+  - **départ** : ses manches restent dans le tableau, le graphe et ses statistiques ; il sort du classement (affiché à part, avec son score au départ) ;
+  - **retour** d'un joueur parti : il reçoit un nouveau score d'arrivée, comme un nouveau joueur ;
+  - **ordre autour de la table** : modifiable ; l'écart et la rotation du donneur suivent le nouvel ordre.
+- **Donneur et sens** : on choisit le donneur de la prochaine manche et le sens de rotation ; les donneurs des manches jouées ne changent pas.
+- **Cycle de l'écart** : il repart du début quand la rotation de l'écart ou le nombre de joueurs change ; sinon il continue.
+- **Manche commencée** : changer autre chose que les variantes efface son début (couleur du Papayoo, paris), après confirmation.
+- **Trace** : une ligne dans le tableau des manches, avant la manche concernée (ex. « Avant la manche 5 : cible 350 → 500 ; Léa arrive (212 pts) »).
+- Deux modifications avant la même manche n'en font qu'une ; revenir aux paramètres d'avant la supprime.
+- Une partie dupliquée garde les changements de l'originale.
 
 ## 6. Statistiques
 
@@ -93,7 +111,8 @@ Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la part
 - « Manche à 0 » : aucun point de plis ramassé.
 - « Papayoo ramassé » : pourcentage calculé sur les seules manches où le détenteur du Papayoo a été saisi.
 - Paris réussis : sur les manches où le joueur a parié.
-- Victoires, place moyenne, score final moyen et places des 10 dernières parties : sur les parties terminées seulement (toutes les parties).
+- Victoires, place moyenne, score final moyen et places des 10 dernières parties : sur les parties terminées seulement (toutes les parties), où le joueur est encore présent à la fin.
+- Un joueur arrivé ou parti en cours de partie : seules les manches qu'il a jouées comptent.
 
 ## 7. Sauvegarde
 

@@ -269,4 +269,29 @@
     <string-array name="weekdays_short">
         <item>Mon</item><item>Tue</item><item>Wed</item><item>Thu</item><item>Fri</item><item>Sat</item><item>Sun</item>
     </string-array>
+    <string name="edit_game">Edit the game</string>
+    <string name="edit_game_from_round">Applies from round %1$d</string>
+    <string name="edit_game_round_started">Round %1$d has started. Changing only the variants keeps what was entered (Papayoo suit, bets).</string>
+    <string name="edit_game_erases_draft">This change erases the start of round %1$d (Papayoo suit, bets).</string>
+    <string name="edit_game_players_hint">Clockwise. A player who joins starts with the score below (proposed: the average, %1$d).</string>
+    <string name="edit_game_arrival">Starting score</string>
+    <string name="edit_game_arrival_label">Starting score of %1$s</string>
+    <string name="edit_game_arrival_error">Enter a score of 0 or more</string>
+    <string name="edit_game_dealer_next">%1$s deals round %2$d</string>
+    <string name="edit_game_dealer_missing">Choose who deals round %1$d</string>
+    <string name="edit_game_dealer_hint">Tap the cards icon of the next dealer.</string>
+    <string name="edit_game_dealer_button">Next dealer: %1$s</string>
+    <string name="edit_game_target_min">At least %1$d: no player may already have reached the target.</string>
+    <string name="edit_game_save">Save the changes</string>
+    <string name="edit_game_erase_title">Erase the start of the round?</string>
+    <string name="change_before_round">Before round %1$d</string>
+    <string name="change_target">target %1$d → %2$d</string>
+    <string name="change_arrival">%1$s joins (%2$d pts)</string>
+    <string name="change_departure">%1$s leaves</string>
+    <string name="change_seating">new seating</string>
+    <string name="change_variants">variants: %1$s</string>
+    <string name="change_variants_none">no variants</string>
+    <string name="change_dealer">%1$s deals</string>
+    <string name="game_departed">Left the game</string>
+    <string name="game_departed_row">%1$s · %2$d pts when leaving</string>
 </resources>

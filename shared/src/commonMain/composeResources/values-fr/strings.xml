@@ -283,4 +283,29 @@
     <string-array name="weekdays_short">
         <item>lun.</item><item>mar.</item><item>mer.</item><item>jeu.</item><item>ven.</item><item>sam.</item><item>dim.</item>
     </string-array>
+    <string name="edit_game">Modifier la partie</string>
+    <string name="edit_game_from_round">S’applique à partir de la manche %1$d</string>
+    <string name="edit_game_round_started">La manche %1$d est commencée. Ne changer que les variantes garde ce qui a été saisi (couleur du Papayoo, paris).</string>
+    <string name="edit_game_erases_draft">Ce changement efface le début de la manche %1$d (couleur du Papayoo, paris).</string>
+    <string name="edit_game_players_hint">Dans le sens des aiguilles d’une montre. Un joueur qui arrive démarre avec le score indiqué (proposé : la moyenne, %1$d).</string>
+    <string name="edit_game_arrival">Score d’arrivée</string>
+    <string name="edit_game_arrival_label">Score d’arrivée de %1$s</string>
+    <string name="edit_game_arrival_error">Saisissez un score de 0 ou plus</string>
+    <string name="edit_game_dealer_next">%1$s distribue la manche %2$d</string>
+    <string name="edit_game_dealer_missing">Choisissez qui distribue la manche %1$d</string>
+    <string name="edit_game_dealer_hint">Touchez l’icône cartes du prochain donneur.</string>
+    <string name="edit_game_dealer_button">Prochain donneur : %1$s</string>
+    <string name="edit_game_target_min">Au moins %1$d : aucun joueur ne doit avoir déjà atteint la cible.</string>
+    <string name="edit_game_save">Enregistrer les changements</string>
+    <string name="edit_game_erase_title">Effacer le début de manche ?</string>
+    <string name="change_before_round">Avant la manche %1$d</string>
+    <string name="change_target">cible %1$d → %2$d</string>
+    <string name="change_arrival">%1$s arrive (%2$d pts)</string>
+    <string name="change_departure">%1$s part</string>
+    <string name="change_seating">nouvel ordre autour de la table</string>
+    <string name="change_variants">variantes : %1$s</string>
+    <string name="change_variants_none">sans variantes</string>
+    <string name="change_dealer">%1$s distribue</string>
+    <string name="game_departed">Partis en cours de partie</string>
+    <string name="game_departed_row">%1$s · %2$d pts au départ</string>
 </resources>

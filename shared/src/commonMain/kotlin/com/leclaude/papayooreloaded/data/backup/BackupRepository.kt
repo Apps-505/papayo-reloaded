@@ -109,6 +109,12 @@ class DefaultBackupRepository(
                 GameMapper.toScoreEntities(record.input),
             )
         }
+        game.changes.forEach {
+            gameDao.insertChangeWithPlayers(
+                GameMapper.toChangeEntity(gameId, it),
+                GameMapper.toChangePlayerEntities(it),
+            )
+        }
         gameDao.insertDraftBets(GameMapper.toDraftBets(gameId, game.draft))
         return gameId
     }
@@ -133,6 +139,15 @@ class DefaultBackupRepository(
                 )
             },
             draft = RoundDraft(game.draft.papayooSuit, game.draft.bets.mapKeys { it.key.mapped() }),
+            changes = game.changes.map { change ->
+                change.copy(
+                    setup = change.setup.copy(
+                        players = change.setup.players.map { it.mapped() },
+                        firstDealer = change.setup.firstDealer.mapped(),
+                    ),
+                    arrivals = change.arrivals.mapKeys { it.key.mapped() },
+                )
+            },
         )
     }
 

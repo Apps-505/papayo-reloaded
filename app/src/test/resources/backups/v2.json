@@ -1,0 +1,192 @@
+{
+    "format": "papayoo-reloaded",
+    "version": 2,
+    "exportedAt": 1797800000000,
+    "players": [
+        {
+            "id": 1,
+            "name": "Camille"
+        },
+        {
+            "id": 2,
+            "name": "Paul"
+        },
+        {
+            "id": 3,
+            "name": "Léa"
+        },
+        {
+            "id": 4,
+            "name": "Sam"
+        }
+    ],
+    "games": [
+        {
+            "id": 1,
+            "createdAt": 1797700000000,
+            "lastActivityAt": 1797703600000,
+            "target": 200,
+            "finishedAt": 1797703600000,
+            "finishedManually": false,
+            "sourceGameId": null,
+            "seats": [
+                1,
+                2,
+                3
+            ],
+            "firstDealer": 2,
+            "dealerRotation": "CLOCKWISE",
+            "variants": {
+                "grandSlam": false,
+                "payooOneBonus": true,
+                "betPenalty": "FIXED",
+                "betPenaltyPoints": 20,
+                "passRotation": "LEFT_RIGHT",
+                "passNoPassRound": true,
+                "exactScore": false
+            },
+            "rounds": [
+                {
+                    "target": 200,
+                    "inherited": false,
+                    "papayooSuit": "SPADES",
+                    "papayooHolder": 1,
+                    "payooOneHolder": 2,
+                    "scores": [
+                        {
+                            "player": 1,
+                            "trickPoints": 150,
+                            "bet": 150
+                        },
+                        {
+                            "player": 2,
+                            "trickPoints": 60,
+                            "bet": null
+                        },
+                        {
+                            "player": 3,
+                            "trickPoints": 40,
+                            "bet": 10
+                        }
+                    ]
+                },
+                {
+                    "target": 200,
+                    "inherited": false,
+                    "papayooSuit": "HEARTS",
+                    "papayooHolder": 3,
+                    "payooOneHolder": 3,
+                    "scores": [
+                        {
+                            "player": 1,
+                            "trickPoints": 30,
+                            "bet": null
+                        },
+                        {
+                            "player": 2,
+                            "trickPoints": 20,
+                            "bet": null
+                        },
+                        {
+                            "player": 3,
+                            "trickPoints": 200,
+                            "bet": null
+                        }
+                    ]
+                }
+            ],
+            "draft": null,
+            "changes": []
+        },
+        {
+            "id": 2,
+            "createdAt": 1797710000000,
+            "lastActivityAt": 1797710500000,
+            "target": 500,
+            "finishedAt": null,
+            "finishedManually": false,
+            "sourceGameId": 1,
+            "seats": [
+                3,
+                1,
+                2
+            ],
+            "firstDealer": 3,
+            "dealerRotation": "COUNTERCLOCKWISE",
+            "variants": {
+                "grandSlam": true,
+                "payooOneBonus": false,
+                "betPenalty": "EQUAL_TO_BET",
+                "betPenaltyPoints": null,
+                "passRotation": "PROGRESSIVE",
+                "passNoPassRound": false,
+                "exactScore": true
+            },
+            "rounds": [
+                {
+                    "target": 200,
+                    "inherited": true,
+                    "papayooSuit": null,
+                    "papayooHolder": null,
+                    "payooOneHolder": null,
+                    "scores": [
+                        {
+                            "player": 3,
+                            "trickPoints": 250,
+                            "bet": null
+                        },
+                        {
+                            "player": 1,
+                            "trickPoints": 0,
+                            "bet": 0
+                        },
+                        {
+                            "player": 2,
+                            "trickPoints": 0,
+                            "bet": null
+                        }
+                    ]
+                }
+            ],
+            "draft": {
+                "papayooSuit": "DIAMONDS",
+                "bets": [
+                    {
+                        "player": 1,
+                        "bet": 30
+                    }
+                ]
+            },
+            "changes": [
+                {
+                    "beforeRound": 2,
+                    "seats": [
+                        3,
+                        1,
+                        4,
+                        2
+                    ],
+                    "nextDealer": 2,
+                    "dealerRotation": "COUNTERCLOCKWISE",
+                    "variants": {
+                        "grandSlam": true,
+                        "payooOneBonus": false,
+                        "betPenalty": "EQUAL_TO_BET",
+                        "betPenaltyPoints": null,
+                        "passRotation": "PROGRESSIVE",
+                        "passNoPassRound": false,
+                        "exactScore": false
+                    },
+                    "arrivals": [
+                        {
+                            "player": 4,
+                            "score": 100
+                        }
+                    ],
+                    "previousTarget": 400,
+                    "target": 500
+                }
+            ]
+        }
+    ]
+}

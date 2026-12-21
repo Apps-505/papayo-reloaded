@@ -16,9 +16,12 @@ import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
 import com.leclaude.papayooreloaded.domain.rules.FinishState
+import com.leclaude.papayooreloaded.domain.rules.GameEdit
+import com.leclaude.papayooreloaded.domain.rules.GameEditing
 import com.leclaude.papayooreloaded.domain.rules.GameLifecycle
 import com.leclaude.papayooreloaded.domain.rules.GameSetup
 import com.leclaude.papayooreloaded.domain.rules.RoundRecord
+import com.leclaude.papayooreloaded.domain.rules.RoundRules
 import com.leclaude.papayooreloaded.domain.rules.RoundScorer
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import kotlinx.coroutines.flow.Flow
@@ -74,7 +77,7 @@ class DefaultGameRepository(
     override suspend fun saveDraft(gameId: Long, draft: RoundDraft) = database.withWriteTransaction {
         val (_, game) = load(gameId)
         require(!game.isFinished) { "La partie $gameId est terminée" }
-        require(game.setup.players.containsAll(draft.bets.keys)) { "Pari d'un joueur absent de la partie" }
+        require(game.progress.nextRound.players.containsAll(draft.bets.keys)) { "Pari d'un joueur absent de la partie" }
         gameDao.replaceDraft(gameId, draft.papayooSuit?.name, GameMapper.toDraftBets(gameId, draft))
         gameDao.touch(gameId, timeSource.now())
     }
@@ -87,7 +90,7 @@ class DefaultGameRepository(
         val (details, game) = load(gameId)
         require(!game.isFinished) { "La partie $gameId est terminée" }
         val record = RoundRecord(input = input, target = game.target)
-        requireValid(game, input)
+        requireValid(input, game.progress.nextRound)
         gameDao.insertRoundWithScores(
             GameMapper.toRoundEntity(gameId, game.records.size + 1, record),
             GameMapper.toScoreEntities(input),
@@ -102,7 +105,8 @@ class DefaultGameRepository(
         val old = requireNotNull(details.rounds.firstOrNull { it.round.number == number }) {
             "La partie $gameId n'a pas de manche $number"
         }
-        requireValid(game, input)
+        // Une manche corrigée garde ses propres règles (joueurs, variantes).
+        requireValid(input, game.progress.rounds[number - 1].rules)
         val record = GameMapper.toRecord(old).copy(input = input)
         gameDao.replaceRound(
             oldRoundId = old.round.id,
@@ -119,7 +123,28 @@ class DefaultGameRepository(
         val last =
             requireNotNull(details.rounds.maxByOrNull { it.round.number }) { "La partie $gameId n'a aucune manche" }
         gameDao.deleteRound(last.round.id)
-        saveFinish(details.game, game.copy(records = game.records.dropLast(1)))
+        // Un changement prévu après la manche supprimée ne précède plus aucune manche.
+        gameDao.deleteChangesFrom(gameId, last.round.number + 1)
+        val changes = game.changes.filter { it.beforeRound <= last.round.number }
+        saveFinish(details.game, game.copy(records = game.records.dropLast(1), changes = changes))
+        gameDao.touch(gameId, timeSource.now())
+    }
+
+    override suspend fun editGame(gameId: Long, edit: GameEdit) = database.withWriteTransaction {
+        val (details, game) = load(gameId)
+        val errors = GameEditing.validate(edit, game)
+        require(errors.isEmpty()) { "Modification invalide : $errors" }
+        val change = GameEditing.change(edit, game)
+        val draft = GameEditing.draftAfter(edit, game)
+        gameDao.deleteChangesFrom(gameId, game.records.size + 1)
+        change?.let {
+            gameDao.insertChangeWithPlayers(
+                GameMapper.toChangeEntity(gameId, it),
+                GameMapper.toChangePlayerEntities(it),
+            )
+        }
+        gameDao.updateGame(details.game.copy(target = edit.target, draftPapayooSuit = draft.papayooSuit?.name))
+        gameDao.replaceDraft(gameId, draft.papayooSuit?.name, GameMapper.toDraftBets(gameId, draft))
         gameDao.touch(gameId, timeSource.now())
     }
 
@@ -163,6 +188,12 @@ class DefaultGameRepository(
                 GameMapper.toScoreEntities(record.input),
             )
         }
+        game.changes.forEach {
+            gameDao.insertChangeWithPlayers(
+                GameMapper.toChangeEntity(copyId, it),
+                GameMapper.toChangePlayerEntities(it),
+            )
+        }
         copyId
     }
 
@@ -191,8 +222,8 @@ class DefaultGameRepository(
         }
     }
 
-    private fun requireValid(game: SavedGame, input: RoundInput) {
-        val errors = RoundScorer.validate(input, game.setup.players, game.setup.variants)
+    private fun requireValid(input: RoundInput, rules: RoundRules) {
+        val errors = RoundScorer.validate(input, rules.players, rules.variants)
         require(errors.isEmpty()) { "Saisie de manche invalide : $errors" }
     }
 }

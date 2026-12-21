@@ -19,7 +19,9 @@ data class BackupFile(
 ) {
     companion object {
         const val FORMAT = "papayoo-reloaded"
-        const val CURRENT_VERSION = 1
+
+        /** 2 : changements de paramètres en cours de partie (`BackupGame.changes`). */
+        const val CURRENT_VERSION = 2
     }
 }
 
@@ -42,7 +44,28 @@ data class BackupGame(
     val variants: BackupVariants,
     val rounds: List<BackupRound>,
     val draft: BackupDraft? = null,
+    /** Depuis la version 2 ; absent d'un fichier version 1. */
+    val changes: List<BackupChange> = emptyList(),
 )
+
+/**
+ * Changement de paramètres valable à partir de la manche [beforeRound].
+ * [seats] : joueurs présents ensuite ; [arrivals] : score de départ de ceux qui arrivent ou reviennent.
+ */
+@Serializable
+data class BackupChange(
+    val beforeRound: Int,
+    val seats: List<Long>,
+    val nextDealer: Long,
+    val dealerRotation: String,
+    val variants: BackupVariants,
+    val arrivals: List<BackupArrival> = emptyList(),
+    val previousTarget: Int? = null,
+    val target: Int? = null,
+)
+
+@Serializable
+data class BackupArrival(val player: Long, val score: Int)
 
 @Serializable
 data class BackupVariants(

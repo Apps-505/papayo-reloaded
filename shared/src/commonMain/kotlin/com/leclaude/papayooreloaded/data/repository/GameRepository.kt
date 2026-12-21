@@ -5,6 +5,8 @@ import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
+import com.leclaude.papayooreloaded.domain.rules.GameEdit
+import com.leclaude.papayooreloaded.domain.rules.GameEditing
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import kotlinx.coroutines.flow.Flow
 
@@ -46,7 +48,17 @@ interface GameRepository {
     /** Corrige la manche [number] (à partir de 1) ; la fin de partie est recalculée. */
     suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput)
 
-    /** Supprime la dernière manche ; la fin de partie est recalculée. */
+    /**
+     * Modifie les paramètres d'une partie en cours à partir de la prochaine manche (voir [GameEditing]) :
+     * joueurs, variantes, donneur, sens, cible. Un début de manche est gardé si seules les variantes changent,
+     * effacé sinon.
+     */
+    suspend fun editGame(gameId: Long, edit: GameEdit)
+
+    /**
+     * Supprime la dernière manche ; la fin de partie est recalculée. Un changement de paramètres prévu
+     * après elle est supprimé aussi.
+     */
     suspend fun deleteLastRound(gameId: Long)
 
     /** Termine la partie sans attendre la cible ; le classement est celui du moment. */
@@ -62,7 +74,7 @@ interface GameRepository {
     suspend fun touchGame(gameId: Long)
 
     /**
-     * Crée une copie en cours de la partie, avec toutes ses manches (marquées héritées)
+     * Crée une copie en cours de la partie, avec toutes ses manches (marquées héritées), ses changements de paramètres
      * et la même cible, ou [newTarget] (mêmes conditions que [resumeGame]). Renvoie l'id de la copie.
      */
     suspend fun duplicateGame(gameId: Long, newTarget: Int? = null): Long

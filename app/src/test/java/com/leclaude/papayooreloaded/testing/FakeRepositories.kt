@@ -9,6 +9,8 @@ import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
+import com.leclaude.papayooreloaded.domain.rules.GameEdit
+import com.leclaude.papayooreloaded.domain.rules.GameEditing
 import com.leclaude.papayooreloaded.domain.rules.GameLifecycle
 import com.leclaude.papayooreloaded.domain.rules.RoundRecord
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
@@ -87,6 +89,15 @@ class FakeGameRepository(
                     record
                 }
             },
+        )
+    }
+
+    override suspend fun editGame(gameId: Long, edit: GameEdit) = update(gameId) { game ->
+        val next = game.records.size + 1
+        game.copy(
+            changes = game.changes.filter { it.beforeRound != next } + listOfNotNull(GameEditing.change(edit, game)),
+            target = edit.target,
+            draft = GameEditing.draftAfter(edit, game),
         )
     }
 

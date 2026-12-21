@@ -15,3 +15,4 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0009](0009-saisie-en-cours-en-base.md) | Début de manche enregistré en base | Acceptée |
 | [0010](0010-sauvegarde-json.md) | Sauvegarde : export et import JSON | Acceptée |
 | [0011](0011-kotlin-multiplatform.md) | Kotlin Multiplatform pour une version web | Acceptée |
+| [0012](0012-modifier-une-partie.md) | Modifier les paramètres d'une partie en cours | Acceptée |

@@ -59,6 +59,18 @@ class BackupCompatibilityTest {
     }
 
     @Test
+    fun version2AddsChangesDuringTheGame() {
+        val copy = BackupMapper.decode(reference(2)).games.single { it.id == 2L }
+        val change = copy.changes.single()
+        assertEquals(2, change.beforeRound)
+        assertEquals(listOf(3L, 1L, 4L, 2L), change.setup.players.map { it.value })
+        assertEquals(mapOf(PlayerId(4) to 100), change.arrivals)
+        assertEquals(400 to 500, change.previousTarget to change.target)
+        assertEquals(100, copy.progress.totals.getValue(PlayerId(4)))
+        assertEquals(PlayerId(2), copy.progress.nextRound.dealer)
+    }
+
+    @Test
     fun currentFormatMatchesItsReferenceFile() {
         val text = reference(BackupFile.CURRENT_VERSION)
         val exportedAt = Json.parseToJsonElement(text).jsonObject.getValue("exportedAt").jsonPrimitive.long

@@ -269,21 +269,21 @@ private fun meta(game: HistoryGameUi): String = buildList {
     if (game.finishedEarly) add(stringResource(Res.string.home_finished_early))
 }.joinToString(" · ")
 
+/** Nom court d'une variante. */
+@Composable
+internal fun variantLabel(tag: VariantTag): String = stringResource(
+    when (tag) {
+        VariantTag.GRAND_SLAM -> Res.string.variant_grand_slam
+        VariantTag.PAYOO_ONE -> Res.string.variant_payoo_one
+        VariantTag.BET -> Res.string.variant_bet
+        VariantTag.ROTATION -> Res.string.variant_rotation
+        VariantTag.EXACT_SCORE -> Res.string.variant_exact_score
+    },
+)
+
 @Composable
 private fun tags(game: HistoryGameUi): String = buildList {
-    game.variants.forEach { tag ->
-        add(
-            stringResource(
-                when (tag) {
-                    VariantTag.GRAND_SLAM -> Res.string.variant_grand_slam
-                    VariantTag.PAYOO_ONE -> Res.string.variant_payoo_one
-                    VariantTag.BET -> Res.string.variant_bet
-                    VariantTag.ROTATION -> Res.string.variant_rotation
-                    VariantTag.EXACT_SCORE -> Res.string.variant_exact_score
-                },
-            ),
-        )
-    }
+    game.variants.forEach { tag -> add(variantLabel(tag)) }
     if (game.grandSlams.isNotEmpty()) {
         add(
             stringResource(Res.string.history_grand_slams, game.grandSlams.joinToString(", ")),

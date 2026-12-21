@@ -14,7 +14,25 @@ import kotlinx.datetime.TimeZone
 enum class HistoryFilter { ALL, IN_PROGRESS, FINISHED }
 
 /** Variantes affichées sur une carte de l'historique, dans cet ordre. */
-enum class VariantTag { GRAND_SLAM, PAYOO_ONE, BET, ROTATION, EXACT_SCORE }
+enum class VariantTag {
+    GRAND_SLAM,
+    PAYOO_ONE,
+    BET,
+    ROTATION,
+    EXACT_SCORE,
+    ;
+
+    companion object {
+        /** Variantes actives, dans l'ordre d'affichage. */
+        fun of(variants: Variants): List<VariantTag> = buildList {
+            if (variants.grandSlam) add(GRAND_SLAM)
+            if (variants.payooOneBonus) add(PAYOO_ONE)
+            if (variants.bet != null) add(BET)
+            if (variants.passRotation != null) add(ROTATION)
+            if (variants.exactScore) add(EXACT_SCORE)
+        }
+    }
+}
 
 /** Joueur d'une partie de l'historique, dans l'ordre du classement. */
 data class HistoryPlayerUi(val name: String, val total: Int, val place: Int, val colorIndex: Int)
@@ -75,7 +93,7 @@ object HistoryUiMapper {
                 }
             }
             .filter { game ->
-                val haystack = (game.setup.players.map { names[it].orEmpty() } + dateText(game.createdAt))
+                val haystack = (game.progress.allPlayers.map { names[it].orEmpty() } + dateText(game.createdAt))
                     .joinToString(" ")
                     .lowercase()
                 words.all { it in haystack }
@@ -99,20 +117,12 @@ object HistoryUiMapper {
                     name = names[ranked.player].orEmpty(),
                     total = ranked.total,
                     place = ranked.place,
-                    colorIndex = game.setup.players.indexOf(ranked.player),
+                    colorIndex = game.progress.allPlayers.indexOf(ranked.player),
                 )
             },
-            variants = tags(game.setup.variants),
+            variants = VariantTag.of(game.progress.setup.variants),
             grandSlams = progress.rounds.mapNotNull { it.score.grandSlam }.distinct().map { names[it].orEmpty() },
         )
-    }
-
-    private fun tags(variants: Variants): List<VariantTag> = buildList {
-        if (variants.grandSlam) add(VariantTag.GRAND_SLAM)
-        if (variants.payooOneBonus) add(VariantTag.PAYOO_ONE)
-        if (variants.bet != null) add(VariantTag.BET)
-        if (variants.passRotation != null) add(VariantTag.ROTATION)
-        if (variants.exactScore) add(VariantTag.EXACT_SCORE)
     }
 }
 
