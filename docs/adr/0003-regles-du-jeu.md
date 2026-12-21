@@ -18,6 +18,8 @@
 
 - Les Payoos (1 à 20) valent leur nombre de points ; le Papayoo (7 de la couleur tirée au dé) vaut 40. Une manche vaut toujours 250 points de plis.
 - Sans rotation, l'écart se donne au voisin de gauche.
+- Le premier donneur est choisi à la création de la partie ; la distribution tourne ensuite dans le sens horaire (par défaut) ou anti-horaire.
+- La couleur du Papayoo (dé) et le détenteur du Papayoo sont facultatifs à la saisie ; le détenteur du Payoo 1 est obligatoire avec la variante « Payoo 1 bonus ».
 - La partie s'arrête dès qu'un joueur atteint ou dépasse la cible ; le plus petit score gagne. Les ex æquo sont possibles : ils partagent la place, la suivante est sautée.
 - Une partie peut être déclarée terminée avant la cible : le classement est celui du moment.
 - Une partie terminée peut être reprise ; si la cible est atteinte, on la relève.

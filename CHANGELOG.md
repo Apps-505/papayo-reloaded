@@ -6,6 +6,13 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Ajouté
 
+- Écran de la partie : classement, graphe de progression avec détail d'un joueur, tableau des manches (correction), suppression de la dernière manche, fin anticipée.
+- Écran de début de manche : donneur, écart (qui donne à qui), couleur du Papayoo avec dé virtuel, paris ; enregistrés aussitôt.
+- Écran de fin de manche : saisie rapide ou détaillée, résultat de chaque joueur, correction d'une manche.
+- Premier donneur choisi à la création et sens de rotation (horaire par défaut).
+- Choix du thème (comme le téléphone, clair, sombre) sur l'accueil.
+- Schéma de base version 2 (migration automatique testée).
+
 - Écran d'accueil : partie en cours avec son classement, nouvelle partie, dernières parties terminées.
 - Écran « Nouvelle partie » : joueurs connus proposés, nouveau joueur, placement autour de la table par glisser-déposer (actions TalkBack « Monter » / « Descendre »), répartition des cartes, score cible (valeurs courantes ou libre), variantes avec interrupteur général et aperçu du cycle d'écart.
 - Couleurs dynamiques (clair / sombre selon le téléphone), polices Space Grotesk et Inter.

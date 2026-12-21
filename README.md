@@ -2,7 +2,7 @@
 
 Application Android pour **compter les points au Papayoo**, avec les variantes de la maison, des graphes de progression, des statistiques par joueur et l'historique des parties.
 
-> État actuel : moteur de règles, base de données et premiers écrans (**accueil** et **nouvelle partie**). Les écrans de jeu (manche, saisie, partie) arrivent au lot suivant.
+> État actuel : on peut jouer une partie complète : accueil (avec choix du thème), nouvelle partie, début de manche, saisie rapide ou détaillée, partie en cours avec le graphe de progression. À venir : historique complet, statistiques, export/import.
 
 ## Fonctionnalités prévues
 
@@ -53,7 +53,9 @@ domain/   Kotlin pur, sans Android : modèles, règles du jeu, statistiques
   stats/    Résumés statistiques, statistiques d'un joueur
 app/      Application Android (Compose, Material 3, Hilt)
   feature/home/     Accueil : partie en cours, dernières parties
-  feature/newgame/  Nouvelle partie : joueurs, cible, variantes
+  feature/newgame/  Nouvelle partie : joueurs, premier donneur, cible, variantes
+  feature/game/     Partie : classement, graphe, manches, fin de partie
+  feature/round/    Début de manche (écart, dé, paris) et saisie de fin de manche
   ui/               Thème, polices, navigation, composants partagés
   data/db/          Room : entités, DAO, conversions
   data/repository/  Dépôts des joueurs et des parties
@@ -67,9 +69,9 @@ Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTUR
 | Type | Emplacement | Couvre |
 |---|---|---|
 | Unitaires (JVM) | `domain/src/test` | Table de distribution, rotation de l'écart, validation et score d'une manche (Grand Chelem, Payoo 1, paris), saisie détaillée, cumul et Score exact, cible relevée, manches héritées, classement avec ex æquo, fin et reprise de partie, choix de variantes, statistiques |
-| Unitaires (JVM) | `app/src/test` | Conversions base ↔ domaine, état de l'accueil, ViewModel de la nouvelle partie (placement, nouveau joueur, cible, variantes, création) |
-| Tests d'écran (Roborazzi) | `app/src/test/.../screenshots` | Accueil (avec parties, vide, sombre, français), nouvelle partie (joueurs, nombre insuffisant, variantes) ; références dans `app/src/test/snapshots/` |
-| Instrumentés | `app/src/androidTest` | Dépôts sur une vraie base Room : joueurs (tri, noms uniques), création de partie, variantes mémorisées, manches et paris, fin à la cible, correction, fin anticipée, reprise, duplication |
+| Unitaires (JVM) | `app/src/test` | Conversions base ↔ domaine, état de l'accueil et de la partie, début de manche (écart, donneur, brouillon), saisie (rapide, détaillée, correction), ViewModels |
+| Tests d'écran (Roborazzi) | `app/src/test/.../screenshots` | Accueil, nouvelle partie, partie (en cours, graphe sélectionné, terminée), début de manche, saisie (rapide, incomplète, détaillée) ; références dans `app/src/test/snapshots/` |
+| Instrumentés | `app/src/androidTest` | Dépôts sur une vraie base Room : joueurs, création de partie (donneur, variantes mémorisées), saisie du début de manche, manches et paris, fin à la cible, correction, fin anticipée, reprise, duplication, thème ; migration du schéma 1 → 2 |
 
 La couverture du module `domain` doit rester d'au moins 90 % (vérifiée par la CI). Les tests instrumentés tournent sur un émulateur Android 12 dans la CI.
 

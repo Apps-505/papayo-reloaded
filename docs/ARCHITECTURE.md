@@ -52,11 +52,13 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | Table | Rôle | Clés |
 |---|---|---|
 | `players` | Joueurs connus | `id` auto, `name` unique |
-| `games` | Partie : cible, fin (date, arrêt manuel), partie d'origine si copie, variantes (colonnes `variant_*`) | `id` auto |
+| `games` | Partie : cible, fin (date, arrêt manuel), partie d'origine si copie, variantes (colonnes `variant_*`), premier donneur et sens de rotation, couleur du Papayoo saisie au début de la manche en cours | `id` auto |
 | `game_players` | Place de chaque joueur (`seat` dans le sens des aiguilles d'une montre) | (`game_id`, `seat`) ; (`game_id`, `player_id`) unique |
 | `rounds` | Manche : numéro, cible en vigueur, héritée ou non, Papayoo, Payoo 1 | `id` auto ; (`game_id`, `number`) unique |
 | `round_scores` | Points des plis et annonce de chaque joueur | (`round_id`, `player_id`) |
 | `last_variants` | Une ligne : derniers réglages de variantes et état de l'interrupteur | `id` = 0 |
+| `draft_bets` | Paris annoncés au début de la manche en cours (la couleur du Papayoo est dans `games.draft_papayoo_suit`) | (`game_id`, `player_id`) |
+| `app_settings` | Une ligne : réglages de l'application (thème) | `id` = 0 |
 
 - Supprimer une partie supprime ses joueurs placés et ses manches (CASCADE) ; un joueur utilisé dans une partie ne peut pas être supprimé (RESTRICT).
 - Les variantes sont stockées en colonnes ; leurs codes texte (`VariantsMapper`) sont figés.
@@ -67,6 +69,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | Version | Changement | Migration |
 |---|---|---|
 | 1 | Schéma initial | — |
+| 2 | Premier donneur et sens de rotation, saisie du début de manche (`draft_bets`, `games.draft_papayoo_suit`), réglages (`app_settings`) | Automatique (`AutoMigration`), testée par `MigrationTest` |
 
 ### Dépôts
 
@@ -86,13 +89,16 @@ Voir [ADR 0005](adr/0005-interface.md).
 | Écran | Fichiers | Rôle |
 |---|---|---|
 | Accueil | `feature/home/` | Partie en cours (classement), nouvelle partie, 3 dernières parties terminées |
-| Nouvelle partie | `feature/newgame/` | Joueurs (placement, nouveau joueur), score cible, variantes ; retour à l'accueil après création |
+| Nouvelle partie | `feature/newgame/` | Joueurs (placement, nouveau joueur, premier donneur), sens de rotation, score cible, variantes ; ouvre la partie créée |
+| Partie | `feature/game/` | Classement, graphe de progression (sélection d'un joueur), tableau des manches (correction), suppression de la dernière manche, fin anticipée |
+| Début de manche | `feature/round/RoundStart*` | Donneur, écart (qui donne à qui), couleur du Papayoo (dé virtuel), paris ; enregistrés aussitôt |
+| Fin de manche | `feature/round/RoundEntry*` | Saisie rapide ou détaillée, résultat de chaque joueur, validation ; correction d'une manche |
 
 - Chaque écran : `<Nom>Route` (ViewModel Hilt, navigation) et `<Nom>Screen` sans état, testé par des captures.
 - L'état de l'accueil est calculé par `HomeUiMapper` (fonction pure, testée) à partir des parties et des joueurs.
-- Navigation : `ui/navigation/PapayooNavHost.kt`.
+- Navigation : `ui/navigation/PapayooNavHost.kt` (Accueil → Nouvelle partie → Partie → Début de manche → Fin de manche → Partie).
+- La logique de saisie (`RoundEntryLogic`) et les états d'écran (`GameUiMapper`, `RoundStartUiMapper`) sont des fonctions pures, testées sur la JVM.
 
 ## À venir
 
-- Écrans de jeu : début de manche, saisie, partie en cours ; choix clair / sombre sur l'accueil.
-- Historique, statistiques, export/import JSON des données.
+- Historique (reprise, duplication), statistiques, export/import JSON des données.
