@@ -25,6 +25,10 @@ jobs:
       - name: Build debug
         run: ./gradlew assembleDebug
 
+      # Le code commun doit aussi compiler pour le navigateur (WebAssembly).
+      - name: Compilation web du code commun
+        run: ./gradlew :shared:compileKotlinWasmJs
+
       # APK de debug téléchargeable depuis la page du workflow (onglet Actions).
       - name: Upload debug APK
         uses: actions/upload-artifact@v7

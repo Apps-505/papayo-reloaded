@@ -33,7 +33,7 @@ import org.jetbrains.compose.resources.stringResource
 /** Graphe de progression, légende cliquable et détail du joueur sélectionné. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-internal fun ProgressCard(game: GameUi, selected: Int?, onSelect: (Int?) -> Unit) {
+fun ProgressCard(game: GameUi, selected: Int?, onSelect: (Int?) -> Unit) {
     Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             SectionTitle(stringResource(Res.string.game_progression))
