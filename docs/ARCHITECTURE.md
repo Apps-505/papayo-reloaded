@@ -123,6 +123,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 - Grand écran : contenu limité à 640 dp et centré (aussi sur tablette Android).
 - Polices : le navigateur ne fournit aucune police de secours à Compose ; `web/src/commonMain/composeResources/font/symbols.ttf` (sous-ensemble de Noto Sans Math : ♠ ♥ ♦ ♣, flèches, ✓, ⋮, ≤ ≥) est préchargé comme police de secours. Un nouveau symbole dans les textes doit y être ajouté.
 - Build : `./gradlew :web:wasmJsBrowserDistribution` → `web/build/dist/wasmJs/productionExecutable/` ; essai local : `./gradlew :web:wasmJsBrowserDevelopmentRun`.
+- Mise en ligne (workflow `web.yml`, Cloudflare Pages, projet `papayoo-reloaded`) : étiquette `vX.Y.Z` → https://papayoo-reloaded.pages.dev ; `main` → https://main.papayoo-reloaded.pages.dev (version de test) ; PR → https://pr-N.papayoo-reloaded.pages.dev. Secrets `CLOUDFLARE_API_TOKEN` (Account › Cloudflare Pages › Edit) et `CLOUDFLARE_ACCOUNT_ID`.
 - Dépendances npm figées par `kotlin-js-store/wasm/yarn.lock` (mis à jour par le workflow « Screenshot references », vérifié par la CI).
 
 ## Outillage

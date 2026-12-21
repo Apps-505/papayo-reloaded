@@ -11,6 +11,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 ### Ajouté
 
 - Version web (lot 2) : module `web` (navigateur, WebAssembly) avec la même interface ; base SQLite dans le navigateur (Room 3, Web Worker SQLite WASM, stockage OPFS) ; boutons Précédent/Suivant et adresse (`#partie/12`) reliés à la navigation ; contenu centré et limité en largeur sur grand écran ; police de symboles pour ♠ ♥ ♦ ♣ et les flèches. Build web dans la CI, téléchargeable en artefact. Sauvegarde par fichier sur le web : lot 3.
+- Mise en ligne de la version web sur Cloudflare Pages : production à chaque étiquette de version, version de test à chaque push sur `main`, aperçu par PR.
 - Sauvegardes : les anciennes sauvegardes restent importables après une évolution du format (fichier de référence par version, vérifié par un test).
 - Sauvegarde : export JSON dans un dossier ou par partage, import avec fusion ou remplacement, rappel sur l'accueil (30 jours, report d'une semaine) ; menu ⋮ de l'accueil (thème, sauvegarde).
 - La partie en cours de l'accueil et des statistiques est celle utilisée en dernier (schéma de base version 3, migration automatique).
