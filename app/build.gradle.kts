@@ -2,8 +2,6 @@ plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
-    alias(libs.plugins.ksp)
-    alias(libs.plugins.room3)
     alias(libs.plugins.roborazzi)
 }
 
@@ -78,7 +76,7 @@ android {
 
     sourceSets {
         // Les schémas Room exportés servent aux tests de migration.
-        getByName("androidTest").assets.directories.add("$projectDir/schemas")
+        getByName("androidTest").assets.directories.add("$rootDir/shared/schemas")
     }
 
     testOptions {
@@ -95,17 +93,13 @@ android {
     }
 }
 
-room3 {
-    schemaDirectory("$projectDir/schemas")
-}
-
 roborazzi {
     // Captures de référence des tests d'écran, enregistrées dans le dépôt.
     outputDir.set(file("src/test/snapshots"))
 }
 
 dependencies {
-    implementation(project(":domain"))
+    implementation(project(":shared"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.lifecycle.runtime.compose)
@@ -123,9 +117,7 @@ dependencies {
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
 
-    implementation(libs.androidx.room3.runtime)
     implementation(libs.androidx.sqlite.framework)
-    ksp(libs.androidx.room3.compiler)
 
     implementation(platform(libs.koin.bom))
     implementation(libs.koin.android)

@@ -35,11 +35,11 @@ jobs:
       # Le schéma Room exporté à la compilation doit être enregistré dans le dépôt (tests de migration).
       - name: Schéma Room enregistré
         run: |
-          if [ -n "$(git status --porcelain app/schemas)" ]; then
-            echo "::error::Schéma Room modifié ou absent du dépôt : committer app/schemas/"
-            git status --porcelain app/schemas
-            git diff app/schemas
-            find app/schemas -name '*.json' -exec cat {} \;
+          if [ -n "$(git status --porcelain shared/schemas)" ]; then
+            echo "::error::Schéma Room modifié ou absent du dépôt : committer shared/schemas/"
+            git status --porcelain shared/schemas
+            git diff shared/schemas
+            find shared/schemas -name '*.json' -exec cat {} \;
             exit 1
           fi
 
@@ -71,7 +71,7 @@ jobs:
             app/build/reports/
             domain/build/reports/
             build/reports/
-            app/schemas/
+            shared/schemas/
             app/build/outputs/roborazzi/
 
   # Tests instrumentés (base Room) sur un émulateur Android 12.

@@ -83,7 +83,7 @@ Après une modification volontaire de l'interface, mettre à jour les référenc
 - Identifiants et noms de fichiers en anglais ; documentation (KDoc, docs) en français.
 - Une classe publique principale par fichier, nommée comme le fichier (les petites classes très liées sont regroupées).
 - Les règles du jeu vivent uniquement dans `domain`, couvertes par des tests ; l'interface ne fait aucun calcul de score.
-- Toute modification du schéma Room incrémente la version de la base et fournit une migration testée ; les schémas sont exportés dans `app/schemas/`.
+- Toute modification du schéma Room incrémente la version de la base et fournit une migration testée ; les schémas sont exportés dans `shared/schemas/`.
 - Chaînes d'interface uniquement dans `res/values` (anglais, par défaut) et `res/values-fr` (français).
 - Versions : [SemVer](https://semver.org/lang/fr/), historique dans [CHANGELOG.md](CHANGELOG.md).
 

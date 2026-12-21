@@ -1,5 +1,8 @@
 package com.leclaude.papayooreloaded.core
 
+import kotlin.time.Clock
+import kotlin.time.ExperimentalTime
+
 /** Heure courante en millisecondes ; remplaçable dans les tests. */
 fun interface TimeSource {
     fun now(): Long
@@ -7,5 +10,6 @@ fun interface TimeSource {
 
 /** Horloge du système. */
 class SystemTimeSource : TimeSource {
-    override fun now(): Long = System.currentTimeMillis()
+    @OptIn(ExperimentalTime::class)
+    override fun now(): Long = Clock.System.now().toEpochMilliseconds()
 }

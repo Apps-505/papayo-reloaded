@@ -30,12 +30,12 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
           # Un schéma déjà publié ne doit jamais changer : seule une nouvelle version peut être ajoutée.
-          if [ -n "$(git diff --name-only app/schemas)" ]; then
+          if [ -n "$(git diff --name-only shared/schemas)" ]; then
             echo "::error::Schéma Room existant modifié : incrémenter la version de la base au lieu de le changer"
-            git diff app/schemas
+            git diff shared/schemas
             exit 1
           fi
-          git add app/src/test/snapshots app/schemas
+          git add app/src/test/snapshots shared/schemas
           if git diff --cached --quiet; then
             echo "Captures et schémas inchangés."
           else

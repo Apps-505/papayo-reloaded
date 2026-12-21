@@ -15,7 +15,7 @@ Chaque push et chaque PR passent par le workflow « Android CI » :
 |---|---|---|
 | Style | ktlint (style `android_studio`, moteur 1.8.0 figé) | écart de mise en forme |
 | Analyse statique | detekt 1.23.8, règles dans `config/detekt/detekt.yml` | complexité, taille, nommage… |
-| Schéma de base | comparaison de `app/schemas/` avec le schéma généré | schéma modifié non committé |
+| Schéma de base | comparaison de `shared/schemas/` avec le schéma généré | schéma modifié non committé |
 | Tests unitaires | JUnit sur la JVM : domaine, mappers d'écran, ViewModels | un test échoue |
 | Tests d'écran | Roborazzi (voir ADR 0005) | une capture diffère de sa référence |
 | Couverture | Kover sur le module `domain` | moins de 90 % |

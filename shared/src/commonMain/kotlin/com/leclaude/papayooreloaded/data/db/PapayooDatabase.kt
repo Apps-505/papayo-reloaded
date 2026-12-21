@@ -1,8 +1,10 @@
 package com.leclaude.papayooreloaded.data.db
 
 import androidx.room3.AutoMigration
+import androidx.room3.ConstructedBy
 import androidx.room3.Database
 import androidx.room3.RoomDatabase
+import androidx.room3.RoomDatabaseConstructor
 
 /**
  * Base de l'application. Toute modification du schéma incrémente [version] et fournit une migration
@@ -28,6 +30,7 @@ import androidx.room3.RoomDatabase
         AutoMigration(from = 2, to = 3),
     ],
 )
+@ConstructedBy(PapayooDatabaseConstructor::class)
 abstract class PapayooDatabase : RoomDatabase() {
     abstract fun playerDao(): PlayerDao
 
@@ -40,4 +43,10 @@ abstract class PapayooDatabase : RoomDatabase() {
     companion object {
         const val NAME = "papayoo.db"
     }
+}
+
+/** Constructeur de la base, généré par Room pour chaque plateforme. */
+@Suppress("NO_ACTUAL_FOR_EXPECT", "KotlinNoActualForExpect")
+expect object PapayooDatabaseConstructor : RoomDatabaseConstructor<PapayooDatabase> {
+    override fun initialize(): PapayooDatabase
 }

@@ -90,7 +90,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 ## Faire évoluer l'application
 
 - **Nouvel écran** : `feature/<nom>/` avec `<Nom>Screen.kt` (Route + Screen sans état) et `<Nom>ViewModel.kt`.
-- **Schéma Room** : incrémenter `PapayooDatabase.version`, ajouter une migration et son test. Le nouveau schéma exporté (`app/schemas/`) est committé par le workflow « Screenshot references », qui refuse toute modification d'un schéma déjà publié.
+- **Schéma Room** : incrémenter `PapayooDatabase.version`, ajouter une migration et son test. Le nouveau schéma exporté (`shared/schemas/`) est committé par le workflow « Screenshot references », qui refuse toute modification d'un schéma déjà publié.
 - **Synchronisation** (plus tard) : nouvelle implémentation des interfaces de dépôts, liée dans `data/di/DataModule.kt`.
 
 ## Interface (`app/feature`, `app/ui`)
