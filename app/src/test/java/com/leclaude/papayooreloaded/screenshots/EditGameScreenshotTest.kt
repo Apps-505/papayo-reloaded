@@ -51,12 +51,8 @@ class EditGameScreenshotTest : ScreenshotTest() {
             target = 500,
         )
         val next = RoundInput(trickPoints = seating.zip(listOf(50, 40, 60, 70, 30)).toMap())
-        SampleGames.game(records).copy(
-            target = 500,
-            changes = listOf(change),
-            records =
-                records + RoundRecord(next, 500),
-        )
+        val base = SampleGames.game(records)
+        base.copy(target = 500, changes = listOf(change), records = base.records + RoundRecord(next, 500))
     }
 
     @Test
