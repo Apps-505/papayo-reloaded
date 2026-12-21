@@ -118,7 +118,7 @@
     <string name="start_bets">Bets</string>
     <string name="start_bets_hint">Optional: the points each player announces.</string>
     <string name="start_bet_place">Bet</string>
-    <string name="start_bet_remove">Remove %1$s\'s bet</string>
+    <string name="start_bet_remove">Remove %1$s’s bet</string>
     <string name="start_bet_points">Points</string>
     <string name="start_continue">Round played: enter the points</string>
     <string name="entry_title">End of round %1$d</string>
@@ -133,14 +133,14 @@
     <string name="entry_payoo_one">the Payoo 1 (−10 bonus)</string>
     <string name="entry_total_status">Trick total: %1$d / 250</string>
     <string name="entry_error_payoo_one">Choose who took the Payoo 1</string>
-    <string name="entry_error_holder">%1$s doesn\'t have enough points for that card</string>
-    <string name="entry_error_negative">Points can\'t be negative</string>
+    <string name="entry_error_holder">%1$s doesn’t have enough points for that card</string>
+    <string name="entry_error_negative">Points can’t be negative</string>
     <string name="entry_bet_won">Bet won (%1$d)</string>
     <string name="entry_bet_lost">Bet missed (%1$d): +%2$d</string>
     <string name="entry_payoo_one_bonus">Payoo 1: −10</string>
     <string name="entry_grand_slam">Grand Slam!</string>
     <string name="entry_validate">Validate the round</string>
-    <string name="entry_detail_title">%1$s\'s Payoos</string>
+    <string name="entry_detail_title">%1$s’s Payoos</string>
     <string name="entry_detail_hint">Tap to tick. Greyed: already given to another player.</string>
     <string name="entry_papayoo_button">Papayoo · 40</string>
     <string name="entry_all_assigned">All cards are assigned</string>
@@ -156,7 +156,7 @@
     </plurals>
     <string name="entry_bets_title">Bets</string>
     <string name="entry_bets_hint">Leave empty if the player did not bet.</string>
-    <string name="entry_error_bet">%1$s\'s bet must be between 0 and 250.</string>
+    <string name="entry_error_bet">%1$s’s bet must be between 0 and 250.</string>
     <string name="nav_home">Home</string>
     <string name="nav_history">History</string>
     <string name="nav_players">Players</string>
@@ -235,7 +235,7 @@
     <string name="backup_later">Later</string>
     <string name="backup_reminder_never">Your games have never been backed up</string>
     <string name="backup_reminder_text">Export them to a file to keep them if you change or lose your phone.</string>
-    <string name="backup_import_choice">Merge adds the games you don\'t have yet and keeps yours. Replace deletes your current players and games, then imports this file.</string>
+    <string name="backup_import_choice">Merge adds the games you don’t have yet and keeps yours. Replace deletes your current players and games, then imports this file.</string>
     <string name="backup_merge">Merge</string>
     <string name="backup_replace">Replace</string>
     <string name="backup_exported">Backup saved</string>

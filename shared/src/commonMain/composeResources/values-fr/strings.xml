@@ -4,7 +4,7 @@
     <string name="home_current_game">Partie en cours</string>
     <string name="home_new_game">Nouvelle partie</string>
     <string name="home_recent_games">Dernières parties</string>
-    <string name="home_no_games">Aucune partie pour l\'instant : lancez la première !</string>
+    <string name="home_no_games">Aucune partie pour l’instant : lancez la première !</string>
     <string name="home_target">cible %1$d</string>
     <string name="home_finished_early">arrêtée avant la cible</string>
     <string name="variant_grand_slam">Grand Chelem</string>
@@ -13,12 +13,12 @@
     <string name="variant_payoo_one_desc">Le 1 garde sa valeur et donne −10 à qui le ramasse.</string>
     <string name="variant_bet">Pari</string>
     <string name="variant_bet_desc">Facultatif à chaque manche. Annonce juste : autant de points en moins.</string>
-    <string name="variant_bet_penalty">Pénalité si l\'annonce est ratée</string>
+    <string name="variant_bet_penalty">Pénalité si l’annonce est ratée</string>
     <string name="variant_bet_penalty_equal">= annonce</string>
     <string name="variant_bet_penalty_fixed">Fixe</string>
     <string name="variant_bet_penalty_points">Points de pénalité</string>
     <string name="variant_rotation">Écart tournant</string>
-    <string name="variant_rotation_desc">Le destinataire de l\'écart change à chaque manche.</string>
+    <string name="variant_rotation_desc">Le destinataire de l’écart change à chaque manche.</string>
     <string name="variant_rotation_left_right">Gauche ↔ droite</string>
     <string name="variant_rotation_progressive">Rotation</string>
     <string name="variant_rotation_no_pass">Manche sans écart en fin de cycle</string>
@@ -30,7 +30,7 @@
     <string name="pass_none">sans écart</string>
     <string name="pass_round">M%1$d %2$s</string>
     <string name="new_game_players_title">Joueurs autour de la table</string>
-    <string name="new_game_players_hint">Placez-les dans le sens des aiguilles d\'une montre : l\'appli en déduit à qui chacun donne ses cartes.</string>
+    <string name="new_game_players_hint">Placez-les dans le sens des aiguilles d’une montre : l’appli en déduit à qui chacun donne ses cartes.</string>
     <string name="new_game_player_count_error">De 3 à 8 joueurs</string>
     <string name="new_game_remove_player">Retirer %1$s</string>
     <string name="new_game_move_player">Déplacer %1$s</string>
@@ -46,7 +46,7 @@
     <string name="action_ok">OK</string>
     <string name="new_game_target">Score cible</string>
     <string name="new_game_target_other">Autre…</string>
-    <string name="new_game_target_hint">La partie s\'arrête dès qu\'un joueur atteint ou dépasse la cible. Le plus petit score gagne.</string>
+    <string name="new_game_target_hint">La partie s’arrête dès qu’un joueur atteint ou dépasse la cible. Le plus petit score gagne.</string>
     <string name="new_game_target_points">Points</string>
     <string name="new_game_target_error">Entrez un nombre de 1 à 9999</string>
     <string name="new_game_variants">Variantes</string>
@@ -58,7 +58,7 @@
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
     <string name="new_game_dealer_title">Distribution</string>
-    <string name="new_game_dealer_hint">Touchez l\'icône cartes du joueur qui distribue en premier.</string>
+    <string name="new_game_dealer_hint">Touchez l’icône cartes du joueur qui distribue en premier.</string>
     <string name="new_game_dealer_missing">Choisissez qui distribue en premier</string>
     <string name="new_game_dealer_first">%1$s distribue en premier</string>
     <string name="new_game_dealer_button">Premier donneur : %1$s</string>
@@ -110,7 +110,7 @@
     <string name="action_finish">Terminer</string>
     <string name="start_title">Manche %1$d</string>
     <string name="start_pass">Écart</string>
-    <string name="start_no_pass">Pas d\'écart à cette manche</string>
+    <string name="start_no_pass">Pas d’écart à cette manche</string>
     <string name="start_next_pass">Prochaine manche : %1$s</string>
     <string name="start_papayoo">Papayoo</string>
     <string name="start_roll">Lancer le dé</string>
@@ -138,7 +138,7 @@
     <string name="entry_payoo_one">le Payoo 1 (bonus −10)</string>
     <string name="entry_total_status">Total des plis : %1$d / 250</string>
     <string name="entry_error_payoo_one">Indiquez qui a ramassé le Payoo 1</string>
-    <string name="entry_error_holder">%1$s n\'a pas assez de points pour cette carte</string>
+    <string name="entry_error_holder">%1$s n’a pas assez de points pour cette carte</string>
     <string name="entry_error_negative">Les points ne peuvent pas être négatifs</string>
     <string name="entry_bet_won">Pari %1$d réussi</string>
     <string name="entry_bet_lost">Pari %1$d raté : +%2$d</string>
@@ -162,7 +162,7 @@
         <item quantity="other">%1$d Payoos non attribués</item>
     </plurals>
     <string name="entry_bets_title">Paris</string>
-    <string name="entry_bets_hint">Laisser vide si le joueur n\'a pas parié.</string>
+    <string name="entry_bets_hint">Laisser vide si le joueur n’a pas parié.</string>
     <string name="entry_error_bet">Le pari de %1$s doit être entre 0 et 250.</string>
     <string name="nav_home">Accueil</string>
     <string name="nav_history">Historique</string>
@@ -174,13 +174,13 @@
     <string name="history_filter_all">Toutes</string>
     <string name="history_filter_in_progress">En cours</string>
     <string name="history_filter_finished">Terminées</string>
-    <string name="history_empty">Aucune partie pour l\'instant.</string>
+    <string name="history_empty">Aucune partie pour l’instant.</string>
     <string name="history_no_match">Aucune partie ne correspond.</string>
     <string name="history_date_in_progress">%1$s · en cours</string>
     <string name="history_grand_slams">Grand Chelem : %1$s</string>
     <string name="history_resume">Reprendre</string>
     <string name="history_duplicate">Dupliquer</string>
-    <string name="history_more">Plus d\'actions</string>
+    <string name="history_more">Plus d’actions</string>
     <string name="history_delete">Supprimer la partie</string>
     <string name="history_delete_text">La partie, ses manches et ses statistiques seront supprimées. Les manches copiées dans une partie dupliquée y restent.</string>
     <string name="target_resume_title">Nouvelle cible</string>
@@ -191,11 +191,11 @@
     <string name="target_other">Autre</string>
     <string name="target_other_label">Cible</string>
     <string name="players_title">Joueurs</string>
-    <string name="players_empty">Aucun joueur pour l\'instant : on les ajoute en créant une partie.</string>
+    <string name="players_empty">Aucun joueur pour l’instant : on les ajoute en créant une partie.</string>
     <string name="stats_scope_current">Partie en cours</string>
     <string name="stats_scope_all">Toutes les parties</string>
     <string name="stats_change_player">Changer</string>
-    <string name="stats_empty">Aucune manche jouée pour l\'instant.</string>
+    <string name="stats_empty">Aucune manche jouée pour l’instant.</string>
     <string name="stats_wins">Victoires</string>
     <string name="stats_percent">%1$d %</string>
     <string name="stats_average_place">place moyenne %1$s</string>
@@ -244,17 +244,17 @@
     <string name="backup_import">Importer une sauvegarde…</string>
     <string name="backup_export">Exporter</string>
     <string name="backup_later">Plus tard</string>
-    <string name="backup_reminder_never">Vos parties n\'ont jamais été sauvegardées</string>
+    <string name="backup_reminder_never">Vos parties n’ont jamais été sauvegardées</string>
     <string name="backup_reminder_text">Exportez-les dans un fichier pour les garder si vous changez ou perdez votre téléphone.</string>
-    <string name="backup_import_choice">Fusionner ajoute les parties que vous n\'avez pas encore et garde les vôtres. Remplacer efface vos joueurs et vos parties actuels, puis importe ce fichier.</string>
+    <string name="backup_import_choice">Fusionner ajoute les parties que vous n’avez pas encore et garde les vôtres. Remplacer efface vos joueurs et vos parties actuels, puis importe ce fichier.</string>
     <string name="backup_merge">Fusionner</string>
     <string name="backup_replace">Remplacer</string>
     <string name="backup_exported">Sauvegarde enregistrée</string>
-    <string name="backup_export_failed">La sauvegarde n\'a pas pu être écrite</string>
-    <string name="backup_import_unreadable">Le fichier n\'a pas pu être lu</string>
-    <string name="backup_import_not_backup">Ce fichier n\'est pas une sauvegarde de Papayoo Reloaded</string>
-    <string name="backup_import_newer">Cette sauvegarde vient d\'une version plus récente de l\'appli : mettez-la d\'abord à jour</string>
-    <string name="backup_import_invalid">Cette sauvegarde est abîmée : rien n\'a été importé</string>
+    <string name="backup_export_failed">La sauvegarde n’a pas pu être écrite</string>
+    <string name="backup_import_unreadable">Le fichier n’a pas pu être lu</string>
+    <string name="backup_import_not_backup">Ce fichier n’est pas une sauvegarde de Papayoo Reloaded</string>
+    <string name="backup_import_newer">Cette sauvegarde vient d’une version plus récente de l’appli : mettez-la d’abord à jour</string>
+    <string name="backup_import_invalid">Cette sauvegarde est abîmée : rien n’a été importé</string>
     <plurals name="backup_reminder_days">
         <item quantity="one">Dernière sauvegarde il y a %1$d jour</item>
         <item quantity="many">Dernière sauvegarde il y a %1$d jours</item>
