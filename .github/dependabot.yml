@@ -15,3 +15,9 @@ updates:
     directory: /
     schedule:
       interval: weekly
+
+  # SQLite WASM du worker de la version web.
+  - package-ecosystem: npm
+    directory: /web/worker
+    schedule:
+      interval: weekly

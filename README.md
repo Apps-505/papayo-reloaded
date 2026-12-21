@@ -42,6 +42,8 @@ En ligne de commande :
 ./gradlew connectedDebugAndroidTest          # tests instrumentés (appareil ou émulateur)
 ./gradlew :app:verifyRoborazziDebug          # tests d'écran (comparaison aux références)
 ./gradlew :app:recordRoborazziDebug          # tests d'écran (nouvelles références)
+./gradlew :web:wasmJsBrowserDevelopmentRun   # version web en local (http://localhost:8080)
+./gradlew :web:wasmJsBrowserDistribution     # version web : web/build/dist/wasmJs/productionExecutable/
 ```
 
 ## Organisation du code
@@ -59,6 +61,8 @@ shared/   Kotlin Multiplatform (Android + WebAssembly), Compose Multiplatform, M
   data/backup/      Sauvegarde JSON, rappel
   composeResources/ Textes (anglais, français), polices, icônes
 app/      Application Android : point d'entrée, base Room (pilote Android), fichiers de sauvegarde, Koin
+web/      Version web (WebAssembly) : point d'entrée, base Room dans le navigateur, page HTML
+  worker/           Web Worker SQLite (SQLite WASM, stockage OPFS), module npm local
 ```
 
 Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), les règles fonctionnelles dans [docs/REGLES.md](docs/REGLES.md), les décisions dans [docs/adr/](docs/adr/), l'utilisation dans [docs/GUIDE.md](docs/GUIDE.md).
@@ -93,7 +97,7 @@ Après une modification volontaire de l'interface, mettre à jour les référenc
 
 ## Licences
 
-Polices Space Grotesk et Inter : SIL Open Font License 1.1 (`docs/licenses/`).
+Polices Space Grotesk et Inter, et police de symboles Noto Sans Math (version web, sous-ensemble) : SIL Open Font License 1.1 (`docs/licenses/`). Worker SQLite de la version web (`web/worker/worker.js`) : exemple d’AndroidX, Apache 2.0.
 
 ## Signature
 

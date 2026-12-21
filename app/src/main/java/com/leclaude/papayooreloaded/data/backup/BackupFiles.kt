@@ -7,16 +7,11 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
-import java.time.Instant
-import java.time.ZoneId
-import java.time.format.DateTimeFormatter
 
 /** Fichiers de sauvegarde sur Android : documents choisis par l'utilisateur, copie partagée par le FileProvider. */
 class BackupFiles(private val context: Context) : BackupFileStore {
 
-    override fun fileName(now: Long): String = "papayoo-reloaded-" +
-        DateTimeFormatter.ISO_LOCAL_DATE.format(Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault())) +
-        ".json"
+    override fun fileName(now: Long): String = backupFileName(now)
 
     override suspend fun write(uri: String, text: String) = io {
         val stream = context.contentResolver.openOutputStream(uri.toUri(), "wt") ?: throw IOException(INACCESSIBLE)

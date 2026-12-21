@@ -5,11 +5,12 @@
 L'application suit l'architecture recommandée par Google (*Guide to app architecture*), comme Click2Play : couche **UI** (Compose + ViewModel), couche **domaine** (modèles et règles), couche **données** (Room). Différence : le domaine est un **module Gradle à part, en Kotlin pur** (voir [ADR 0002](adr/0002-module-domain-kotlin-pur.md)).
 
 ```
- ┌──────────── app (Android) ────────────┐
- │ MainActivity, Application, Koin :      │
- │ base Room (pilote Android), fichiers   │
- └───────────────────┬───────────────────┘
-                     │
+ ┌──────────── app (Android) ────────────┐  ┌──────────── web (navigateur) ──────────┐
+ │ MainActivity, Application, Koin :      │  │ main() (ComposeViewport), Koin :        │
+ │ base Room (pilote Android), fichiers   │  │ base Room (Web Worker SQLite WASM/OPFS) │
+ └───────────────────┬───────────────────┘  │ index.html, worker/, _headers           │
+                     │                      └───────────────────┬────────────────────┘
+                     ├──────────────────────────────────────────┘
  ┌──────── shared (Android + web) ────────┐   ┌───── domain (JVM + web) ─────┐
  │ feature/  écrans ⇄ ViewModels          │──►│ model/  Variants, RoundInput │
  │ ui/       thème, navigation, formats   │   │ rules/  RoundScorer, ...     │
@@ -18,7 +19,7 @@ L'application suit l'architecture recommandée par Google (*Guide to app archite
  └────────────────────────────────────────┘
 ```
 
-Règle de dépendance : `app` → `shared` → `domain`. `domain` ne dépend de rien (ni Android, ni bibliothèque). `shared` est en Kotlin Multiplatform (Android et WebAssembly) : son code commun n'utilise aucune API d'Android ni de Java ; ce qui en dépend est déclaré en `expect` et fourni par plateforme (`androidMain`, `wasmJsMain`) : couleurs dynamiques, sélecteurs de fichiers et partage. Voir [ADR 0011](adr/0011-kotlin-multiplatform.md). Les écrans ne connaissent que les interfaces de dépôts (`GameRepository`, `PlayerRepository`, `SettingsRepository`), ce qui permet de les tester avec des doublures.
+Règle de dépendance : `app` et `web` → `shared` → `domain`. L'interface entière (`App()`) est commune ; chaque point d'entrée ne fournit que sa base, ses fichiers et démarre Koin avec `repositoryModule` et `viewModelModule` (communs) plus son module de données. `domain` ne dépend de rien (ni Android, ni bibliothèque). `shared` est en Kotlin Multiplatform (Android et WebAssembly) : son code commun n'utilise aucune API d'Android ni de Java ; ce qui en dépend est déclaré en `expect` et fourni par plateforme (`androidMain`, `wasmJsMain`) : couleurs dynamiques, sélecteurs de fichiers et partage. Voir [ADR 0011](adr/0011-kotlin-multiplatform.md). Les écrans ne connaissent que les interfaces de dépôts (`GameRepository`, `PlayerRepository`, `SettingsRepository`), ce qui permet de les tester avec des doublures.
 
 ## Le moteur de règles (`domain`)
 
@@ -112,6 +113,17 @@ Voir [ADR 0005](adr/0005-interface.md).
 - L'état de l'accueil est calculé par `HomeUiMapper` (fonction pure, testée) à partir des parties et des joueurs.
 - Navigation : `ui/navigation/PapayooNavHost.kt`. Barre du bas (Accueil, Historique, Joueurs) sur ces trois écrans seulement ; parcours d'une partie : Accueil → Nouvelle partie → Partie → Début de manche → Fin de manche → Partie.
 - La logique de saisie (`RoundEntryLogic`) et les états d'écran (`GameUiMapper`, `RoundStartUiMapper`) sont des fonctions pures, testées sur la JVM.
+
+## Version web (`web`)
+
+- `main()` démarre Koin (`webDataModule`), précharge la police de symboles puis affiche `App()` dans la page (`ComposeViewport`).
+- Base : même base Room 3 (`papayoo.db`, mêmes schémas et migrations), servie par `WebWorkerSQLiteDriver` (`androidx.sqlite:sqlite-web`) et un Web Worker : `web/worker/worker.js`, exemple d'AndroidX copié tel quel (SQLite WASM, `@sqlite.org/sqlite-wasm`), module npm local. La base est dans l'espace de fichiers privé du site (OPFS) : elle survit au rechargement.
+- Le VFS « opfs » de SQLite exige une page isolée (en-têtes COOP/COEP) : `web/webpack.config.d/` pour le serveur de développement, `web/src/wasmJsMain/resources/_headers` pour Cloudflare Pages.
+- Navigation : `bindToBrowserNavigation()` relie l'historique du navigateur (bouton et geste Retour) ; l'adresse vient des `@SerialName` des destinations (`#partie/12`).
+- Grand écran : contenu limité à 640 dp et centré (aussi sur tablette Android).
+- Polices : le navigateur ne fournit aucune police de secours à Compose ; `web/composeResources/font/symbols.ttf` (sous-ensemble de Noto Sans Math : ♠ ♥ ♦ ♣, flèches, ✓, ⋮, ≤ ≥) est préchargé comme police de secours. Un nouveau symbole dans les textes doit y être ajouté.
+- Build : `./gradlew :web:wasmJsBrowserDistribution` → `web/build/dist/wasmJs/productionExecutable/` ; essai local : `./gradlew :web:wasmJsBrowserDevelopmentRun`.
+- Dépendances npm figées par `kotlin-js-store/wasm/yarn.lock` (mis à jour par le workflow « Screenshot references », vérifié par la CI).
 
 ## Outillage
 

@@ -1,0 +1,6 @@
+# En-têtes HTTP du site (Cloudflare Pages). L'isolation (COOP/COEP) est nécessaire à la base SQLite du navigateur.
+/*
+  Cross-Origin-Opener-Policy: same-origin
+  Cross-Origin-Embedder-Policy: require-corp
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: no-referrer

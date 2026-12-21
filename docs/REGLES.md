@@ -99,6 +99,7 @@ Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la part
 
 - Menu ⋮ de l'accueil : **Exporter dans un dossier** (sélecteur Android) ou **Partager une sauvegarde** (mail, messagerie, Drive…). Le fichier JSON contient tous les joueurs et toutes les parties, manches et début de manche en cours compris.
 - **Importer une sauvegarde** : le fichier est entièrement vérifié avant tout changement ; un fichier abîmé, d'une autre appli ou d'une version plus récente est refusé, rien n'est importé.
+  - **Anciennes sauvegardes** : une sauvegarde faite par une version précédente de l'appli (ou du site) reste toujours importable, même après une évolution du format.
   - Application vide : import direct.
   - Données déjà présentes, au choix :
     - **Fusionner** : les joueurs sont rapprochés par leur nom (sans tenir compte des majuscules), les autres sont créés ; une partie déjà présente (même date de création, mêmes joueurs aux mêmes places) est ignorée, même si le fichier en contient une version plus avancée ;

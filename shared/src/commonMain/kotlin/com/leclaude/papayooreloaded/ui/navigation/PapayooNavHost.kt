@@ -1,15 +1,22 @@
 package com.leclaude.papayooreloaded.ui.navigation
 
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.material3.Icon
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+import androidx.navigation.NavController
 import androidx.navigation.NavDestination
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -35,6 +42,7 @@ import com.leclaude.papayooreloaded.resources.ic_players
 import com.leclaude.papayooreloaded.resources.nav_history
 import com.leclaude.papayooreloaded.resources.nav_home
 import com.leclaude.papayooreloaded.resources.nav_players
+import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import org.jetbrains.compose.resources.DrawableResource
 import org.jetbrains.compose.resources.StringResource
@@ -42,31 +50,42 @@ import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.reflect.KClass
 
-/** Destinations de l'application. Les noms des propriétés sont ceux lus par les ViewModels. */
+/**
+ * Destinations de l'application. Les noms des propriétés sont ceux lus par les ViewModels.
+ * Les noms de série (@SerialName) forment l'adresse affichée par le navigateur dans la version web (#partie/12).
+ */
 @Serializable
+@SerialName("accueil")
 data object HomeDestination
 
 @Serializable
+@SerialName("historique")
 data object HistoryDestination
 
 @Serializable
+@SerialName("joueurs")
 data object PlayersDestination
 
 @Serializable
+@SerialName("nouvelle-partie")
 data object NewGameDestination
 
 @Serializable
+@SerialName("partie")
 data class GameDestination(val gameId: Long)
 
 @Serializable
+@SerialName("manche")
 data class RoundStartDestination(val gameId: Long)
 
 /** [roundNumber] : manche à corriger ; 0 pour saisir une nouvelle manche. */
 @Serializable
+@SerialName("saisie")
 data class RoundEntryDestination(val gameId: Long, val roundNumber: Int = 0)
 
 /** [currentGame] : ouvrir sur l'onglet « Partie en cours ». */
 @Serializable
+@SerialName("statistiques")
 data class PlayerStatsDestination(val playerId: Long, val currentGame: Boolean = false)
 
 /** Onglets de la barre de navigation, affichée sur ces seuls écrans. */
@@ -81,9 +100,14 @@ private enum class TopLevel(
     PLAYERS(PlayersDestination, PlayersDestination::class, Res.string.nav_players, Res.drawable.ic_players),
 }
 
+/** Largeur maximale du contenu : sur grand écran (navigateur, tablette), les écrans restent lisibles et centrés. */
+private val MaxContentWidth = 640.dp
+
+/** [onNavHostReady] : appelé une fois le graphe créé (la version web y relie l'historique du navigateur). */
 @Composable
-fun PapayooNavHost(modifier: Modifier = Modifier) {
+fun PapayooNavHost(modifier: Modifier = Modifier, onNavHostReady: suspend (NavController) -> Unit = {}) {
     val navController = rememberNavController()
+    LaunchedEffect(navController) { onNavHostReady(navController) }
     val backStackEntry by navController.currentBackStackEntryAsState()
     val destination = backStackEntry?.destination
     Scaffold(
@@ -94,15 +118,23 @@ fun PapayooNavHost(modifier: Modifier = Modifier) {
             }
         },
     ) { padding ->
-        NavHost(
-            navController = navController,
-            startDestination = HomeDestination,
+        Box(
             modifier = Modifier
+                .fillMaxSize()
                 .padding(padding)
                 .consumeWindowInsets(padding),
+            contentAlignment = Alignment.TopCenter,
         ) {
-            topLevelScreens(navController)
-            gameScreens(navController)
+            NavHost(
+                navController = navController,
+                startDestination = HomeDestination,
+                modifier = Modifier
+                    .widthIn(max = MaxContentWidth)
+                    .fillMaxSize(),
+            ) {
+                topLevelScreens(navController)
+                gameScreens(navController)
+            }
         }
     }
 }

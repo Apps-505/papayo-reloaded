@@ -1,7 +1,7 @@
 name: Screenshot references
 
 # Enregistre les captures de référence des tests d'écran (Roborazzi) et les committe sur la branche choisie,
-# avec le schéma Room d'une nouvelle version de la base s'il vient d'être généré.
+# avec le schéma Room d'une nouvelle version de la base s'il vient d'être généré et le verrou npm de la version web.
 # À lancer à la main (onglet Actions › Run workflow) après une modification volontaire de l'interface ou du schéma.
 on:
   workflow_dispatch:
@@ -25,6 +25,10 @@ jobs:
       - name: Enregistrer les captures
         run: ./gradlew :app:recordRoborazziDebug
 
+      # Verrou des paquets npm de la version web (kotlin-js-store/), après un changement de dépendances.
+      - name: Mettre à jour le verrou npm
+        run: ./gradlew kotlinWasmUpgradeYarnLock
+
       - name: Committer les captures
         run: |
           git config user.name "github-actions[bot]"
@@ -35,10 +39,10 @@ jobs:
             git diff shared/schemas
             exit 1
           fi
-          git add app/src/test/snapshots shared/schemas
+          git add app/src/test/snapshots shared/schemas kotlin-js-store
           if git diff --cached --quiet; then
             echo "Captures et schémas inchangés."
           else
-            git commit -m "Update screenshot references and Room schemas"
+            git commit -m "Update screenshot references, Room schemas and npm lock"
             git push
           fi

@@ -1,0 +1,40 @@
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+
+// Version web (navigateur, WebAssembly) : point d'entrée, pilote SQLite du navigateur, page HTML.
+// L'interface et la logique viennent du module shared.
+plugins {
+    alias(libs.plugins.kotlin.multiplatform)
+    alias(libs.plugins.kotlin.compose)
+    alias(libs.plugins.compose.multiplatform)
+}
+
+kotlin {
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs {
+        // Nom des fichiers produits : papayoo.js (chargé par index.html).
+        outputModuleName.set("papayoo")
+        browser()
+        binaries.executable()
+    }
+
+    sourceSets {
+        wasmJsMain.dependencies {
+            implementation(project(":shared"))
+            implementation(libs.androidx.room3.runtime)
+            implementation(libs.androidx.sqlite.web)
+            implementation(libs.kotlinx.browser)
+            implementation(libs.compose.mp.runtime)
+            implementation(libs.compose.mp.ui)
+            implementation(libs.compose.mp.resources)
+            implementation(libs.jetbrains.navigation.compose)
+            implementation(project.dependencies.platform(libs.koin.bom))
+            implementation(libs.koin.core)
+            // Web Worker SQLite (module npm local) et sa dépendance SQLite WASM.
+            implementation(npm("sqlite-wasm-worker", layout.projectDirectory.dir("worker").asFile))
+        }
+    }
+}
+
+compose.resources {
+    packageOfResClass = "com.leclaude.papayooreloaded.web.resources"
+}

@@ -45,3 +45,4 @@ rootProject.name = "PapayooReloaded"
 include(":app")
 include(":domain")
 include(":shared")
+include(":web")

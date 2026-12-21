@@ -1,5 +1,10 @@
 package com.leclaude.papayooreloaded.data.backup
 
+import kotlinx.datetime.TimeZone
+import kotlinx.datetime.toLocalDateTime
+import kotlin.time.ExperimentalTime
+import kotlin.time.Instant
+
 /**
  * Fichiers de sauvegarde : lecture et écriture des documents choisis par l'utilisateur (adresses `content://`
  * sous forme de texte), et copie à partager.
@@ -22,3 +27,8 @@ class BackupFileException(message: String, cause: Throwable? = null) : Exception
 
 /** Type des fichiers de sauvegarde. */
 const val BACKUP_MIME_TYPE = "application/json"
+
+/** Nom de fichier proposé pour une sauvegarde faite à [now] : `papayoo-reloaded-2026-12-21.json` (date locale). */
+@OptIn(ExperimentalTime::class)
+fun backupFileName(now: Long, zone: TimeZone = TimeZone.currentSystemDefault()): String =
+    "papayoo-reloaded-" + Instant.fromEpochMilliseconds(now).toLocalDateTime(zone).date + ".json"

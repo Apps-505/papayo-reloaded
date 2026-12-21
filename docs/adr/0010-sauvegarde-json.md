@@ -19,3 +19,11 @@ Les données ne vivent que sur le téléphone. La sauvegarde automatique d'Andro
 
 - Une partie modifiée sur deux téléphones n'est pas fusionnée manche par manche : la version locale est gardée.
 - Changer le format impose d'incrémenter `BackupFile.CURRENT_VERSION` et de savoir relire les versions précédentes.
+
+## Rétrocompatibilité (ajout du 2026-12-21)
+
+Toute sauvegarde produite par une version publiée doit rester importable.
+
+- `app/src/test/resources/backups/` contient un fichier de référence par version du format (`v1.json`, `v2.json`…), jamais modifié ensuite.
+- `BackupCompatibilityTest` vérifie que chaque version reste importable, et que le format produit aujourd'hui est exactement celui de la version courante : un changement de format non déclaré fait échouer la CI.
+- Évolution du format : ajouter des champs facultatifs (avec valeur par défaut) garde la version ; tout autre changement l'incrémente, ajoute le fichier de référence de la nouvelle version et une conversion de la version précédente vers la nouvelle à la lecture (enchaînées v1 → v2 → v3…), testée sur les fichiers de référence.
