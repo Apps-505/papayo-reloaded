@@ -17,11 +17,11 @@ import com.leclaude.papayooreloaded.feature.stats.StatsScope
 import com.leclaude.papayooreloaded.testing.SampleGames
 import com.leclaude.papayooreloaded.testing.SampleGames.ids
 import com.leclaude.papayooreloaded.testing.SampleGames.round
+import com.leclaude.papayooreloaded.testing.TestDateNames
+import kotlinx.datetime.TimeZone
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
-import java.time.ZoneOffset
-import java.util.Locale
 
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
@@ -66,7 +66,7 @@ class HistoryStatsScreenshotTest : ScreenshotTest() {
     @Test
     fun history() = capture("history") {
         val cards = HistoryUiMapper.map(games, SampleGames.players, HistoryFilter.ALL, "") {
-            HistoryDates.format(it, Locale.ENGLISH, ZoneOffset.UTC)
+            HistoryDates.format(it, TestDateNames.ENGLISH, TimeZone.UTC)
         }
         HistoryScreen(HistoryUiState(loading = false, games = cards), HistoryActions())
     }

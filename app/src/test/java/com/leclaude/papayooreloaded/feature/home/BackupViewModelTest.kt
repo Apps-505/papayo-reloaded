@@ -2,6 +2,7 @@ package com.leclaude.papayooreloaded.feature.home
 
 import com.leclaude.papayooreloaded.data.backup.BackupContent
 import com.leclaude.papayooreloaded.data.backup.BackupError
+import com.leclaude.papayooreloaded.data.backup.BackupFileException
 import com.leclaude.papayooreloaded.data.backup.BackupFileStore
 import com.leclaude.papayooreloaded.data.backup.BackupMapper
 import com.leclaude.papayooreloaded.data.backup.BackupRepository
@@ -22,7 +23,6 @@ import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
-import java.io.IOException
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
@@ -72,11 +72,11 @@ class BackupViewModelTest {
         override fun fileName(now: Long) = "papayoo.json"
 
         override suspend fun write(uri: String, text: String) {
-            if (uri == "refused") throw IOException("refusé")
+            if (uri == "refused") throw BackupFileException("refusé")
             written[uri] = text
         }
 
-        override suspend fun read(uri: String): String = content[uri] ?: throw IOException("absent")
+        override suspend fun read(uri: String): String = content[uri] ?: throw BackupFileException("absent")
 
         override suspend fun shareable(text: String, name: String) = "content://share/$name"
     }

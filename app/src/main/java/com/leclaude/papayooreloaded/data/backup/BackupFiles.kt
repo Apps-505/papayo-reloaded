@@ -18,29 +18,38 @@ class BackupFiles(private val context: Context) : BackupFileStore {
         DateTimeFormatter.ISO_LOCAL_DATE.format(Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault())) +
         ".json"
 
-    override suspend fun write(uri: String, text: String) = withContext(Dispatchers.IO) {
-        val stream =
-            context.contentResolver.openOutputStream(uri.toUri(), "wt") ?: throw IOException("Fichier inaccessible")
+    override suspend fun write(uri: String, text: String) = io {
+        val stream = context.contentResolver.openOutputStream(uri.toUri(), "wt") ?: throw IOException(INACCESSIBLE)
         stream.bufferedWriter().use { it.write(text) }
     }
 
-    override suspend fun read(uri: String): String = withContext(Dispatchers.IO) {
-        val stream =
-            context.contentResolver.openInputStream(uri.toUri()) ?: throw IOException("Fichier inaccessible")
+    override suspend fun read(uri: String): String = io {
+        val stream = context.contentResolver.openInputStream(uri.toUri()) ?: throw IOException(INACCESSIBLE)
         stream.bufferedReader().use { it.readText() }
     }
 
     /** Copie dans le cache de l'application, partagée par le FileProvider. */
-    override suspend fun shareable(text: String, name: String): String = withContext(Dispatchers.IO) {
+    override suspend fun shareable(text: String, name: String): String = io {
         val folder = File(context.cacheDir, SHARE_FOLDER).apply { mkdirs() }
         folder.listFiles()?.forEach { it.delete() }
         val file = File(folder, name).apply { writeText(text) }
         FileProvider.getUriForFile(context, context.packageName + AUTHORITY_SUFFIX, file).toString()
     }
 
+    /** Exécute un accès fichier hors du fil principal ; ses erreurs deviennent des [BackupFileException]. */
+    private suspend fun <T> io(block: () -> T): T = withContext(Dispatchers.IO) {
+        try {
+            block()
+        } catch (e: IOException) {
+            throw BackupFileException(e.message.orEmpty(), e)
+        } catch (e: SecurityException) {
+            throw BackupFileException(e.message.orEmpty(), e)
+        }
+    }
+
     companion object {
         const val SHARE_FOLDER = "backups"
         const val AUTHORITY_SUFFIX = ".files"
-        const val MIME_TYPE = "application/json"
+        private const val INACCESSIBLE = "Fichier inaccessible"
     }
 }
