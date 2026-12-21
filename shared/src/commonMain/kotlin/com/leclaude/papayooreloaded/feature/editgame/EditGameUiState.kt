@@ -139,6 +139,8 @@ object EditGameLogic {
             ) + 1
         val errors = edit?.let { GameEditing.validate(it, game) } ?: incomplete(form, game, arriving)
         val everyone = game.progress.allPlayers
+        // Nouveaux venus : couleurs suivantes, dans l'ordre où ils sont ajoutés (comme sur l'écran de la partie).
+        val newcomers = form.seated.filterNot { it in everyone }
         return EditGameUi(
             nextRound = base.nextRoundNumber,
             seats = form.seated.mapNotNull { id ->
@@ -146,7 +148,7 @@ object EditGameLogic {
                 val text = arrivalText(form, game, id)
                 EditSeatUi(
                     player = player,
-                    colorIndex = everyone.indexOf(id).takeIf { it >= 0 } ?: (everyone.size + form.seated.indexOf(id)),
+                    colorIndex = everyone.indexOf(id).takeIf { it >= 0 } ?: (everyone.size + newcomers.indexOf(id)),
                     arriving = id in arriving,
                     arrivalText = text,
                     arrivalValid = arrivalScore(text) != null,
