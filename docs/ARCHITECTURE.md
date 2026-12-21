@@ -6,7 +6,7 @@ L'application suit l'architecture recommandée par Google (*Guide to app archite
 
 ```
  ┌─────────── app ────────────┐
- │ Screen ⇄ ViewModel          │   (écrans à venir)
+ │ Screen ⇄ ViewModel          │
  │ data/repository  (Hilt)     │──► data/db : Room
  └──────────────┬─────────────┘
                 │ appelle
@@ -20,7 +20,7 @@ L'application suit l'architecture recommandée par Google (*Guide to app archite
  └────────────────────────────┘
 ```
 
-Règle de dépendance : `app` → `domain`. `domain` ne dépend de rien (ni Android, ni bibliothèque). Les écrans ne connaîtront que les interfaces `GameRepository` et `PlayerRepository`, ce qui permet de les tester avec des doublures.
+Règle de dépendance : `app` → `domain`. `domain` ne dépend de rien (ni Android, ni bibliothèque). Les écrans ne connaissent que les interfaces de dépôts (`GameRepository`, `PlayerRepository`, `SettingsRepository`), ce qui permet de les tester avec des doublures.
 
 ## Le moteur de règles (`domain`)
 
@@ -42,7 +42,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 - **Ordre des joueurs** : la liste suit le sens des aiguilles d'une montre ; le suivant est le voisin de gauche. L'écart se calcule par un décalage de places.
 - **Cible par manche** : chaque manche enregistre la cible en vigueur. Reprendre une partie terminée en relevant la cible ne réécrit pas les divisions par deux déjà faites (Score exact).
 - **Manches héritées** : une partie dupliquée copie toutes les manches, marquées `inherited`. Elles comptent dans ses scores mais pas dans les statistiques, pour ne pas compter deux fois la même manche.
-- **Variantes désactivées** : une partie créée avec l'interrupteur désactivé enregistre `Variants.NONE`. Les dernières variantes utilisées seront mémorisées à part (préférences), pour les proposer à la partie suivante.
+- **Variantes désactivées** : une partie créée avec l'interrupteur désactivé enregistre `Variants.NONE`. Les dernières variantes utilisées sont mémorisées à part (table `last_variants`), pour les proposer à la partie suivante.
 - **Arrêt anticipé** : une partie peut être déclarée terminée avant la cible ; le classement est celui du moment (`GameForStats.finished`).
 
 ## Données (`app/data`)
@@ -98,6 +98,25 @@ Voir [ADR 0005](adr/0005-interface.md).
 - L'état de l'accueil est calculé par `HomeUiMapper` (fonction pure, testée) à partir des parties et des joueurs.
 - Navigation : `ui/navigation/PapayooNavHost.kt` (Accueil → Nouvelle partie → Partie → Début de manche → Fin de manche → Partie).
 - La logique de saisie (`RoundEntryLogic`) et les états d'écran (`GameUiMapper`, `RoundStartUiMapper`) sont des fonctions pures, testées sur la JVM.
+
+## Outillage
+
+| Sujet | Choix | Détail |
+|---|---|---|
+| Langage, build | Kotlin, Gradle (catalogue `libs.versions.toml`), Kotlin intégré à AGP | [ADR 0001](adr/0001-android-natif.md) |
+| Injection | Hilt | [ADR 0006](adr/0006-injection-hilt.md) |
+| Qualité, tests, CI | ktlint, detekt, Kover, lint, Roborazzi, tests instrumentés | [ADR 0007](adr/0007-qualite-et-tests.md) |
+| Dépendances, versions, signature | Dependabot (fusion auto si CI verte), SemVer, Releases | [ADR 0008](adr/0008-dependances-et-publication.md) |
+
+### Contournements en place
+
+À revoir à chaque mise à jour majeure ; chacun est commenté dans le fichier concerné.
+
+| Contournement | Fichier | Raison | À retirer quand |
+|---|---|---|---|
+| `kotlin-metadata-jvm` forcé sur la version de Kotlin | `app/build.gradle.kts` | Hilt ne lit pas les métadonnées des versions de Kotlin plus récentes que la sienne | Hilt embarque une version suffisante |
+| Kotlin de detekt forcé (`detektKotlin`) | `build.gradle.kts` racine | detekt 1.x est compilé avec Kotlin 2.0.21 | passage à detekt 2 |
+| `compileSdk` 37 révision mineure 1 | `app/build.gradle.kts` | exigé par les bibliothèques Compose de décembre 2026 | — (réglage normal) |
 
 ## À venir
 

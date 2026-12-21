@@ -9,3 +9,7 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0003](0003-regles-du-jeu.md) | Règles du jeu et variantes retenues | Acceptée |
 | [0004](0004-room-2-8.md) | Base de données : Room 2.8 | Acceptée |
 | [0005](0005-interface.md) | Interface : thème, polices, navigation, tests d'écran | Acceptée |
+| [0006](0006-injection-hilt.md) | Injection de dépendances : Hilt | Acceptée |
+| [0007](0007-qualite-et-tests.md) | Qualité du code et stratégie de tests | Acceptée |
+| [0008](0008-dependances-et-publication.md) | Dépendances, versions et publication | Acceptée |
+| [0009](0009-saisie-en-cours-en-base.md) | Début de manche enregistré en base | Acceptée |
