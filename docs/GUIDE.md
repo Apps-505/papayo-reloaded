@@ -20,8 +20,8 @@
    - *Total* : tapez les points des plis de chacun, indiquez qui a ramassé le Payoo 1 (variante) et, si vous voulez, le Papayoo ;
    - *Détail* : pour chaque joueur, cochez ses Payoos et attribuez le Papayoo ;
    - le résultat de chacun s'affiche ; « Valider la manche » quand le total fait 250.
-6. **Partie** : classement, graphe (touchez une courbe ou un nom pour le détail), tableau des manches (touchez une manche pour la corriger), flèche de retour en haut pour supprimer la dernière manche, « Terminer la partie maintenant » pour arrêter avant la cible.
+6. **Partie** : classement, graphe (touchez une courbe ou un nom pour le détail), tableau des manches (touchez une manche pour la corriger, paris compris), flèche de retour en haut pour supprimer la dernière manche, « Terminer la partie maintenant » pour arrêter avant la cible.
 
 ## Règles prises en charge
 
-Voir [les règles et variantes retenues](adr/0003-regles-du-jeu.md).
+Voir [les règles fonctionnelles](REGLES.md).

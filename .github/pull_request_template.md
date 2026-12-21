@@ -6,6 +6,7 @@
 
 - [ ] La CI est verte (ktlint, detekt, tests, couverture, lint, build release)
 - [ ] Tests ajoutés ou mis à jour pour les règles modifiées
+- [ ] Règle de jeu modifiée : `docs/REGLES.md` mis à jour
 - [ ] Schéma Room modifié : version incrémentée et migration testée
 - [ ] Textes d'interface en anglais (`values`) et en français (`values-fr`)
 - [ ] CHANGELOG mis à jour (section « Non publié »)

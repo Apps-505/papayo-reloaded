@@ -6,6 +6,8 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Ajouté
 
+- Correction des paris d'une manche enregistrée (ajout, modification, retrait).
+- `docs/REGLES.md` : référence vivante des règles fonctionnelles.
 - Écran de la partie : classement, graphe de progression avec détail d'un joueur, tableau des manches (correction), suppression de la dernière manche, fin anticipée.
 - Écran de début de manche : donneur, écart (qui donne à qui), couleur du Papayoo avec dé virtuel, paris ; enregistrés aussitôt.
 - Écran de fin de manche : saisie rapide ou détaillée, résultat de chaque joueur, correction d'une manche.

@@ -79,4 +79,18 @@ class RoundScreenshotTest : ScreenshotTest() {
         )
         RoundEntryScreen(RoundEntryUiState(loading = false, entry = entry(form)), RoundEntryActions())
     }
+
+    @Test
+    fun correctionWithBets() = capture("round_entry_correction") {
+        val form = RoundEntryForm(
+            totals = ids.zip(listOf("15", "52", "6", "169", "8")).toMap(),
+            papayooHolder = ids[3],
+            payooOneHolder = ids[4],
+            bets = mapOf(ids[0] to "15", ids[2] to "10"),
+        )
+        RoundEntryScreen(
+            RoundEntryUiState(loading = false, entry = entry(form).copy(editing = true)),
+            RoundEntryActions(),
+        )
+    }
 }

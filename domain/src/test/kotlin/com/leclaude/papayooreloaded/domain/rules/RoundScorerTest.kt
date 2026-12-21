@@ -72,6 +72,13 @@ class RoundScorerTest {
     }
 
     @Test
+    fun `fixed penalty can be zero`() {
+        val variants = Variants(bet = BetVariant(BetPenalty.Fixed(points = 0)))
+        val score = RoundScorer.score(round5(30, 50, 60, 100, 10, bets = mapOf(PAUL to 35)), FIVE_PLAYERS, variants)
+        assertEquals(50, score.totalOf(PAUL))
+    }
+
+    @Test
     fun `grand slam gives 0 to its author and 250 to the others`() {
         val input = round5(0, 0, 250, 0, 0, payooOneHolder = JULIE)
         val score = RoundScorer.score(input, FIVE_PLAYERS, allVariants)

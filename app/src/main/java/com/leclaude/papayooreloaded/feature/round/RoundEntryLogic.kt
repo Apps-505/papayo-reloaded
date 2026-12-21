@@ -18,6 +18,7 @@ enum class EntryMode { TOTAL, DETAIL }
  *
  * Saisie rapide : [totals] (texte tapé), [papayooHolder] (facultatif) et [payooOneHolder].
  * Saisie détaillée : [payoos] cochés par joueur, [detailPapayooHolder], joueur affiché [detailPlayer].
+ * Correction : [bets] (texte tapé, vide = pas de pari) remplace les paris du début de manche ; null hors correction.
  */
 data class RoundEntryForm(
     val mode: EntryMode = EntryMode.TOTAL,
@@ -27,6 +28,7 @@ data class RoundEntryForm(
     val payoos: Map<PlayerId, Set<Int>> = emptyMap(),
     val detailPapayooHolder: PlayerId? = null,
     val detailPlayer: PlayerId? = null,
+    val bets: Map<PlayerId, String>? = null,
 ) {
     val tally: CardTally get() = CardTally(payoos, detailPapayooHolder)
 
@@ -36,6 +38,7 @@ data class RoundEntryForm(
             totals = record.input.trickPoints.mapValues { it.value.toString() },
             papayooHolder = record.input.papayooHolder,
             payooOneHolder = record.input.payooOneHolder,
+            bets = record.input.bets.mapValues { it.value.toString() },
         )
     }
 }
@@ -74,7 +77,7 @@ object RoundEntryLogic {
                 papayooSuit = papayooSuit,
                 papayooHolder = if (form.mode == EntryMode.TOTAL) form.papayooHolder else form.detailPapayooHolder,
                 payooOneHolder = payooOneHolder(form, variants),
-                bets = bets,
+                bets = form.bets?.let(::parseBets) ?: bets,
             )
         } else {
             null
@@ -87,6 +90,10 @@ object RoundEntryLogic {
             score = if (input != null && errors.isEmpty()) RoundScorer.score(input, players, variants) else null,
         )
     }
+
+    /** Paris saisis en correction : un champ vide (ou non numérique) signifie « pas de pari ». */
+    private fun parseBets(texts: Map<PlayerId, String>): Map<PlayerId, Int> =
+        texts.mapNotNull { (player, text) -> text.trim().toIntOrNull()?.let { player to it } }.toMap()
 
     private fun trickPoints(form: RoundEntryForm, players: List<PlayerId>): Map<PlayerId, Int> = when (form.mode) {
         EntryMode.TOTAL -> players.mapNotNull { player ->

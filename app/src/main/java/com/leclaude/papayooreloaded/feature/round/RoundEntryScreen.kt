@@ -51,6 +51,7 @@ fun RoundEntryRoute(
             onTotal = viewModel::setTotal,
             onPapayooHolder = viewModel::setPapayooHolder,
             onPayooOneHolder = viewModel::setPayooOneHolder,
+            onBet = viewModel::setBet,
             onDetailPlayer = viewModel::selectDetailPlayer,
             onTogglePayoo = viewModel::togglePayoo,
             onToggleDetailPapayoo = viewModel::toggleDetailPapayoo,
@@ -77,6 +78,9 @@ fun RoundEntryScreen(state: RoundEntryUiState, actions: RoundEntryActions, modif
         ) {
             item(key = "header") { EntryHeader(entry, actions.onBack) }
             item(key = "mode") { ModeRow(entry.form.mode, actions.onMode) }
+            if (entry.form.bets != null && entry.variants.bet != null) {
+                item(key = "bets") { BetsCard(entry, actions.onBet) }
+            }
             when (entry.form.mode) {
                 EntryMode.TOTAL -> {
                     item(key = "totals") { TotalsCard(entry, actions.onTotal) }

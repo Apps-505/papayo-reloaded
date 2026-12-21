@@ -7,7 +7,7 @@ Application Android pour **compter les points au Papayoo**, avec les variantes d
 ## Fonctionnalités prévues
 
 - Création de partie : joueurs déjà connus proposés, placés autour de la table ; score cible ; variantes activables d'un seul interrupteur (les dernières variantes utilisées sont reprises).
-- Variantes : Grand Chelem, Payoo 1 bonus, Pari, Écart tournant (gauche ↔ droite ou rotation progressive), Score exact. Détail des règles : [docs/adr/0003-regles-du-jeu.md](docs/adr/0003-regles-du-jeu.md).
+- Variantes : Grand Chelem, Payoo 1 bonus, Pari, Écart tournant (gauche ↔ droite ou rotation progressive), Score exact. Détail des règles : [docs/REGLES.md](docs/REGLES.md).
 - Début de manche : à qui chacun donne son écart et combien de cartes, couleur du Papayoo, paris.
 - Fin de manche : saisie rapide (total par joueur) ou détaillée (Payoos cochés), vérification du total de 250.
 - Partie : classement, graphe de progression (détail d'un joueur au toucher), correction d'une manche, arrêt anticipé.
@@ -62,7 +62,7 @@ app/      Application Android (Compose, Material 3, Hilt)
   data/di/          Modules Hilt
 ```
 
-Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), les décisions dans [docs/adr/](docs/adr/), l'utilisation dans [docs/GUIDE.md](docs/GUIDE.md).
+Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), les règles fonctionnelles dans [docs/REGLES.md](docs/REGLES.md), les décisions dans [docs/adr/](docs/adr/), l'utilisation dans [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Tests
 

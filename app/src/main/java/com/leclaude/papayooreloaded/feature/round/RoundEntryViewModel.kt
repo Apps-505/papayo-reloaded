@@ -110,6 +110,13 @@ class RoundEntryViewModel @Inject constructor(
     fun setPayooOneHolder(player: PlayerId) =
         updateForm { it.copy(payooOneHolder = player.takeUnless { p -> p == it.payooOneHolder }) }
 
+    /** Corrige le pari de [player] (correction uniquement) ; vide : pas de pari. Chiffres seulement. */
+    fun setBet(player: PlayerId, text: String) = updateForm { current ->
+        val bets = current.bets ?: return@updateForm current
+        val digits = text.filter(Char::isDigit).take(MAX_BET_DIGITS)
+        current.copy(bets = bets + (player to digits))
+    }
+
     fun selectDetailPlayer(player: PlayerId) = updateForm { it.copy(detailPlayer = player) }
 
     fun togglePayoo(payoo: Int) = updateForm { current ->
@@ -149,5 +156,7 @@ class RoundEntryViewModel @Inject constructor(
     companion object {
         /** Nom de l'argument de navigation : manche à corriger (0 : nouvelle manche). */
         const val ROUND_NUMBER = "roundNumber"
+
+        private const val MAX_BET_DIGITS = 3
     }
 }

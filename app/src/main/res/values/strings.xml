@@ -155,4 +155,7 @@
         <item quantity="one">%d Payoo not assigned</item>
         <item quantity="other">%d Payoos not assigned</item>
     </plurals>
+    <string name="entry_bets_title">Bets</string>
+    <string name="entry_bets_hint">Leave empty if the player did not bet.</string>
+    <string name="entry_error_bet">%1$s\'s bet must be between 0 and 250.</string>
 </resources>

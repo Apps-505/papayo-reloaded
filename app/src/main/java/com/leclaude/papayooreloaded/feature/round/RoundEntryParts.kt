@@ -48,6 +48,7 @@ internal fun errorMessage(error: RoundError, names: Map<PlayerId, String>): Stri
     RoundError.PayooOneHolderMissing -> stringResource(R.string.entry_error_payoo_one)
     is RoundError.HolderWithoutPoints -> stringResource(R.string.entry_error_holder, names[error.player].orEmpty())
     is RoundError.NegativePoints -> stringResource(R.string.entry_error_negative)
+    is RoundError.InvalidBet -> stringResource(R.string.entry_error_bet, names[error.player].orEmpty())
     else -> null
 }
 
@@ -192,3 +193,39 @@ internal fun ResultsCard(entry: RoundEntryUi) {
 
 private const val FIELD_WIDTH = 76
 private const val RESULT_WIDTH = 48
+
+/** Correction des paris d'une manche enregistrée : un champ par joueur, vide = pas de pari. */
+@Composable
+internal fun BetsCard(entry: RoundEntryUi, onBet: (PlayerId, String) -> Unit) {
+    val bets = entry.form.bets.orEmpty()
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
+            Text(text = stringResource(R.string.entry_bets_title), style = MaterialTheme.typography.titleSmall)
+            Text(
+                text = stringResource(R.string.entry_bets_hint),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            entry.seats.forEach { seat ->
+                Row(
+                    modifier = Modifier.padding(vertical = 6.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.spacedBy(10.dp),
+                ) {
+                    PlayerAvatar(seat.name, seat.colorIndex)
+                    Text(seat.name, style = MaterialTheme.typography.titleSmall, modifier = Modifier.weight(1f))
+                    OutlinedTextField(
+                        value = bets[seat.id].orEmpty(),
+                        onValueChange = { onBet(seat.id, it) },
+                        singleLine = true,
+                        placeholder = { Text("–") },
+                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        modifier = Modifier
+                            .width(FIELD_WIDTH.dp)
+                            .semantics { contentDescription = seat.name },
+                    )
+                }
+            }
+        }
+    }
+}

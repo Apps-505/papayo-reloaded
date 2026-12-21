@@ -75,4 +75,21 @@ class RoundViewModelsTest {
         viewModel.save()
         assertEquals(40, games.games.value.single().records.single().input.trickPoints[ids[0]])
     }
+
+    @Test
+    fun `correcting a round lets the bets be changed`() {
+        val viewModel = RoundEntryViewModel(handle("roundNumber" to 1), players, games)
+        assertEquals(emptyMap(), viewModel.uiState.value.entry!!.form.bets)
+        viewModel.setBet(ids[2], "5a0")
+        assertEquals("50", viewModel.uiState.value.entry!!.form.bets!![ids[2]])
+        viewModel.save()
+        assertEquals(mapOf(ids[2] to 50), games.games.value.single().records.single().input.bets)
+    }
+
+    @Test
+    fun `bets cannot be typed when entering a new round`() {
+        val viewModel = RoundEntryViewModel(handle(), players, games)
+        viewModel.setBet(ids[2], "50")
+        assertNull(viewModel.uiState.value.entry!!.form.bets)
+    }
 }

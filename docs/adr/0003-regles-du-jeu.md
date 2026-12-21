@@ -3,6 +3,8 @@
 - Date : 2026-12-20
 - Statut : acceptée
 
+> Les règles en vigueur sont tenues à jour dans [docs/REGLES.md](../REGLES.md) ; cet ADR garde la décision d'origine.
+
 ## Règles de base
 
 - 3 à 8 joueurs. Distribution :

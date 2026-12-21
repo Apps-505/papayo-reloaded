@@ -1,0 +1,86 @@
+# Règles fonctionnelles
+
+Référence vivante des règles appliquées par l'application. Toute évolution de règle met à jour ce fichier dans le même commit que le code, et le [CHANGELOG](../CHANGELOG.md). Les décisions d'origine et leur justification sont dans les [ADR](adr/README.md) (notamment [0003](adr/0003-regles-du-jeu.md)) ; en cas d'écart, ce fichier fait foi.
+
+Le code qui applique ces règles est dans le module `domain` (`rules/`), couvert par les tests de `domain/src/test`.
+
+## 1. Joueurs et distribution
+
+- 3 à 8 joueurs, placés dans le sens des aiguilles d'une montre.
+
+| Joueurs | Cartes retirées | Cartes par joueur | Écart |
+|---|---|---|---|
+| 3 | aucune | 20 | 5 |
+| 4 | aucune | 15 | 5 |
+| 5 | aucune | 12 | 4 |
+| 6 | aucune | 10 | 3 |
+| 7 | les quatre « 1 » des couleurs | 8 | 3 |
+| 8 | les quatre « 1 » des couleurs | 7 | 3 |
+
+- Le premier donneur est choisi obligatoirement à la création de la partie.
+- La distribution tourne ensuite dans le sens horaire (par défaut) ou anti-horaire, au choix à la création.
+- Sans la variante « Écart tournant », l'écart se donne au voisin de gauche.
+
+## 2. Points d'une manche
+
+- Les Payoos (1 à 20) valent leur nombre de points ; le Papayoo (7 de la couleur tirée au dé) vaut 40.
+- Une manche vaut toujours 250 points de plis : la saisie n'est validée que si le total fait 250.
+- La couleur du Papayoo est facultative.
+- Qui a ramassé le Papayoo est facultatif en saisie rapide. S'il est indiqué, ce joueur doit avoir au moins 40 points.
+- Qui a ramassé le Payoo 1 est obligatoire avec la variante « Payoo 1 bonus ». Ce joueur doit avoir au moins 1 point.
+
+## 3. Fin de partie et classement
+
+- La partie s'arrête dès qu'un joueur atteint ou dépasse la cible ; le plus petit score gagne.
+- Ex æquo possibles : ils partagent la place, la suivante est sautée (1, 1, 3).
+- Une partie peut être déclarée terminée avant la cible : le classement est celui du moment.
+- Une partie terminée peut être reprise ; si la cible est atteinte, on la relève.
+- Une partie peut être dupliquée : la copie reprend toutes les manches, qui ne comptent qu'une fois dans les statistiques.
+
+## 4. Variantes
+
+Un interrupteur général les désactive toutes. Réactivées, elles reprennent les derniers réglages utilisés.
+
+### Grand Chelem
+
+Un joueur ramasse tous les Payoos et le Papayoo : il marque 0, chacun des autres 250. Avec « Payoo 1 bonus », il garde son −10.
+
+### Payoo 1 bonus
+
+Le 1 garde sa valeur (+1) et donne en plus −10 à qui le ramasse.
+
+### Pari
+
+- Facultatif, par joueur et par manche : on annonce ses points de plis au début de la manche.
+- Annonce juste : l'annonce compte en négatif. Une annonce de 0 réussie rapporte −0, donc rien.
+- Annonce ratée : pénalité ajoutée au score, choisie à la création de la partie :
+  - égale à l'annonce ;
+  - ou fixe, paramétrable de 0 à 250 (20 par défaut ; 0 = pas de pénalité).
+- Le pari est jugé sur les points de plis, avant le bonus du Payoo 1.
+- Pendant un Grand Chelem, il est jugé sur les points réellement ramassés, avant le remplacement par 0 / 250.
+- Une annonce doit être comprise entre 0 et 250.
+- Les paris d'une manche enregistrée peuvent être corrigés : ajoutés, modifiés ou retirés.
+
+### Écart tournant
+
+- **Gauche ↔ droite** : gauche, droite, gauche… (jamais en face). En option, le cycle devient gauche, droite, manche sans écart.
+- **Rotation progressive** : gauche, gauche +1, gauche +2… jusqu'au voisin de droite, puis une manche sans écart.
+
+### Score exact
+
+Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la partie continue.
+
+## 5. Saisie et correction
+
+- Le début de manche (couleur du Papayoo, paris) est enregistré au fil de la saisie ; il est effacé quand la manche est validée.
+- Fin de manche, deux modes :
+  - saisie rapide : points des plis de chacun ;
+  - saisie détaillée : Payoos et Papayoo cochés par joueur.
+- Toute manche enregistrée peut être corrigée : points, détenteurs, paris.
+- La dernière manche peut être supprimée.
+
+## 6. Statistiques
+
+- Calculées sur le résultat de manche (après Grand Chelem, bonus et paris).
+- « Manche à 0 » : aucun point de plis ramassé.
+- Victoires et places : sur les parties terminées seulement.

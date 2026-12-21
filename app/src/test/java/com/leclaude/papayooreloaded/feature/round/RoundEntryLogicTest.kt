@@ -66,4 +66,23 @@ class RoundEntryLogicTest {
         assertEquals(emptySet(), RoundEntryLogic.togglePayoo(form, ids[0], 7).payoos.getValue(ids[0]))
         assertEquals(form, RoundEntryLogic.togglePayoo(form, ids[0], 21))
     }
+
+    @Test
+    fun `corrected bets replace the bets of the round start`() {
+        val form = RoundEntryForm(
+            totals = totals(15, 52, 6, 169, 8),
+            payooOneHolder = ids[4],
+            bets = mapOf(ids[0] to "", ids[1] to "52"),
+        )
+        val evaluation = RoundEntryLogic.evaluate(form, ids, variants, null, mapOf(ids[0] to 15))
+        assertEquals(mapOf(ids[1] to 52), evaluation.input?.bets)
+    }
+
+    @Test
+    fun `a bet over 250 is reported`() {
+        val form =
+            RoundEntryForm(totals = totals(15, 52, 6, 169, 8), payooOneHolder = ids[4], bets = mapOf(ids[0] to "300"))
+        val evaluation = RoundEntryLogic.evaluate(form, ids, variants, null, emptyMap())
+        assertEquals(listOf<RoundError>(RoundError.InvalidBet(ids[0])), evaluation.errors)
+    }
 }

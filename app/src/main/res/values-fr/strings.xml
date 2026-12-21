@@ -161,4 +161,7 @@
         <item quantity="many">%d Payoos non attribués</item>
         <item quantity="other">%d Payoos non attribués</item>
     </plurals>
+    <string name="entry_bets_title">Paris</string>
+    <string name="entry_bets_hint">Laisser vide si le joueur n\'a pas parié.</string>
+    <string name="entry_error_bet">Le pari de %1$s doit être entre 0 et 250.</string>
 </resources>

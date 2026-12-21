@@ -9,6 +9,7 @@ data class RoundEntryActions(
     val onTotal: (PlayerId, String) -> Unit = { _, _ -> },
     val onPapayooHolder: (PlayerId) -> Unit = {},
     val onPayooOneHolder: (PlayerId) -> Unit = {},
+    val onBet: (PlayerId, String) -> Unit = { _, _ -> },
     val onDetailPlayer: (PlayerId) -> Unit = {},
     val onTogglePayoo: (Int) -> Unit = {},
     val onToggleDetailPapayoo: () -> Unit = {},
