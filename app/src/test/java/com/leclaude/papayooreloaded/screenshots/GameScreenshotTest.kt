@@ -18,12 +18,12 @@ import org.robolectric.annotation.Config
 class GameScreenshotTest : ScreenshotTest() {
 
     private val records = listOf(
-        round(5, 45, 60, 115, 25, payooOne = 0),
+        round(45, 45, 60, 75, 25, payooOne = 0),
         round(20, 30, 48, 40, 112, payooOne = 4),
-        round(10, 10, 25, 70, 135, payooOne = 1),
+        round(50, 40, 60, 70, 30, payooOne = 1),
         round(48, 52, 30, 60, 60, payooOne = 2),
-        round(13, 22, 8, 15, 192, payooOne = 4),
-        round(10, 5, 30, 10, 195, payooOne = 3),
+        round(60, 62, 48, 55, 25, payooOne = 4),
+        round(70, 45, 70, 40, 25, payooOne = 3),
     )
 
     private val game = GameUiMapper.map(SampleGames.game(records), SampleGames.players)

@@ -130,7 +130,7 @@ private fun StartHeader(round: RoundStartUi, onBack: () -> Unit) {
 
 @Composable
 private fun PassCard(round: RoundStartUi) {
-    Card(shape = RoundedCornerShape(18.dp)) {
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SectionTitle(stringResource(R.string.start_pass), modifier = Modifier.weight(1f))
@@ -171,7 +171,7 @@ private fun PassCard(round: RoundStartUi) {
 
 @Composable
 private fun PapayooCard(suit: Suit?, onSuit: (Suit) -> Unit, onRollDie: () -> Unit) {
-    Card(shape = RoundedCornerShape(18.dp)) {
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SectionTitle(stringResource(R.string.start_papayoo), modifier = Modifier.weight(1f))
@@ -219,7 +219,7 @@ private fun SuitButton(suit: Suit, selected: Boolean, onClick: () -> Unit, modif
 
 @Composable
 private fun BetsCard(round: RoundStartUi, onBet: (PlayerId, Int?) -> Unit) {
-    Card(shape = RoundedCornerShape(18.dp)) {
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             SectionTitle(stringResource(R.string.start_bets))
             Text(

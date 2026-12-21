@@ -169,6 +169,7 @@ private fun Header(game: GameUi, onBack: () -> Unit, onUndo: () -> Unit) {
 private fun FinishedBanner(winners: List<String>) {
     Card(
         shape = RoundedCornerShape(18.dp),
+        modifier = Modifier.fillMaxWidth(),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.secondaryContainer,
             contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
@@ -186,7 +187,7 @@ private fun FinishedBanner(winners: List<String>) {
 
 @Composable
 private fun RankingCard(ranking: List<GameRankingRow>) {
-    Card(shape = RoundedCornerShape(18.dp)) {
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
             ranking.forEachIndexed { index, row ->
                 if (index > 0) HorizontalDivider()
@@ -199,11 +200,13 @@ private fun RankingCard(ranking: List<GameRankingRow>) {
                     PlayerAvatar(name = row.name, colorIndex = row.colorIndex, size = 28.dp)
                     Column(modifier = Modifier.weight(1f)) {
                         Text(row.name, style = MaterialTheme.typography.titleSmall)
-                        Text(
-                            text = pluralStringResource(R.plurals.points_remaining, row.remaining, row.remaining),
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        )
+                        if (row.remaining > 0) {
+                            Text(
+                                text = pluralStringResource(R.plurals.points_remaining, row.remaining, row.remaining),
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            )
+                        }
                     }
                     row.lastRound?.let {
                         Text(
@@ -226,7 +229,7 @@ private fun RankingCard(ranking: List<GameRankingRow>) {
 
 @Composable
 private fun RoundsCard(game: GameUi, onEditRound: (Int) -> Unit) {
-    Card(shape = RoundedCornerShape(18.dp)) {
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
             SectionTitle(stringResource(R.string.game_rounds))
             Text(

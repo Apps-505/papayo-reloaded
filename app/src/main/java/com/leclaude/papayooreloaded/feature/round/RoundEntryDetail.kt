@@ -49,7 +49,7 @@ internal fun DetailCard(entry: RoundEntryUi, actions: RoundEntryActions) {
     val form = entry.form
     val player = form.detailPlayer ?: return
     val points = form.tally.trickPoints(entry.seats.map { it.id })
-    Card(shape = RoundedCornerShape(18.dp)) {
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 entry.seats.forEach { seat ->

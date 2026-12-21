@@ -69,7 +69,7 @@ private fun playerNote(entry: RoundEntryUi, player: PlayerId): String {
 
 @Composable
 internal fun TotalsCard(entry: RoundEntryUi, onTotal: (PlayerId, String) -> Unit) {
-    Card(shape = RoundedCornerShape(18.dp)) {
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 8.dp)) {
             Row(modifier = Modifier.fillMaxWidth()) {
                 Text(
@@ -131,7 +131,7 @@ private fun signedResult(value: Int): String = if (value < 0) signed(value) else
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun HoldersCard(entry: RoundEntryUi, actions: RoundEntryActions) {
-    Card(shape = RoundedCornerShape(18.dp)) {
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(stringResource(R.string.entry_who_took), style = MaterialTheme.typography.titleSmall)
             val papayooLabel = stringResource(R.string.entry_papayoo) +
@@ -166,7 +166,7 @@ private fun HolderChoice(label: String, seats: List<SeatUi>, selected: PlayerId?
 @Composable
 internal fun ResultsCard(entry: RoundEntryUi) {
     if (entry.evaluation.score == null) return
-    Card(shape = RoundedCornerShape(18.dp)) {
+    Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
             Text(stringResource(R.string.entry_result_label), style = MaterialTheme.typography.titleSmall)
             entry.seats.forEach { seat ->
