@@ -14,3 +14,7 @@ build/
 *.keystore
 # Clé de test fixe, volontairement versionnée (voir app/build.gradle.kts).
 !app/debug.keystore
+
+# Test de fumée de la version web
+web/smoke/node_modules/
+web/smoke/smoke-screenshot.png

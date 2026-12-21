@@ -36,6 +36,21 @@ jobs:
           name: papayoo-reloaded-web
           path: web/build/dist/wasmJs/productionExecutable/
 
+      # Test de fumée dans Chrome : démarrage sans erreur, base SQLite créée dans le navigateur et gardée au rechargement.
+      - name: Test de fumée web
+        working-directory: web/smoke
+        run: |
+          npm ci --no-audit --no-fund
+          npm run smoke
+
+      - name: Upload capture du test web
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-smoke-screenshot
+          path: web/smoke/smoke-screenshot.png
+          if-no-files-found: ignore
+
       # Les versions des paquets npm de la version web sont figées dans le dépôt.
       - name: Dépendances npm enregistrées
         run: |

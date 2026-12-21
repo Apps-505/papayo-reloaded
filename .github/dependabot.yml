@@ -21,3 +21,9 @@ updates:
     directory: /web/worker
     schedule:
       interval: weekly
+
+  # Outil du test de fumée de la version web (Playwright).
+  - package-ecosystem: npm
+    directory: /web/smoke
+    schedule:
+      interval: weekly
