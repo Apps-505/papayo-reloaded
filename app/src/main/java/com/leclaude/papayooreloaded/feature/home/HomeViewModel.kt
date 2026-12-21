@@ -15,12 +15,23 @@ import kotlinx.coroutines.launch
 import javax.inject.Inject
 
 @HiltViewModel
-class HomeViewModel @Inject constructor(gameRepository: GameRepository, playerRepository: PlayerRepository) :
-    ViewModel() {
+class HomeViewModel @Inject constructor(
+    gameRepository: GameRepository,
+    playerRepository: PlayerRepository,
+    private val settingsRepository: SettingsRepository,
+) : ViewModel() {
 
     val uiState: StateFlow<HomeUiState> =
-        combine(gameRepository.observeGames(), playerRepository.observePlayers(), HomeUiMapper::map)
-            .stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), HomeUiState())
+        combine(
+            gameRepository.observeGames(),
+            playerRepository.observePlayers(),
+            settingsRepository.observeThemeMode(),
+            HomeUiMapper::map,
+        ).stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), HomeUiState())
+
+    fun setThemeMode(mode: ThemeMode) {
+        viewModelScope.launch { settingsRepository.setThemeMode(mode) }
+    }
 
     private companion object {
         const val STOP_TIMEOUT_MS = 5_000L
