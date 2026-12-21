@@ -19,6 +19,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -109,7 +110,12 @@ private fun countTiles(player: PlayerStatsUi, rounds: Int): List<Tile> {
                 } else {
                     stringResource(R.string.stats_percent, percent(stats.papayooTaken, stats.papayooKnownRounds))
                 },
-                stringResource(R.string.stats_papayoo_sub, stats.papayooTaken, stats.papayooKnownRounds),
+                pluralStringResource(
+                    R.plurals.stats_papayoo_sub,
+                    stats.papayooKnownRounds,
+                    stats.papayooTaken,
+                    stats.papayooKnownRounds,
+                ),
             ),
         )
         add(

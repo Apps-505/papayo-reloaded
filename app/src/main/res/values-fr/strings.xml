@@ -212,13 +212,11 @@
     <string name="stats_final_score">Score final moyen</string>
     <string name="stats_per_game">par partie terminée</string>
     <string name="stats_papayoo">Papayoo ramassé</string>
-    <string name="stats_papayoo_sub">%1$d sur %2$d manches renseignées</string>
     <string name="stats_bets">Paris réussis</string>
     <string name="stats_grand_slams">Grand Chelem</string>
     <string name="stats_grand_slams_sub">réussi</string>
     <string name="stats_zero_rounds">Manches à 0 pt</string>
     <string name="stats_distribution">Répartition des points par manche</string>
-    <string name="stats_recent_places">Place aux %1$d dernières parties</string>
     <string name="stats_recent_places_hint">De la plus ancienne à la plus récente</string>
     <plurals name="games_count">
         <item quantity="one">%d partie</item>
@@ -229,5 +227,15 @@
         <item quantity="one">%d victoire</item>
         <item quantity="many">%d victoires</item>
         <item quantity="other">%d victoires</item>
+    </plurals>
+    <plurals name="stats_papayoo_sub">
+        <item quantity="one">%1$d sur %2$d manche renseignée</item>
+        <item quantity="many">%1$d sur %2$d manches renseignées</item>
+        <item quantity="other">%1$d sur %2$d manches renseignées</item>
+    </plurals>
+    <plurals name="stats_recent_places">
+        <item quantity="one">Place à la dernière partie</item>
+        <item quantity="many">Place aux %1$d dernières parties</item>
+        <item quantity="other">Place aux %1$d dernières parties</item>
     </plurals>
 </resources>

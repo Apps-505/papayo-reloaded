@@ -206,13 +206,11 @@
     <string name="stats_final_score">Average final score</string>
     <string name="stats_per_game">per finished game</string>
     <string name="stats_papayoo">Papayoo taken</string>
-    <string name="stats_papayoo_sub">%1$d of %2$d entered rounds</string>
     <string name="stats_bets">Bets won</string>
     <string name="stats_grand_slams">Grand Slam</string>
     <string name="stats_grand_slams_sub">made</string>
     <string name="stats_zero_rounds">Rounds at 0 pt</string>
     <string name="stats_distribution">Points per round</string>
-    <string name="stats_recent_places">Place in the last %1$d games</string>
     <string name="stats_recent_places_hint">From oldest to most recent</string>
     <plurals name="games_count">
         <item quantity="one">%d game</item>
@@ -221,5 +219,13 @@
     <plurals name="wins_count">
         <item quantity="one">%d win</item>
         <item quantity="other">%d wins</item>
+    </plurals>
+    <plurals name="stats_papayoo_sub">
+        <item quantity="one">%1$d of %2$d entered round</item>
+        <item quantity="other">%1$d of %2$d entered rounds</item>
+    </plurals>
+    <plurals name="stats_recent_places">
+        <item quantity="one">Place in the last game</item>
+        <item quantity="other">Place in the last %1$d games</item>
     </plurals>
 </resources>
