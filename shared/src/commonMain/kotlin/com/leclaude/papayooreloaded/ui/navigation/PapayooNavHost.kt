@@ -1,7 +1,5 @@
 package com.leclaude.papayooreloaded.ui.navigation
 
-import androidx.annotation.DrawableRes
-import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Icon
@@ -38,6 +36,8 @@ import com.leclaude.papayooreloaded.resources.nav_history
 import com.leclaude.papayooreloaded.resources.nav_home
 import com.leclaude.papayooreloaded.resources.nav_players
 import kotlinx.serialization.Serializable
+import org.jetbrains.compose.resources.DrawableResource
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import kotlin.reflect.KClass
@@ -73,8 +73,8 @@ data class PlayerStatsDestination(val playerId: Long, val currentGame: Boolean =
 private enum class TopLevel(
     val route: Any,
     val routeClass: KClass<*>,
-    @StringRes val label: Int,
-    @DrawableRes val icon: Int,
+    val label: StringResource,
+    val icon: DrawableResource,
 ) {
     HOME(HomeDestination, HomeDestination::class, Res.string.nav_home, Res.drawable.ic_home),
     HISTORY(HistoryDestination, HistoryDestination::class, Res.string.nav_history, Res.drawable.ic_history),
