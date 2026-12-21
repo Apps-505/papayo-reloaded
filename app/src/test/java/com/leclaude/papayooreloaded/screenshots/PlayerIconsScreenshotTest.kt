@@ -6,7 +6,10 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
-/** Icônes de joueurs : sélecteur (onglets). La fenêtre « Nouveau joueur » ne devient jamais inactive sous Robolectric. */
+/**
+ * Icônes de joueurs : sélecteur (onglets).
+ * Pas de capture de la fenêtre « Nouveau joueur » : elle ne devient jamais inactive sous Robolectric.
+ */
 @RunWith(AndroidJUnit4::class)
 @Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi")
 class PlayerIconsScreenshotTest : ScreenshotTest() {
