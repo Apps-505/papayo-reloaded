@@ -63,4 +63,11 @@ interface GameRepository {
      * et la même cible, ou [newTarget] (mêmes conditions que [resumeGame]). Renvoie l'id de la copie.
      */
     suspend fun duplicateGame(gameId: Long, newTarget: Int? = null): Long
+
+    /**
+     * Supprime une partie, ses manches et sa saisie en cours.
+     * Dans ses copies, les manches héritées d'elle qu'elle avait jouées elle-même cessent d'être héritées :
+     * elles comptent de nouveau, une fois, dans les statistiques.
+     */
+    suspend fun deleteGame(gameId: Long)
 }

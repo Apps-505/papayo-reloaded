@@ -9,6 +9,7 @@ import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
+import com.leclaude.papayooreloaded.domain.rules.GameLifecycle
 import com.leclaude.papayooreloaded.domain.rules.RoundRecord
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import kotlinx.coroutines.flow.Flow
@@ -93,9 +94,28 @@ class FakeGameRepository(
 
     override suspend fun finishGame(gameId: Long) = unsupported()
 
-    override suspend fun resumeGame(gameId: Long, newTarget: Int?) = unsupported()
+    override suspend fun resumeGame(gameId: Long, newTarget: Int?) = update(gameId) { game ->
+        game.copy(target = GameLifecycle.targetForResume(game.progress, newTarget), finish = null)
+    }
 
-    override suspend fun duplicateGame(gameId: Long, newTarget: Int?): Long = unsupported()
+    override suspend fun duplicateGame(gameId: Long, newTarget: Int?): Long {
+        val game = games.value.first { it.id == gameId }
+        val copy = game.copy(
+            id = (games.value.maxOfOrNull { it.id } ?: 0) + 1,
+            createdAt = game.createdAt + 1,
+            target = GameLifecycle.targetForResume(game.progress, newTarget),
+            finish = null,
+            sourceGameId = gameId,
+            records = game.records.map { it.copy(inherited = true) },
+            draft = RoundDraft.EMPTY,
+        )
+        games.value = listOf(copy) + games.value
+        return copy.id
+    }
+
+    override suspend fun deleteGame(gameId: Long) {
+        games.value = games.value.filterNot { it.id == gameId }
+    }
 
     private fun update(gameId: Long, change: (SavedGame) -> SavedGame) {
         games.value = games.value.map { if (it.id == gameId) change(it) else it }

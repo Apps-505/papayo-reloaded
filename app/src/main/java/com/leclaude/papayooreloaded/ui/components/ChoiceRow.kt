@@ -18,9 +18,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 
-/** Choix exclusif entre quelques options, présenté comme un groupe de boutons radio. */
+/** Choix exclusif entre quelques options, présenté comme un groupe de boutons radio. [isEnabled] grise une option. */
 @Composable
-fun <T> ChoiceRow(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> Unit, modifier: Modifier = Modifier) {
+fun <T> ChoiceRow(
+    options: List<Pair<T, String>>,
+    selected: T,
+    onSelect: (T) -> Unit,
+    modifier: Modifier = Modifier,
+    isEnabled: (T) -> Boolean = { true },
+) {
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
@@ -34,14 +40,24 @@ fun <T> ChoiceRow(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> 
         ) {
             options.forEach { (value, label) ->
                 val isSelected = value == selected
+                val enabled = isEnabled(value)
                 val colors = MaterialTheme.colorScheme
                 val background = if (isSelected) colors.surface else colors.surfaceContainerHighest
-                val textColor = if (isSelected) colors.primary else colors.onSurfaceVariant
+                val textColor = when {
+                    isSelected -> colors.primary
+                    enabled -> colors.onSurfaceVariant
+                    else -> colors.onSurfaceVariant.copy(alpha = DISABLED_ALPHA)
+                }
                 Surface(
                     modifier = Modifier
                         .weight(1f)
                         .heightIn(min = 44.dp)
-                        .selectable(selected = isSelected, role = Role.RadioButton, onClick = { onSelect(value) }),
+                        .selectable(
+                            selected = isSelected,
+                            enabled = enabled,
+                            role = Role.RadioButton,
+                            onClick = { onSelect(value) },
+                        ),
                     shape = RoundedCornerShape(9.dp),
                     color = background,
                     shadowElevation = if (isSelected) 1.dp else 0.dp,
@@ -61,3 +77,5 @@ fun <T> ChoiceRow(options: List<Pair<T, String>>, selected: T, onSelect: (T) -> 
         }
     }
 }
+
+private const val DISABLED_ALPHA = 0.38f

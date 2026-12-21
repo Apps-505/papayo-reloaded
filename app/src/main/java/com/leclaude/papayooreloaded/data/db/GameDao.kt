@@ -42,6 +42,16 @@ abstract class GameDao {
     @Query("DELETE FROM rounds WHERE id = :roundId")
     abstract suspend fun deleteRound(roundId: Long)
 
+    @Query("DELETE FROM games WHERE id = :gameId")
+    abstract suspend fun deleteGame(gameId: Long)
+
+    @Transaction
+    @Query("SELECT * FROM games WHERE source_game_id = :gameId")
+    abstract suspend fun copiesOf(gameId: Long): List<GameWithDetails>
+
+    @Query("UPDATE rounds SET inherited = :inherited WHERE id = :roundId")
+    abstract suspend fun setRoundInherited(roundId: Long, inherited: Boolean)
+
     @Query("UPDATE games SET draft_papayoo_suit = :suit WHERE id = :gameId")
     abstract suspend fun updateDraftSuit(gameId: Long, suit: String?)
 

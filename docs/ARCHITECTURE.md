@@ -74,7 +74,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 ### Dépôts
 
 - `PlayerRepository` : liste et ajout (nom nettoyé, non vide, unique sans tenir compte de la casse).
-- `GameRepository` : création (mémorise le dernier choix de variantes), ajout, correction et suppression de manche, fin anticipée, reprise (cible relevée si besoin), duplication.
+- `GameRepository` : création (mémorise le dernier choix de variantes), ajout, correction et suppression de manche, fin anticipée, reprise (cible relevée si besoin), duplication, suppression de partie (les manches propres à la partie supprimée cessent d'être héritées dans ses copies directes).
 
 ## Faire évoluer l'application
 
@@ -92,11 +92,14 @@ Voir [ADR 0005](adr/0005-interface.md).
 | Nouvelle partie | `feature/newgame/` | Joueurs (placement, nouveau joueur, premier donneur), sens de rotation, score cible, variantes ; ouvre la partie créée |
 | Partie | `feature/game/` | Classement, graphe de progression (sélection d'un joueur), tableau des manches (correction), suppression de la dernière manche, fin anticipée |
 | Début de manche | `feature/round/RoundStart*` | Donneur, écart (qui donne à qui), couleur du Papayoo (dé virtuel), paris ; enregistrés aussitôt |
-| Fin de manche | `feature/round/RoundEntry*` | Saisie rapide ou détaillée, résultat de chaque joueur, validation ; correction d'une manche |
+| Fin de manche | `feature/round/RoundEntry*` | Saisie rapide ou détaillée, résultat de chaque joueur, validation ; correction d'une manche (paris compris) |
+| Historique | `feature/history/` | Recherche (joueur, date), filtre, reprise et duplication (choix de la cible), suppression |
+| Joueurs | `feature/players/` | Joueurs connus, parties jouées et victoires |
+| Statistiques d'un joueur | `feature/stats/` | Partie en cours ou toutes les parties : indicateurs, répartition, dernières places ; ouverte aussi depuis le classement d'une partie |
 
 - Chaque écran : `<Nom>Route` (ViewModel Hilt, navigation) et `<Nom>Screen` sans état, testé par des captures.
 - L'état de l'accueil est calculé par `HomeUiMapper` (fonction pure, testée) à partir des parties et des joueurs.
-- Navigation : `ui/navigation/PapayooNavHost.kt` (Accueil → Nouvelle partie → Partie → Début de manche → Fin de manche → Partie).
+- Navigation : `ui/navigation/PapayooNavHost.kt`. Barre du bas (Accueil, Historique, Joueurs) sur ces trois écrans seulement ; parcours d'une partie : Accueil → Nouvelle partie → Partie → Début de manche → Fin de manche → Partie.
 - La logique de saisie (`RoundEntryLogic`) et les états d'écran (`GameUiMapper`, `RoundStartUiMapper`) sont des fonctions pures, testées sur la JVM.
 
 ## Outillage
@@ -120,4 +123,4 @@ Voir [ADR 0005](adr/0005-interface.md).
 
 ## À venir
 
-- Historique (reprise, duplication), statistiques, export/import JSON des données.
+- Export/import JSON des données, rappel de sauvegarde.

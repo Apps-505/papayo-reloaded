@@ -34,8 +34,11 @@ Le code qui applique ces règles est dans le module `domain` (`rules/`), couvert
 - La partie s'arrête dès qu'un joueur atteint ou dépasse la cible ; le plus petit score gagne.
 - Ex æquo possibles : ils partagent la place, la suivante est sautée (1, 1, 3).
 - Une partie peut être déclarée terminée avant la cible : le classement est celui du moment.
-- Une partie terminée peut être reprise ; si la cible est atteinte, on la relève.
-- Une partie peut être dupliquée : la copie reprend toutes les manches, qui ne comptent qu'une fois dans les statistiques.
+- Une partie terminée peut être reprise :
+  - arrêtée avant la cible, elle reprend telle quelle ;
+  - cible atteinte, on en choisit une nouvelle : actuelle +50, +100, +250, ou valeur libre ; elle doit dépasser tous les scores.
+- Une partie peut être dupliquée : la copie reprend toutes les manches, qui ne comptent qu'une fois dans les statistiques. La cible de la copie est toujours demandée (mêmes choix, plus « garder la cible actuelle » si elle est encore valable).
+- Une partie peut être supprimée (avec confirmation) : ses manches et ses statistiques disparaissent. Si elle avait été dupliquée, les manches qu'elle avait jouées elle-même comptent désormais dans ses copies directes, pour rester comptées une fois.
 
 ## 4. Variantes
 
@@ -81,6 +84,12 @@ Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la part
 
 ## 6. Statistiques
 
-- Calculées sur le résultat de manche (après Grand Chelem, bonus et paris).
+- Deux portées :
+  - **toutes les parties** : les manches copiées dans une partie dupliquée ne comptent qu'une fois ;
+  - **partie en cours** (la plus récente non terminée) : toutes ses manches, copiées comprises ; onglet grisé s'il n'y a pas de partie en cours ou si le joueur n'y figure pas.
+- Calculées sur le résultat de manche (après Grand Chelem, bonus et paris) : moyenne, médiane, écart type, meilleure et pire manche (avec la date de la partie).
+- Répartition des résultats de manche par tranches : ≤ 0, 1–20, 21–40, 41–60, 61–80, 81–120, 121 et plus.
 - « Manche à 0 » : aucun point de plis ramassé.
-- Victoires et places : sur les parties terminées seulement.
+- « Papayoo ramassé » : pourcentage calculé sur les seules manches où le détenteur du Papayoo a été saisi.
+- Paris réussis : sur les manches où le joueur a parié.
+- Victoires, place moyenne, score final moyen et places des 10 dernières parties : sur les parties terminées seulement (toutes les parties).

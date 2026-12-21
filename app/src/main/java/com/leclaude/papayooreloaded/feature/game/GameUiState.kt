@@ -29,6 +29,7 @@ data class GameUi(
 )
 
 data class GameRankingRow(
+    val playerId: PlayerId,
     val name: String,
     val colorIndex: Int,
     val total: Int,
@@ -58,6 +59,7 @@ object GameUiMapper {
             players = seating.map { names[it].orEmpty() },
             ranking = progress.ranking.map { ranked ->
                 GameRankingRow(
+                    playerId = ranked.player,
                     name = names[ranked.player].orEmpty(),
                     colorIndex = seating.indexOf(ranked.player),
                     total = ranked.total,

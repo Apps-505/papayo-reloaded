@@ -22,6 +22,18 @@
    - le résultat de chacun s'affiche ; « Valider la manche » quand le total fait 250.
 6. **Partie** : classement, graphe (touchez une courbe ou un nom pour le détail), tableau des manches (touchez une manche pour la corriger, paris compris), flèche de retour en haut pour supprimer la dernière manche, « Terminer la partie maintenant » pour arrêter avant la cible.
 
+## Historique
+
+- Onglet **Historique** en bas de l'écran : toutes les parties, les plus récentes d'abord. Recherche par joueur ou par date (« Léa déc »), filtre Toutes / En cours / Terminées.
+- **Reprendre** : ouvre une partie en cours ; rouvre une partie terminée. Si la cible était atteinte, choisissez la nouvelle cible (+50, +100, +250 ou une valeur libre).
+- **Dupliquer** : nouvelle partie qui reprend toutes les manches ; choisissez sa cible.
+- Menu ⋮ → **Supprimer la partie** (après confirmation).
+
+## Statistiques
+
+- Onglet **Joueurs** → un joueur ; ou, dans une partie, touchez un joueur du classement.
+- « Partie en cours » ou « Toutes les parties » ; « Changer » pour passer à un autre joueur.
+
 ## Règles prises en charge
 
 Voir [les règles fonctionnelles](REGLES.md).

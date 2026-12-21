@@ -6,6 +6,9 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Ajouté
 
+- Barre de navigation : Accueil, Historique, Joueurs.
+- Historique : recherche (joueur, date), filtre, reprise avec choix de la nouvelle cible, duplication, suppression avec confirmation.
+- Statistiques d'un joueur (partie en cours ou toutes les parties) : moyenne, médiane, écart type, meilleure et pire manche, Papayoo, paris, Grand Chelem, manches à 0, répartition, dernières places ; ouvertes depuis l'onglet Joueurs ou le classement d'une partie.
 - Correction des paris d'une manche enregistrée (ajout, modification, retrait).
 - `docs/REGLES.md` : référence vivante des règles fonctionnelles.
 - Écran de la partie : classement, graphe de progression avec détail d'un joueur, tableau des manches (correction), suppression de la dernière manche, fin anticipée.

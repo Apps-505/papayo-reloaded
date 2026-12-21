@@ -76,4 +76,43 @@ class PlayerStatsTest {
         assertNull(stats.averagePlace)
         assertNull(stats.averageFinalScore)
     }
+
+    @Test
+    fun `papayoo share counts only rounds where the holder was entered`() {
+        val stats = PlayerStats.of(CAMILLE, listOf(finishedGame, duplicatedGame))
+        assertEquals(1, stats.papayooTaken)
+        assertEquals(3, stats.papayooKnownRounds)
+    }
+
+    @Test
+    fun `best and worst rounds keep the date of their game, distribution counts each bin`() {
+        val stats = PlayerStats.of(
+            CAMILLE,
+            listOf(finishedGame.copy(playedAt = 100), duplicatedGame.copy(playedAt = 200)),
+        )
+        assertEquals(RoundHighlight(0, 100), stats.bestRound)
+        assertEquals(RoundHighlight(60, 200), stats.worstRound)
+        assertEquals(listOf(2, 0, 0, 1, 0, 0, 0), stats.distribution)
+    }
+
+    @Test
+    fun `statistics of a single game can include its copied rounds`() {
+        val stats = PlayerStats.of(CAMILLE, listOf(duplicatedGame), includeInherited = true)
+        assertEquals(3, stats.roundScores!!.count)
+    }
+
+    @Test
+    fun `recent places follow the order of the games`() {
+        val lost = GameForStats(
+            GameEngine.progress(
+                setup,
+                listOf(RoundRecord(round5(100, 50, 50, 50, 0), target = 100)),
+                currentTarget = 100,
+            ),
+            finished = true,
+            playedAt = 100,
+        )
+        val stats = PlayerStats.of(CAMILLE, listOf(finishedGame.copy(playedAt = 200), lost))
+        assertEquals(listOf(5, 1), stats.recentPlaces)
+    }
 }

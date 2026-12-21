@@ -191,4 +191,23 @@ class GameRepositoryTest {
         assertTrue(game(id).isFinished)
         assertEquals(listOf(copyId, id), games.observeGames().first().map { it.id })
     }
+
+    @Test
+    fun deletingAGameGivesBackItsOwnRoundsToItsCopies() = runTest {
+        val id = games.createGame(seating, 150, VariantChoice(enabled = true, variants = variants))
+        games.addRound(id, round(50, 50, 150))
+        val copyId = games.duplicateGame(id, newTarget = 500)
+        games.addRound(copyId, round(100, 100, 50))
+        val secondCopyId = games.duplicateGame(copyId, newTarget = 600)
+
+        games.deleteGame(id)
+
+        assertEquals(null, games.observeGame(id).first())
+        val copy = game(copyId)
+        assertEquals(listOf(false, false), copy.records.map { it.inherited })
+        assertEquals(null, copy.sourceGameId)
+        // La seconde copie garde ses manches héritées : la première copie les compte déjà.
+        assertEquals(listOf(true, true), game(secondCopyId).records.map { it.inherited })
+        assertEquals(listOf(secondCopyId, copyId), games.observeGames().first().map { it.id })
+    }
 }

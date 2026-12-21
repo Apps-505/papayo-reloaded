@@ -44,6 +44,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leclaude.papayooreloaded.R
+import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.theme.ScoreTextStyle
@@ -57,6 +58,7 @@ fun GameRoute(
     onNextRound: () -> Unit,
     onEditRound: (Int) -> Unit,
     modifier: Modifier = Modifier,
+    onPlayerStats: (PlayerId, Boolean) -> Unit = { _, _ -> },
     viewModel: GameViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
@@ -68,6 +70,7 @@ fun GameRoute(
             onEditRound = onEditRound,
             onFinish = viewModel::finishGame,
             onDeleteLastRound = viewModel::deleteLastRound,
+            onPlayerStats = { player -> onPlayerStats(player, state.game?.finished == false) },
         ),
         modifier = modifier,
     )
@@ -95,7 +98,7 @@ fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Mo
                 Header(game, onBack = actions.onBack, onUndo = { confirmUndo = true })
             }
             if (game.finished) item(key = "finished") { FinishedBanner(game.winners) }
-            item(key = "ranking") { RankingCard(game.ranking) }
+            item(key = "ranking") { RankingCard(game.ranking, actions.onPlayerStats) }
             if (game.rounds.isNotEmpty()) {
                 item(key = "chart") {
                     ProgressCard(game, selected = selected, onSelect = { selected = it })
@@ -186,13 +189,18 @@ private fun FinishedBanner(winners: List<String>) {
 }
 
 @Composable
-private fun RankingCard(ranking: List<GameRankingRow>) {
+private fun RankingCard(ranking: List<GameRankingRow>, onPlayerStats: (PlayerId) -> Unit) {
     Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 6.dp)) {
             ranking.forEachIndexed { index, row ->
                 if (index > 0) HorizontalDivider()
                 Row(
-                    modifier = Modifier.padding(vertical = 10.dp),
+                    modifier = Modifier
+                        .clickable(
+                            onClickLabel = stringResource(R.string.game_player_stats),
+                            onClick = { onPlayerStats(row.playerId) },
+                        )
+                        .padding(vertical = 10.dp),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {

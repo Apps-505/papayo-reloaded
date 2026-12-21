@@ -155,6 +155,17 @@ class DefaultGameRepository @Inject constructor(
         copyId
     }
 
+    override suspend fun deleteGame(gameId: Long) = database.withTransaction {
+        val (details, _) = load(gameId)
+        val ownRounds = details.rounds.associate { it.round.number to it.round.inherited }
+        gameDao.copiesOf(gameId).forEach { copy ->
+            copy.rounds
+                .filter { it.round.inherited && ownRounds[it.round.number] == false }
+                .forEach { gameDao.setRoundInherited(it.round.id, inherited = false) }
+        }
+        gameDao.deleteGame(gameId)
+    }
+
     private suspend fun load(gameId: Long): Pair<GameWithDetails, SavedGame> {
         val details = requireNotNull(gameDao.get(gameId)) { "Partie $gameId introuvable" }
         return details to GameMapper.toDomain(details)
