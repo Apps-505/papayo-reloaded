@@ -8,7 +8,7 @@
 
 ## Jouer une partie
 
-1. **Accueil** → « Nouvelle partie ». L'icône en haut à droite choisit le thème : comme le téléphone, clair ou sombre.
+1. **Accueil** → « Nouvelle partie ». Le menu ⋮ en haut à droite choisit le thème (comme le téléphone, clair ou sombre) et gère les sauvegardes.
 2. **Nouvelle partie** :
    - touchez les joueurs connus pour les placer, ou « Nouveau joueur » ;
    - placez-les dans le sens des aiguilles d'une montre (glisser la poignée ≡) ;
@@ -25,7 +25,7 @@
 ## Historique
 
 - Onglet **Historique** en bas de l'écran : toutes les parties, les plus récentes d'abord. Recherche par joueur ou par date (« Léa déc »), filtre Toutes / En cours / Terminées.
-- **Reprendre** : ouvre une partie en cours ; rouvre une partie terminée. Si la cible était atteinte, choisissez la nouvelle cible (+50, +100, +250 ou une valeur libre).
+- **Reprendre** : ouvre une partie en cours, qui devient celle de l'accueil ; rouvre une partie terminée. Si la cible était atteinte, choisissez la nouvelle cible (+50, +100, +250 ou une valeur libre).
 - **Dupliquer** : nouvelle partie qui reprend toutes les manches ; choisissez sa cible.
 - Menu ⋮ → **Supprimer la partie** (après confirmation).
 
@@ -33,6 +33,12 @@
 
 - Onglet **Joueurs** → un joueur ; ou, dans une partie, touchez un joueur du classement.
 - « Partie en cours » ou « Toutes les parties » ; « Changer » pour passer à un autre joueur.
+
+## Sauvegarder ses parties
+
+- Menu ⋮ de l'accueil → **Exporter dans un dossier…** (Téléchargements, Drive…) ou **Partager une sauvegarde** (mail, messagerie…).
+- Sur un autre téléphone (ou après réinstallation) : menu ⋮ → **Importer une sauvegarde…**, puis **Fusionner** (ajoute ce qui manque) ou **Remplacer** (repart du fichier).
+- Un bandeau rappelle de sauvegarder 30 jours après la dernière fois, s'il y a du nouveau ; « Plus tard » le reporte d'une semaine.
 
 ## Règles prises en charge
 

@@ -13,3 +13,4 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0007](0007-qualite-et-tests.md) | Qualité du code et stratégie de tests | Acceptée |
 | [0008](0008-dependances-et-publication.md) | Dépendances, versions et publication | Acceptée |
 | [0009](0009-saisie-en-cours-en-base.md) | Début de manche enregistré en base | Acceptée |
+| [0010](0010-sauvegarde-json.md) | Sauvegarde : export et import JSON | Acceptée |

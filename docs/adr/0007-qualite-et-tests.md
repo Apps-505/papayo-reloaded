@@ -33,4 +33,4 @@ Répartition des tests :
 
 - Les versions des outils d'analyse sont figées : un même code donne le même verdict d'une semaine à l'autre ; Dependabot propose les mises à jour.
 - detekt embarque son propre compilateur Kotlin : la version de Kotlin de sa configuration est forcée sur celle avec laquelle il a été compilé (`build.gradle.kts` racine, `detektKotlin` dans `libs.versions.toml`).
-- Une capture de référence se met à jour volontairement (workflow « Screenshot references »), jamais automatiquement.
+- Une capture de référence se met à jour volontairement (workflow « Screenshot references »), jamais automatiquement. Le même workflow committe le schéma Room d'une nouvelle version de la base, et échoue si un schéma déjà publié a changé.

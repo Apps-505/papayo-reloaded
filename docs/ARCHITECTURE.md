@@ -99,7 +99,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 
 | Écran | Fichiers | Rôle |
 |---|---|---|
-| Accueil | `feature/home/` | Partie en cours (classement), nouvelle partie, 3 dernières parties terminées |
+| Accueil | `feature/home/` | Partie en cours (classement), nouvelle partie, 3 dernières parties terminées ; menu ⋮ (thème, export, partage, import), rappel de sauvegarde |
 | Nouvelle partie | `feature/newgame/` | Joueurs (placement, nouveau joueur, premier donneur), sens de rotation, score cible, variantes ; ouvre la partie créée |
 | Partie | `feature/game/` | Classement, graphe de progression (sélection d'un joueur), tableau des manches (correction), suppression de la dernière manche, fin anticipée |
 | Début de manche | `feature/round/RoundStart*` | Donneur, écart (qui donne à qui), couleur du Papayoo (dé virtuel), paris ; enregistrés aussitôt |

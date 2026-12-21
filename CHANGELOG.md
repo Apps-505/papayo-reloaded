@@ -6,6 +6,8 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Ajouté
 
+- Sauvegarde : export JSON dans un dossier ou par partage, import avec fusion ou remplacement, rappel sur l'accueil (30 jours, report d'une semaine) ; menu ⋮ de l'accueil (thème, sauvegarde).
+- La partie en cours de l'accueil et des statistiques est celle utilisée en dernier (schéma de base version 3, migration automatique).
 - Barre de navigation : Accueil, Historique, Joueurs.
 - Historique : recherche (joueur, date), filtre, reprise avec choix de la nouvelle cible, duplication, suppression avec confirmation.
 - Statistiques d'un joueur (partie en cours ou toutes les parties) : moyenne, médiane, écart type, meilleure et pire manche, Papayoo, paris, Grand Chelem, manches à 0, répartition, dernières places ; ouvertes depuis l'onglet Joueurs ou le classement d'une partie.
