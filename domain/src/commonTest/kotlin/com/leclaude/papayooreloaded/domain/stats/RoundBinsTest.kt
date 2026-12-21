@@ -1,12 +1,12 @@
 package com.leclaude.papayooreloaded.domain.stats
 
-import org.junit.Test
+import kotlin.test.Test
 import kotlin.test.assertEquals
 
 class RoundBinsTest {
 
     @Test
-    fun `bounds are inclusive and the last bin is open`() {
+    fun bounds_are_inclusive_and_the_last_bin_is_open() {
         val values = listOf(-10, 0, 1, 20, 21, 40, 41, 60, 61, 80, 81, 120, 121, 250)
         assertEquals(listOf(2, 2, 2, 2, 2, 2, 2), RoundBins.count(values))
         assertEquals(7, RoundBins.BINS.size)

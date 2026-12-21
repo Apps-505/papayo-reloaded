@@ -3,7 +3,7 @@ package com.leclaude.papayooreloaded.domain.rules
 import com.leclaude.papayooreloaded.domain.fixtures.FIVE_PLAYERS
 import com.leclaude.papayooreloaded.domain.fixtures.round5
 import com.leclaude.papayooreloaded.domain.model.Variants
-import org.junit.Test
+import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
@@ -18,29 +18,29 @@ class GameLifecycleTest {
     private val running = GameEngine.progress(setup, records, currentTarget = 300)
 
     @Test
-    fun `reaching the target finishes the game`() {
+    fun reaching_the_target_finishes_the_game() {
         assertEquals(FinishState(at = 42, manual = false), GameLifecycle.finishAfterChange(reached, null, now = 42))
     }
 
     @Test
-    fun `an existing finish keeps its date`() {
+    fun an_existing_finish_keeps_its_date() {
         val finish = FinishState(at = 1, manual = false)
         assertEquals(finish, GameLifecycle.finishAfterChange(reached, finish, now = 42))
     }
 
     @Test
-    fun `a correction below the target reopens a game finished by the target`() {
+    fun a_correction_below_the_target_reopens_a_game_finished_by_the_target() {
         assertNull(GameLifecycle.finishAfterChange(running, FinishState(at = 1, manual = false), now = 42))
     }
 
     @Test
-    fun `a manual finish is kept`() {
+    fun a_manual_finish_is_kept() {
         val manual = FinishState(at = 1, manual = true)
         assertEquals(manual, GameLifecycle.finishAfterChange(running, manual, now = 42))
     }
 
     @Test
-    fun `resuming needs a target above every score`() {
+    fun resuming_needs_a_target_above_every_score() {
         assertEquals(151, GameLifecycle.minimumTarget(reached))
         assertEquals(200, GameLifecycle.targetForResume(reached, requested = 200))
         assertFailsWith<IllegalArgumentException> { GameLifecycle.targetForResume(reached, requested = null) }
@@ -49,7 +49,7 @@ class GameLifecycleTest {
     }
 
     @Test
-    fun `saved game exposes its progress`() {
+    fun saved_game_exposes_its_progress() {
         val game = SavedGame(
             id = 7,
             createdAt = 0,
@@ -64,7 +64,7 @@ class GameLifecycleTest {
     }
 
     @Test
-    fun `the current game is the unfinished game used last`() {
+    fun the_current_game_is_the_unfinished_game_used_last() {
         fun game(id: Long, createdAt: Long, lastActivityAt: Long, finished: Boolean = false) = SavedGame(
             id = id,
             createdAt = createdAt,

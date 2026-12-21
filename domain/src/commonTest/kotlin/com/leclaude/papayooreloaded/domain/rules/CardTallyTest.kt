@@ -6,7 +6,7 @@ import com.leclaude.papayooreloaded.domain.fixtures.JULIE
 import com.leclaude.papayooreloaded.domain.fixtures.LEA
 import com.leclaude.papayooreloaded.domain.fixtures.PAUL
 import com.leclaude.papayooreloaded.domain.fixtures.SAM
-import org.junit.Test
+import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
@@ -27,20 +27,20 @@ class CardTallyTest {
     )
 
     @Test
-    fun `trick points add payoos and the papayoo`() {
+    fun trick_points_add_payoos_and_the_papayoo() {
         val points = complete.trickPoints(FIVE_PLAYERS)
         assertEquals(mapOf(CAMILLE to 15, PAUL to 58, JULIE to 0, SAM to 169, LEA to 8), points)
         assertEquals(PapayooDeck.ROUND_TOTAL, points.values.sum())
     }
 
     @Test
-    fun `a complete tally has every payoo once and the papayoo`() {
+    fun a_complete_tally_has_every_payoo_once_and_the_papayoo() {
         assertTrue(complete.isComplete)
         assertEquals(LEA, complete.payooOneHolder)
     }
 
     @Test
-    fun `missing and duplicated payoos are reported`() {
+    fun missing_and_duplicated_payoos_are_reported() {
         val tally = CardTally(payoos = mapOf(CAMILLE to setOf(1, 2), PAUL to setOf(2)), papayooHolder = null)
         assertEquals(setOf(2), tally.duplicatedPayoos)
         assertEquals((3..20).toSet(), tally.unassignedPayoos)
@@ -48,13 +48,13 @@ class CardTallyTest {
     }
 
     @Test
-    fun `tally is incomplete until the papayoo holder is chosen`() {
+    fun tally_is_incomplete_until_the_papayoo_holder_is_chosen() {
         assertFalse(complete.copy(papayooHolder = null).isComplete)
         assertNull(CardTally(payoos = emptyMap(), papayooHolder = null).payooOneHolder)
     }
 
     @Test
-    fun `payoo values are checked`() {
+    fun payoo_values_are_checked() {
         assertFailsWith<IllegalArgumentException> {
             CardTally(payoos = mapOf(CAMILLE to setOf(21)), papayooHolder = null)
         }

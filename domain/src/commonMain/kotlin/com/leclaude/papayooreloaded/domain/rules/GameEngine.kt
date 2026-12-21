@@ -108,7 +108,7 @@ object GameEngine {
     private fun applyExactScore(totals: MutableMap<PlayerId, Int>, target: Int, variants: Variants): Set<PlayerId> {
         if (!variants.exactScore) return emptySet()
         val halved = totals.filterValues { it == target }.keys
-        halved.forEach { totals[it] = Math.floorDiv(target, HALF) }
+        halved.forEach { totals[it] = target.floorDiv(HALF) }
         return halved
     }
 }

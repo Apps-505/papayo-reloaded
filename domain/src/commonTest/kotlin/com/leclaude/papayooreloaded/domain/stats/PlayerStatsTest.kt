@@ -15,7 +15,7 @@ import com.leclaude.papayooreloaded.domain.model.Variants
 import com.leclaude.papayooreloaded.domain.rules.GameEngine
 import com.leclaude.papayooreloaded.domain.rules.GameSetup
 import com.leclaude.papayooreloaded.domain.rules.RoundRecord
-import org.junit.Test
+import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNull
 
@@ -43,7 +43,7 @@ class PlayerStatsTest {
     )
 
     @Test
-    fun `round statistics ignore rounds copied into a duplicated game`() {
+    fun round_statistics_ignore_rounds_copied_into_a_duplicated_game() {
         val stats = PlayerStats.of(CAMILLE, listOf(finishedGame, duplicatedGame))
         // Manches comptées : 0 (pari réussi), 0 (Grand Chelem), puis 40 + 20 (pari raté).
         assertEquals(listOf(0, 0, 60).average(), stats.roundScores!!.mean, 0.0)
@@ -56,7 +56,7 @@ class PlayerStatsTest {
     }
 
     @Test
-    fun `wins and places come from finished games only`() {
+    fun wins_and_places_come_from_finished_games_only() {
         val stats = PlayerStats.of(CAMILLE, listOf(finishedGame, duplicatedGame))
         assertEquals(2, stats.gamesPlayed)
         assertEquals(1, stats.gamesFinished)
@@ -66,7 +66,7 @@ class PlayerStatsTest {
     }
 
     @Test
-    fun `a player outside every game has empty statistics`() {
+    fun a_player_outside_every_game_has_empty_statistics() {
         val fourPlayers = GameSetup(FOUR_PLAYERS, Variants.NONE)
         val input = RoundInput(mapOf(CAMILLE to 100, PAUL to 50, JULIE to 50, SAM to 50))
         val game = GameForStats(GameEngine.progress(fourPlayers, listOf(RoundRecord(input, 300)), 300), finished = true)
@@ -78,14 +78,14 @@ class PlayerStatsTest {
     }
 
     @Test
-    fun `papayoo share counts only rounds where the holder was entered`() {
+    fun papayoo_share_counts_only_rounds_where_the_holder_was_entered() {
         val stats = PlayerStats.of(CAMILLE, listOf(finishedGame, duplicatedGame))
         assertEquals(1, stats.papayooTaken)
         assertEquals(3, stats.papayooKnownRounds)
     }
 
     @Test
-    fun `best and worst rounds keep the date of their game, distribution counts each bin`() {
+    fun best_and_worst_rounds_keep_the_date_of_their_game_distribution_counts_each_bin() {
         val stats = PlayerStats.of(
             CAMILLE,
             listOf(finishedGame.copy(playedAt = 100), duplicatedGame.copy(playedAt = 200)),
@@ -96,13 +96,13 @@ class PlayerStatsTest {
     }
 
     @Test
-    fun `statistics of a single game can include its copied rounds`() {
+    fun statistics_of_a_single_game_can_include_its_copied_rounds() {
         val stats = PlayerStats.of(CAMILLE, listOf(duplicatedGame), includeInherited = true)
         assertEquals(3, stats.roundScores!!.count)
     }
 
     @Test
-    fun `recent places follow the order of the games`() {
+    fun recent_places_follow_the_order_of_the_games() {
         val lost = GameForStats(
             GameEngine.progress(
                 setup,

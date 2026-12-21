@@ -34,7 +34,7 @@ En ligne de commande :
 
 ```bash
 ./gradlew assembleDebug                      # APK de debug : app/build/outputs/apk/debug/
-./gradlew :domain:test :app:testDebugUnitTest  # tests unitaires (JVM)
+./gradlew :domain:allTests :app:testDebugUnitTest  # tests unitaires (JVM et navigateur pour les règles)
 ./gradlew :domain:koverHtmlReport            # couverture : domain/build/reports/kover/html/
 ./gradlew ktlintCheck detekt                 # style et analyse statique
 ./gradlew ktlintFormat                       # corrige le style automatiquement

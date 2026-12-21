@@ -12,7 +12,7 @@ import com.leclaude.papayooreloaded.domain.model.BetVariant
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.Variants
-import org.junit.Test
+import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertNull
@@ -30,14 +30,14 @@ class RoundScorerTest {
     private fun totals(score: RoundScore): List<Int> = FIVE_PLAYERS.map { score.totalOf(it) }
 
     @Test
-    fun `base rules keep trick points`() {
+    fun base_rules_keep_trick_points() {
         val score = RoundScorer.score(round5(15, 52, 6, 169, 8), FIVE_PLAYERS, Variants.NONE)
         assertEquals(listOf(15, 52, 6, 169, 8), totals(score))
         assertNull(score.grandSlam)
     }
 
     @Test
-    fun `mockup example with bets and payoo one bonus`() {
+    fun mockup_example_with_bets_and_payoo_one_bonus() {
         val input = round5(
             camille = 15,
             paul = 52,
@@ -56,7 +56,7 @@ class RoundScorerTest {
     }
 
     @Test
-    fun `missed bet penalty can equal the announce`() {
+    fun missed_bet_penalty_can_equal_the_announce() {
         val variants = Variants(bet = BetVariant(BetPenalty.EqualToBet))
         val input = round5(30, 50, 60, 100, 10, bets = mapOf(PAUL to 35))
         val score = RoundScorer.score(input, FIVE_PLAYERS, variants)
@@ -64,7 +64,7 @@ class RoundScorerTest {
     }
 
     @Test
-    fun `fixed penalty is configurable`() {
+    fun fixed_penalty_is_configurable() {
         val variants = Variants(bet = BetVariant(BetPenalty.Fixed(points = 5)))
         val score = RoundScorer.score(round5(30, 50, 60, 100, 10, bets = mapOf(PAUL to 35)), FIVE_PLAYERS, variants)
         assertEquals(55, score.totalOf(PAUL))
@@ -72,14 +72,14 @@ class RoundScorerTest {
     }
 
     @Test
-    fun `fixed penalty can be zero`() {
+    fun fixed_penalty_can_be_zero() {
         val variants = Variants(bet = BetVariant(BetPenalty.Fixed(points = 0)))
         val score = RoundScorer.score(round5(30, 50, 60, 100, 10, bets = mapOf(PAUL to 35)), FIVE_PLAYERS, variants)
         assertEquals(50, score.totalOf(PAUL))
     }
 
     @Test
-    fun `grand slam gives 0 to its author and 250 to the others`() {
+    fun grand_slam_gives_0_to_its_author_and_250_to_the_others() {
         val input = round5(0, 0, 250, 0, 0, payooOneHolder = JULIE)
         val score = RoundScorer.score(input, FIVE_PLAYERS, allVariants)
         assertEquals(JULIE, score.grandSlam)
@@ -87,14 +87,14 @@ class RoundScorerTest {
     }
 
     @Test
-    fun `without the grand slam variant 250 points stay 250 points`() {
+    fun without_the_grand_slam_variant_250_points_stay_250_points() {
         val score = RoundScorer.score(round5(0, 0, 250, 0, 0), FIVE_PLAYERS, Variants.NONE)
         assertNull(score.grandSlam)
         assertEquals(250, score.totalOf(JULIE))
     }
 
     @Test
-    fun `bets during a grand slam are judged on the points actually taken`() {
+    fun bets_during_a_grand_slam_are_judged_on_the_points_actually_taken() {
         val variants = allVariants.copy(payooOneBonus = false)
         val input = round5(0, 0, 250, 0, 0, bets = mapOf(CAMILLE to 0, JULIE to 250))
         val score = RoundScorer.score(input, FIVE_PLAYERS, variants)
@@ -103,18 +103,18 @@ class RoundScorerTest {
     }
 
     @Test
-    fun `a valid round has no errors`() {
+    fun a_valid_round_has_no_errors() {
         assertTrue(RoundScorer.validate(round5(50, 50, 50, 50, 50), FIVE_PLAYERS, Variants.NONE).isEmpty())
     }
 
     @Test
-    fun `total must be 250`() {
+    fun total_must_be_250() {
         val errors = RoundScorer.validate(round5(50, 50, 50, 50, 40), FIVE_PLAYERS, Variants.NONE)
         assertEquals(listOf<RoundError>(RoundError.WrongTotal(240)), errors)
     }
 
     @Test
-    fun `every player of the game must be scored`() {
+    fun every_player_of_the_game_must_be_scored() {
         val input = RoundInput(trickPoints = mapOf(CAMILLE to 250))
         assertEquals(
             listOf<RoundError>(RoundError.PlayersMismatch),
@@ -123,13 +123,13 @@ class RoundScorerTest {
     }
 
     @Test
-    fun `negative points are rejected`() {
+    fun negative_points_are_rejected() {
         val errors = RoundScorer.validate(round5(-10, 60, 50, 100, 50), FIVE_PLAYERS, Variants.NONE)
         assertEquals(listOf<RoundError>(RoundError.NegativePoints(CAMILLE)), errors)
     }
 
     @Test
-    fun `payoo one holder is required with the bonus and must have points`() {
+    fun payoo_one_holder_is_required_with_the_bonus_and_must_have_points() {
         val variants = Variants(payooOneBonus = true)
         assertEquals(
             listOf<RoundError>(RoundError.PayooOneHolderMissing),
@@ -142,7 +142,7 @@ class RoundScorerTest {
     }
 
     @Test
-    fun `papayoo holder must have at least 40 points`() {
+    fun papayoo_holder_must_have_at_least_40_points() {
         val errors = RoundScorer.validate(
             round5(39, 50, 50, 50, 61, papayooHolder = CAMILLE),
             FIVE_PLAYERS,
@@ -152,7 +152,7 @@ class RoundScorerTest {
     }
 
     @Test
-    fun `bets need the variant, known players and a value between 0 and 250`() {
+    fun bets_need_the_variant_known_players_and_a_value_between_0_and_250() {
         val input = round5(50, 50, 50, 50, 50, bets = mapOf(CAMILLE to 10))
         assertEquals(
             listOf<RoundError>(RoundError.BetsNotAllowed),
@@ -173,7 +173,7 @@ class RoundScorerTest {
     }
 
     @Test
-    fun `scoring an invalid round fails`() {
+    fun scoring_an_invalid_round_fails() {
         assertFailsWith<IllegalArgumentException> {
             RoundScorer.score(round5(10, 10, 10, 10, 10), FIVE_PLAYERS, Variants.NONE)
         }

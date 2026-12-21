@@ -9,7 +9,7 @@ import com.leclaude.papayooreloaded.domain.fixtures.SAM
 import com.leclaude.papayooreloaded.domain.fixtures.round5
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.model.Variants
-import org.junit.Test
+import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
 import kotlin.test.assertFalse
@@ -21,7 +21,7 @@ class GameEngineTest {
     private val exactSetup = GameSetup(FIVE_PLAYERS, Variants(exactScore = true))
 
     @Test
-    fun `totals accumulate round after round`() {
+    fun totals_accumulate_round_after_round() {
         val records = listOf(
             RoundRecord(round5(20, 45, 60, 100, 25).copy(papayooSuit = Suit.HEARTS), target = 350),
             RoundRecord(round5(12, 30, 48, 40, 120), target = 350),
@@ -39,7 +39,7 @@ class GameEngineTest {
     }
 
     @Test
-    fun `game ends when a player reaches the target and the lowest score wins`() {
+    fun game_ends_when_a_player_reaches_the_target_and_the_lowest_score_wins() {
         val records = listOf(RoundRecord(round5(10, 20, 30, 150, 40), target = 150))
         val progress = GameEngine.progress(baseSetup, records, currentTarget = 150)
         assertTrue(progress.isTargetReached)
@@ -47,7 +47,7 @@ class GameEngineTest {
     }
 
     @Test
-    fun `exact score halves the total, rounded down, and the game goes on`() {
+    fun exact_score_halves_the_total_rounded_down_and_the_game_goes_on() {
         val records = listOf(RoundRecord(round5(101, 20, 30, 50, 49), target = 101))
         val progress = GameEngine.progress(exactSetup, records, currentTarget = 101)
         assertEquals(50, progress.totals.getValue(CAMILLE))
@@ -56,7 +56,7 @@ class GameEngineTest {
     }
 
     @Test
-    fun `without the exact score variant hitting the target ends the game`() {
+    fun without_the_exact_score_variant_hitting_the_target_ends_the_game() {
         val records = listOf(RoundRecord(round5(100, 20, 30, 50, 50), target = 100))
         val progress = GameEngine.progress(baseSetup, records, currentTarget = 100)
         assertEquals(100, progress.totals.getValue(CAMILLE))
@@ -64,7 +64,7 @@ class GameEngineTest {
     }
 
     @Test
-    fun `raising the target to resume a game keeps past halvings`() {
+    fun raising_the_target_to_resume_a_game_keeps_past_halvings() {
         val records = listOf(
             RoundRecord(round5(100, 20, 30, 50, 50), target = 100),
             RoundRecord(round5(50, 50, 50, 50, 50), target = 200),
@@ -75,14 +75,14 @@ class GameEngineTest {
     }
 
     @Test
-    fun `inherited rounds count in the scores of a duplicated game`() {
+    fun inherited_rounds_count_in_the_scores_of_a_duplicated_game() {
         val records = listOf(RoundRecord(round5(20, 45, 60, 100, 25), target = 350, inherited = true))
         val progress = GameEngine.progress(baseSetup, records, currentTarget = 350)
         assertEquals(20, progress.totals.getValue(CAMILLE))
     }
 
     @Test
-    fun `invalid setups and targets are rejected`() {
+    fun invalid_setups_and_targets_are_rejected() {
         assertFailsWith<IllegalArgumentException> { GameSetup(listOf(CAMILLE, PAUL), Variants.NONE) }
         assertFailsWith<IllegalArgumentException> { GameSetup(listOf(CAMILLE, PAUL, PAUL), Variants.NONE) }
         assertFailsWith<IllegalArgumentException> { GameEngine.progress(baseSetup, emptyList(), currentTarget = 0) }

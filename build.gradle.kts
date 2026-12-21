@@ -6,6 +6,7 @@ import org.jlleitschuh.gradle.ktlint.KtlintExtension
 plugins {
     alias(libs.plugins.android.application) apply false
     alias(libs.plugins.kotlin.jvm) apply false
+    alias(libs.plugins.kotlin.multiplatform) apply false
     alias(libs.plugins.kotlin.compose) apply false
     alias(libs.plugins.kotlin.serialization) apply false
     alias(libs.plugins.ksp) apply false
@@ -31,6 +32,8 @@ subprojects {
     extensions.configure<DetektExtension> {
         buildUponDefaultConfig = true
         config.setFrom(rootProject.file("config/detekt/detekt.yml"))
+        // Tous les jeux de sources, y compris ceux des modules multiplateformes (commonMain, wasmJsMain…).
+        source.setFrom(fileTree("src") { include("*/kotlin/**", "*/java/**") })
     }
 
     // detekt embarque son propre compilateur Kotlin : on lui fournit la version

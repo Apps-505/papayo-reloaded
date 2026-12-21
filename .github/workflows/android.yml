@@ -45,7 +45,7 @@ jobs:
 
       # Tests unitaires ; les tests d'écran comparent chaque capture à sa référence (app/src/test/snapshots).
       - name: Unit and screenshot tests
-        run: ./gradlew :domain:test :app:verifyRoborazziDebug
+        run: ./gradlew :domain:allTests :app:verifyRoborazziDebug
 
       - name: Couverture (Kover, module domain)
         run: ./gradlew :domain:koverHtmlReport :domain:koverXmlReport :domain:koverVerify

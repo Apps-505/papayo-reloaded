@@ -1,19 +1,29 @@
-// Module domaine : Kotlin pur, sans dépendance Android.
-// Contient les règles du Papayoo et le calcul des statistiques.
+import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+
+// Module domaine : Kotlin multiplateforme, sans dépendance à une plateforme.
+// Contient les règles du Papayoo et le calcul des statistiques, partagés par l'appli Android et la version web.
 plugins {
-    alias(libs.plugins.kotlin.jvm)
+    alias(libs.plugins.kotlin.multiplatform)
     alias(libs.plugins.kover)
 }
 
-java {
-    toolchain {
-        languageVersion.set(JavaLanguageVersion.of(17))
-    }
-}
+kotlin {
+    jvmToolchain(17)
 
-dependencies {
-    testImplementation(libs.junit)
-    testImplementation(libs.kotlin.test)
+    // JVM : consommé par l'appli Android, tests et couverture.
+    jvm()
+
+    // Navigateur (WebAssembly) : tests lancés avec Node.js.
+    @OptIn(ExperimentalWasmDsl::class)
+    wasmJs {
+        nodejs()
+    }
+
+    sourceSets {
+        commonTest.dependencies {
+            implementation(libs.kotlin.test)
+        }
+    }
 }
 
 kover {
