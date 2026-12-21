@@ -36,7 +36,7 @@ internal fun DealerButton(name: String, selected: Boolean, onClick: () -> Unit) 
         Icon(
             painterResource(R.drawable.ic_cards),
             contentDescription = null,
-            tint = if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.outlineVariant,
+            tint = if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
         )
     }
 }
