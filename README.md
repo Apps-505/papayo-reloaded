@@ -2,16 +2,17 @@
 
 Application Android pour **compter les points au Papayoo**, avec les variantes de la maison, des graphes de progression, des statistiques par joueur et l'historique des parties.
 
-> État actuel : on peut jouer une partie complète : accueil (avec choix du thème), nouvelle partie, début de manche, saisie rapide ou détaillée, partie en cours avec le graphe de progression. À venir : historique complet, statistiques, export/import.
+> État actuel : toutes les fonctionnalités ci-dessous sont en place, sur Android et en version web (https://main.papayoo-reloaded.pages.dev, version de test). En cours : sauvegarde, hors ligne et installation de la version web (lot 3), puis icônes de joueurs.
 
-## Fonctionnalités prévues
+## Fonctionnalités
 
 - Création de partie : joueurs déjà connus proposés, placés autour de la table ; score cible ; variantes activables d'un seul interrupteur (les dernières variantes utilisées sont reprises).
 - Variantes : Grand Chelem, Payoo 1 bonus, Pari, Écart tournant (gauche ↔ droite ou rotation progressive), Score exact. Détail des règles : [docs/REGLES.md](docs/REGLES.md).
 - Début de manche : à qui chacun donne son écart et combien de cartes, couleur du Papayoo, paris.
 - Fin de manche : saisie rapide (total par joueur) ou détaillée (Payoos cochés), vérification du total de 250.
-- Partie : classement, graphe de progression (détail d'un joueur au toucher), correction d'une manche, arrêt anticipé.
-- Historique : reprendre une partie (même terminée, en relevant la cible) ou la dupliquer.
+- Partie : classement, graphe de progression (détail d'un joueur au toucher), correction d'une manche, arrêt anticipé, modification en cours de partie (joueurs, variantes, donneur, cible).
+- Historique : recherche, filtre, reprendre une partie (même terminée, en relevant la cible), la dupliquer ou la supprimer.
+- Sauvegarde : export et import JSON (anciennes sauvegardes toujours importables), rappel.
 - Statistiques par joueur, sur la partie en cours ou sur toutes les parties.
 - Plus tard : saisie par photo des plis (V2), synchronisation entre téléphones.
 
