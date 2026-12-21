@@ -65,20 +65,20 @@
     <string name="rotation_clockwise">Clockwise</string>
     <string name="rotation_counterclockwise">Counterclockwise</string>
     <plurals name="rounds_count">
-        <item quantity="one">%d round</item>
-        <item quantity="other">%d rounds</item>
+        <item quantity="one">%1$d round</item>
+        <item quantity="other">%1$d rounds</item>
     </plurals>
     <plurals name="players_count">
-        <item quantity="one">%d player</item>
-        <item quantity="other">%d players</item>
+        <item quantity="one">%1$d player</item>
+        <item quantity="other">%1$d players</item>
     </plurals>
     <plurals name="cards_each">
-        <item quantity="one">%d card each</item>
-        <item quantity="other">%d cards each</item>
+        <item quantity="one">%1$d card each</item>
+        <item quantity="other">%1$d cards each</item>
     </plurals>
     <plurals name="pass_cards">
-        <item quantity="one">pass %d card</item>
-        <item quantity="other">pass %d cards</item>
+        <item quantity="one">pass %1$d card</item>
+        <item quantity="other">pass %1$d cards</item>
     </plurals>
     <plurals name="home_winners">
         <item quantity="one">%1$s wins</item>
@@ -147,12 +147,12 @@
     <string name="entry_papayoo_missing">Papayoo not assigned</string>
     <string name="entry_payoo_item">Payoo %1$d</string>
     <plurals name="points_remaining">
-        <item quantity="one">%d point before the target</item>
-        <item quantity="other">%d points before the target</item>
+        <item quantity="one">%1$d point before the target</item>
+        <item quantity="other">%1$d points before the target</item>
     </plurals>
     <plurals name="entry_unassigned">
-        <item quantity="one">%d Payoo not assigned</item>
-        <item quantity="other">%d Payoos not assigned</item>
+        <item quantity="one">%1$d Payoo not assigned</item>
+        <item quantity="other">%1$d Payoos not assigned</item>
     </plurals>
     <string name="entry_bets_title">Bets</string>
     <string name="entry_bets_hint">Leave empty if the player did not bet.</string>
@@ -212,12 +212,12 @@
     <string name="stats_distribution">Points per round</string>
     <string name="stats_recent_places_hint">From oldest to most recent</string>
     <plurals name="games_count">
-        <item quantity="one">%d game</item>
-        <item quantity="other">%d games</item>
+        <item quantity="one">%1$d game</item>
+        <item quantity="other">%1$d games</item>
     </plurals>
     <plurals name="wins_count">
-        <item quantity="one">%d win</item>
-        <item quantity="other">%d wins</item>
+        <item quantity="one">%1$d win</item>
+        <item quantity="other">%1$d wins</item>
     </plurals>
     <plurals name="stats_papayoo_sub">
         <item quantity="one">%1$d of %2$d entered round</item>
@@ -245,20 +245,20 @@
     <string name="backup_import_newer">This backup comes from a newer version of the app: update it first</string>
     <string name="backup_import_invalid">This backup is damaged: nothing was imported</string>
     <plurals name="backup_reminder_days">
-        <item quantity="one">Last backup %d day ago</item>
-        <item quantity="other">Last backup %d days ago</item>
+        <item quantity="one">Last backup %1$d day ago</item>
+        <item quantity="other">Last backup %1$d days ago</item>
     </plurals>
     <plurals name="backup_import_title">
-        <item quantity="one">Import %d game</item>
-        <item quantity="other">Import %d games</item>
+        <item quantity="one">Import %1$d game</item>
+        <item quantity="other">Import %1$d games</item>
     </plurals>
     <plurals name="backup_imported">
-        <item quantity="one">%d game imported</item>
-        <item quantity="other">%d games imported</item>
+        <item quantity="one">%1$d game imported</item>
+        <item quantity="other">%1$d games imported</item>
     </plurals>
     <plurals name="backup_skipped">
-        <item quantity="one">%d already there</item>
-        <item quantity="other">%d already there</item>
+        <item quantity="one">%1$d already there</item>
+        <item quantity="other">%1$d already there</item>
     </plurals>
     <string name="app_name">Papayoo Reloaded</string>
     <string name="decimal_separator">.</string>

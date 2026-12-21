@@ -65,24 +65,24 @@
     <string name="rotation_clockwise">Sens horaire</string>
     <string name="rotation_counterclockwise">Sens anti-horaire</string>
     <plurals name="rounds_count">
-        <item quantity="one">%d manche</item>
-        <item quantity="many">%d manches</item>
-        <item quantity="other">%d manches</item>
+        <item quantity="one">%1$d manche</item>
+        <item quantity="many">%1$d manches</item>
+        <item quantity="other">%1$d manches</item>
     </plurals>
     <plurals name="players_count">
-        <item quantity="one">%d joueur</item>
-        <item quantity="many">%d joueurs</item>
-        <item quantity="other">%d joueurs</item>
+        <item quantity="one">%1$d joueur</item>
+        <item quantity="many">%1$d joueurs</item>
+        <item quantity="other">%1$d joueurs</item>
     </plurals>
     <plurals name="cards_each">
-        <item quantity="one">%d carte chacun</item>
-        <item quantity="many">%d cartes chacun</item>
-        <item quantity="other">%d cartes chacun</item>
+        <item quantity="one">%1$d carte chacun</item>
+        <item quantity="many">%1$d cartes chacun</item>
+        <item quantity="other">%1$d cartes chacun</item>
     </plurals>
     <plurals name="pass_cards">
-        <item quantity="one">écart de %d carte</item>
-        <item quantity="many">écart de %d cartes</item>
-        <item quantity="other">écart de %d cartes</item>
+        <item quantity="one">écart de %1$d carte</item>
+        <item quantity="many">écart de %1$d cartes</item>
+        <item quantity="other">écart de %1$d cartes</item>
     </plurals>
     <plurals name="home_winners">
         <item quantity="one">%1$s gagne</item>
@@ -152,14 +152,14 @@
     <string name="entry_papayoo_missing">Papayoo non attribué</string>
     <string name="entry_payoo_item">Payoo %1$d</string>
     <plurals name="points_remaining">
-        <item quantity="one">%d point avant la cible</item>
-        <item quantity="many">%d points avant la cible</item>
-        <item quantity="other">%d points avant la cible</item>
+        <item quantity="one">%1$d point avant la cible</item>
+        <item quantity="many">%1$d points avant la cible</item>
+        <item quantity="other">%1$d points avant la cible</item>
     </plurals>
     <plurals name="entry_unassigned">
-        <item quantity="one">%d Payoo non attribué</item>
-        <item quantity="many">%d Payoos non attribués</item>
-        <item quantity="other">%d Payoos non attribués</item>
+        <item quantity="one">%1$d Payoo non attribué</item>
+        <item quantity="many">%1$d Payoos non attribués</item>
+        <item quantity="other">%1$d Payoos non attribués</item>
     </plurals>
     <string name="entry_bets_title">Paris</string>
     <string name="entry_bets_hint">Laisser vide si le joueur n\'a pas parié.</string>
@@ -219,14 +219,14 @@
     <string name="stats_distribution">Répartition des points par manche</string>
     <string name="stats_recent_places_hint">De la plus ancienne à la plus récente</string>
     <plurals name="games_count">
-        <item quantity="one">%d partie</item>
-        <item quantity="many">%d parties</item>
-        <item quantity="other">%d parties</item>
+        <item quantity="one">%1$d partie</item>
+        <item quantity="many">%1$d parties</item>
+        <item quantity="other">%1$d parties</item>
     </plurals>
     <plurals name="wins_count">
-        <item quantity="one">%d victoire</item>
-        <item quantity="many">%d victoires</item>
-        <item quantity="other">%d victoires</item>
+        <item quantity="one">%1$d victoire</item>
+        <item quantity="many">%1$d victoires</item>
+        <item quantity="other">%1$d victoires</item>
     </plurals>
     <plurals name="stats_papayoo_sub">
         <item quantity="one">%1$d sur %2$d manche renseignée</item>
@@ -256,24 +256,24 @@
     <string name="backup_import_newer">Cette sauvegarde vient d\'une version plus récente de l\'appli : mettez-la d\'abord à jour</string>
     <string name="backup_import_invalid">Cette sauvegarde est abîmée : rien n\'a été importé</string>
     <plurals name="backup_reminder_days">
-        <item quantity="one">Dernière sauvegarde il y a %d jour</item>
-        <item quantity="many">Dernière sauvegarde il y a %d jours</item>
-        <item quantity="other">Dernière sauvegarde il y a %d jours</item>
+        <item quantity="one">Dernière sauvegarde il y a %1$d jour</item>
+        <item quantity="many">Dernière sauvegarde il y a %1$d jours</item>
+        <item quantity="other">Dernière sauvegarde il y a %1$d jours</item>
     </plurals>
     <plurals name="backup_import_title">
-        <item quantity="one">Importer %d partie</item>
-        <item quantity="many">Importer %d parties</item>
-        <item quantity="other">Importer %d parties</item>
+        <item quantity="one">Importer %1$d partie</item>
+        <item quantity="many">Importer %1$d parties</item>
+        <item quantity="other">Importer %1$d parties</item>
     </plurals>
     <plurals name="backup_imported">
-        <item quantity="one">%d partie importée</item>
-        <item quantity="many">%d parties importées</item>
-        <item quantity="other">%d parties importées</item>
+        <item quantity="one">%1$d partie importée</item>
+        <item quantity="many">%1$d parties importées</item>
+        <item quantity="other">%1$d parties importées</item>
     </plurals>
     <plurals name="backup_skipped">
-        <item quantity="one">%d déjà présente</item>
-        <item quantity="many">%d déjà présentes</item>
-        <item quantity="other">%d déjà présentes</item>
+        <item quantity="one">%1$d déjà présente</item>
+        <item quantity="many">%1$d déjà présentes</item>
+        <item quantity="other">%1$d déjà présentes</item>
     </plurals>
     <string name="decimal_separator">,</string>
     <string-array name="months_short">
