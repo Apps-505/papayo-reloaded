@@ -1,6 +1,8 @@
 package com.leclaude.papayooreloaded.feature.newgame
 
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.Player
+import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
 import com.leclaude.papayooreloaded.domain.rules.DealRules
 
@@ -15,6 +17,7 @@ sealed interface NameError {
  * État de l'écran « Nouvelle partie ».
  *
  * @property seated joueurs placés, dans le sens des aiguilles d'une montre.
+ * @property firstDealer joueur qui distribue la première manche ; à choisir avant de commencer.
  * @property newPlayerDialog vrai quand la fenêtre « Nouveau joueur » est ouverte.
  * @property createdGameId partie créée : l'écran se ferme.
  */
@@ -23,6 +26,8 @@ data class NewGameUiState(
     val seated: List<Player> = emptyList(),
     val target: Int = DEFAULT_TARGET,
     val variantChoice: VariantChoice = VariantChoice.DEFAULT,
+    val firstDealer: PlayerId? = null,
+    val dealerRotation: DealerRotation = DealerRotation.CLOCKWISE,
     val newPlayerDialog: Boolean = false,
     val nameError: NameError? = null,
     val creating: Boolean = false,
@@ -33,7 +38,7 @@ data class NewGameUiState(
 
     val playerCountValid: Boolean get() = DealRules.isValidPlayerCount(seated.size)
 
-    val canStart: Boolean get() = playerCountValid && !creating && createdGameId == null
+    val canStart: Boolean get() = playerCountValid && firstDealer != null && !creating && createdGameId == null
 
     companion object {
         const val DEFAULT_TARGET = 350

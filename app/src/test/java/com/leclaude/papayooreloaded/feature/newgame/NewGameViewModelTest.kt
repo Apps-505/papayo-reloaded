@@ -1,5 +1,6 @@
 package com.leclaude.papayooreloaded.feature.newgame
 
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
@@ -82,17 +83,35 @@ class NewGameViewModelTest {
         viewModel.start()
         assertTrue(games.created.isEmpty())
         viewModel.seat(julie.id)
+        assertFalse(state.canStart)
+        viewModel.setFirstDealer(julie.id)
         assertTrue(state.canStart)
+    }
+
+    @Test
+    fun `the first dealer must be seated and is cleared when removed`() {
+        viewModel.setFirstDealer(paul.id)
+        assertNull(state.firstDealer)
+        viewModel.seat(paul.id)
+        viewModel.setFirstDealer(paul.id)
+        assertEquals(paul.id, state.firstDealer)
+        viewModel.unseat(paul.id)
+        assertNull(state.firstDealer)
     }
 
     @Test
     fun `starting creates the game with seating, target and variant choice`() {
         listOf(julie, camille, paul).forEach { viewModel.seat(it.id) }
+        viewModel.setFirstDealer(camille.id)
+        viewModel.setDealerRotation(DealerRotation.COUNTERCLOCKWISE)
         viewModel.setTarget(500)
         viewModel.setVariantsEnabled(true)
         viewModel.setVariants(Variants(exactScore = true))
         viewModel.start()
-        val (seating, target, choice) = games.created.single()
+        val created = games.created.single()
+        val (seating, target, choice) = created
+        assertEquals(camille.id, created.firstDealer)
+        assertEquals(DealerRotation.COUNTERCLOCKWISE, created.dealerRotation)
         assertEquals(listOf(julie.id, camille.id, paul.id), seating)
         assertEquals(500, target)
         assertEquals(VariantChoice(enabled = true, variants = Variants(exactScore = true)), choice)

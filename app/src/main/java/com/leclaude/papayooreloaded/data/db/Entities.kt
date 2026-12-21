@@ -48,6 +48,12 @@ data class GameEntity(
     @ColumnInfo(name = "finished_manually") val finishedManually: Boolean,
     @ColumnInfo(name = "source_game_id") val sourceGameId: Long?,
     @Embedded(prefix = "variant_") val variants: VariantsColumns,
+    /** Premier donneur ; null (parties de la version 1 du schéma) : le premier joueur placé. */
+    @ColumnInfo(name = "first_dealer_id") val firstDealerId: Long? = null,
+    /** Sens de rotation du donneur (`DealerRotation`) ; null : sens horaire. */
+    @ColumnInfo(name = "dealer_rotation") val dealerRotation: String? = null,
+    /** Couleur du Papayoo saisie au début de la manche en cours. */
+    @ColumnInfo(name = "draft_papayoo_suit") val draftPapayooSuit: String? = null,
 )
 
 /** Place d'un joueur autour de la table : `seat` croît dans le sens des aiguilles d'une montre. */
@@ -148,6 +154,44 @@ data class LastVariantsEntity(
     @PrimaryKey val id: Int = SINGLE_ROW_ID,
     val enabled: Boolean,
     @Embedded(prefix = "variant_") val variants: VariantsColumns,
+) {
+    companion object {
+        const val SINGLE_ROW_ID = 0
+    }
+}
+
+/** Pari annoncé au début de la manche en cours, avant de la jouer. */
+@Entity(
+    tableName = "draft_bets",
+    primaryKeys = ["game_id", "player_id"],
+    foreignKeys = [
+        ForeignKey(
+            entity = GameEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["game_id"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+        ForeignKey(
+            entity = PlayerEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["player_id"],
+            onDelete = ForeignKey.RESTRICT,
+        ),
+    ],
+    indices = [Index("player_id")],
+)
+data class DraftBetEntity(
+    @ColumnInfo(name = "game_id") val gameId: Long,
+    @ColumnInfo(name = "player_id") val playerId: Long,
+    val bet: Int,
+)
+
+/** Une seule ligne (id 0) : réglages de l'application. */
+@Entity(tableName = "app_settings")
+data class AppSettingsEntity(
+    @PrimaryKey val id: Int = SINGLE_ROW_ID,
+    /** Thème choisi (`ThemeMode`) ; null : suivre le téléphone. */
+    @ColumnInfo(name = "theme_mode") val themeMode: String?,
 ) {
     companion object {
         const val SINGLE_ROW_ID = 0

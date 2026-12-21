@@ -1,5 +1,7 @@
 package com.leclaude.papayooreloaded.domain.rules
 
+import com.leclaude.papayooreloaded.domain.model.RoundDraft
+
 /** Fin d'une partie : date (en millisecondes) et arrêt manuel ou cible atteinte. */
 data class FinishState(val at: Long, val manual: Boolean)
 
@@ -7,6 +9,7 @@ data class FinishState(val at: Long, val manual: Boolean)
  * Une partie enregistrée, telle que la couche données la fournit.
  *
  * @property sourceGameId partie d'origine si celle-ci est une copie (partie dupliquée).
+ * @property draft saisie du début de la manche en cours (couleur du Papayoo, paris).
  */
 data class SavedGame(
     val id: Long,
@@ -16,6 +19,7 @@ data class SavedGame(
     val target: Int,
     val finish: FinishState?,
     val sourceGameId: Long? = null,
+    val draft: RoundDraft = RoundDraft.EMPTY,
 ) {
     val progress: GameProgress by lazy { GameEngine.progress(setup, records, target) }
 

@@ -54,6 +54,17 @@
     <string name="new_game_variants_on">On: choose the ones for this game</string>
     <string name="new_game_variants_off">Off: base rules only</string>
     <string name="new_game_start">Start the game</string>
+    <string name="theme_menu">Theme</string>
+    <string name="theme_system">Same as the phone</string>
+    <string name="theme_light">Light</string>
+    <string name="theme_dark">Dark</string>
+    <string name="new_game_dealer_title">Dealing</string>
+    <string name="new_game_dealer_hint">Tap the cards icon of the player who deals first.</string>
+    <string name="new_game_dealer_missing">Choose who deals first</string>
+    <string name="new_game_dealer_first">%1$s deals first</string>
+    <string name="new_game_dealer_button">First dealer: %1$s</string>
+    <string name="rotation_clockwise">Clockwise</string>
+    <string name="rotation_counterclockwise">Counterclockwise</string>
     <plurals name="rounds_count">
         <item quantity="one">%d round</item>
         <item quantity="other">%d rounds</item>

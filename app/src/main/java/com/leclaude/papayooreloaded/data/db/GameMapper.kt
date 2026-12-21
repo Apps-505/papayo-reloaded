@@ -1,6 +1,8 @@
 package com.leclaude.papayooreloaded.data.db
 
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.rules.FinishState
@@ -16,16 +18,30 @@ object GameMapper {
         return SavedGame(
             id = game.id,
             createdAt = game.createdAt,
-            setup = GameSetup(
-                players = details.players.sortedBy { it.seat }.map { PlayerId(it.playerId) },
-                variants = VariantsMapper.toDomain(game.variants),
-            ),
+            setup = setup(details),
             records = details.rounds.sortedBy { it.round.number }.map(::toRecord),
             target = game.target,
             finish = game.finishedAt?.let { FinishState(at = it, manual = game.finishedManually) },
             sourceGameId = game.sourceGameId,
+            draft = RoundDraft(
+                papayooSuit = game.draftPapayooSuit?.let(Suit::valueOf),
+                bets = details.draftBets.associate { PlayerId(it.playerId) to it.bet },
+            ),
         )
     }
+
+    private fun setup(details: GameWithDetails): GameSetup {
+        val players = details.players.sortedBy { it.seat }.map { PlayerId(it.playerId) }
+        return GameSetup(
+            players = players,
+            variants = VariantsMapper.toDomain(details.game.variants),
+            firstDealer = details.game.firstDealerId?.let(::PlayerId) ?: players.first(),
+            dealerRotation = details.game.dealerRotation?.let(DealerRotation::valueOf) ?: DealerRotation.CLOCKWISE,
+        )
+    }
+
+    fun toDraftBets(gameId: Long, draft: RoundDraft): List<DraftBetEntity> =
+        draft.bets.map { (player, bet) -> DraftBetEntity(gameId = gameId, playerId = player.value, bet = bet) }
 
     fun toRecord(round: RoundWithScores): RoundRecord = RoundRecord(
         input = RoundInput(

@@ -1,11 +1,12 @@
 package com.leclaude.papayooreloaded.data.db
 
+import androidx.room.AutoMigration
 import androidx.room.Database
 import androidx.room.RoomDatabase
 
 /**
- * Base de l'application. Toute modification du schéma incrémente [version] et fournit une migration,
- * testée à partir des schémas exportés dans `app/schemas/`.
+ * Base de l'application. Toute modification du schéma incrémente [version] et fournit une migration
+ * (automatique quand Room sait la déduire), testée à partir des schémas exportés dans `app/schemas/`.
  */
 @Database(
     entities = [
@@ -15,9 +16,15 @@ import androidx.room.RoomDatabase
         RoundEntity::class,
         RoundScoreEntity::class,
         LastVariantsEntity::class,
+        DraftBetEntity::class,
+        AppSettingsEntity::class,
     ],
-    version = 1,
+    version = 2,
     exportSchema = true,
+    autoMigrations = [
+        // 2 : premier donneur, sens de rotation, saisie du début de manche, réglages (colonnes et tables ajoutées).
+        AutoMigration(from = 1, to = 2),
+    ],
 )
 abstract class PapayooDatabase : RoomDatabase() {
     abstract fun playerDao(): PlayerDao
@@ -25,6 +32,8 @@ abstract class PapayooDatabase : RoomDatabase() {
     abstract fun gameDao(): GameDao
 
     abstract fun lastVariantsDao(): LastVariantsDao
+
+    abstract fun settingsDao(): SettingsDao
 
     companion object {
         const val NAME = "papayoo.db"

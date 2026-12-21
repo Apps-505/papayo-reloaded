@@ -1,0 +1,60 @@
+package com.leclaude.papayooreloaded.data
+
+import androidx.room.Room
+import androidx.room.testing.MigrationTestHelper
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import com.leclaude.papayooreloaded.data.db.GameMapper
+import com.leclaude.papayooreloaded.data.db.PapayooDatabase
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
+import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.RoundDraft
+import kotlinx.coroutines.test.runTest
+import org.junit.Rule
+import org.junit.Test
+import org.junit.runner.RunWith
+import kotlin.test.assertEquals
+import kotlin.test.assertNotNull
+
+/** Migrations du schéma, vérifiées à partir des schémas exportés dans `app/schemas/`. */
+@RunWith(AndroidJUnit4::class)
+class MigrationTest {
+
+    @get:Rule
+    val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), PapayooDatabase::class.java)
+
+    @Test
+    fun migrate1To2KeepsGamesAndDefaultsTheDealer() = runTest {
+        helper.createDatabase(TEST_DB, 1).apply {
+            execSQL(
+                "INSERT INTO players (id, name, created_at) VALUES (1, 'Camille', 0), (2, 'Paul', 0), (3, 'Julie', 0)",
+            )
+            execSQL(
+                "INSERT INTO games (id, created_at, target, finished_at, finished_manually, source_game_id, " +
+                    "variant_grand_slam, variant_payoo_one_bonus, variant_bet_penalty, variant_bet_penalty_points, " +
+                    "variant_pass_rotation, variant_pass_no_pass_round, variant_exact_score) " +
+                    "VALUES (7, 0, 300, NULL, 0, NULL, 1, 0, NULL, NULL, NULL, 0, 0)",
+            )
+            execSQL("INSERT INTO game_players (game_id, seat, player_id) VALUES (7, 0, 2), (7, 1, 1), (7, 2, 3)")
+            close()
+        }
+
+        helper.runMigrationsAndValidate(TEST_DB, 2, true).close()
+
+        val database = Room.databaseBuilder(
+            InstrumentationRegistry.getInstrumentation().targetContext,
+            PapayooDatabase::class.java,
+            TEST_DB,
+        ).build()
+        val game = GameMapper.toDomain(assertNotNull(database.gameDao().get(7)))
+        assertEquals(PlayerId(2), game.setup.firstDealer)
+        assertEquals(DealerRotation.CLOCKWISE, game.setup.dealerRotation)
+        assertEquals(RoundDraft.EMPTY, game.draft)
+        assertEquals(true, game.setup.variants.grandSlam)
+        database.close()
+    }
+
+    private companion object {
+        const val TEST_DB = "migration-test"
+    }
+}

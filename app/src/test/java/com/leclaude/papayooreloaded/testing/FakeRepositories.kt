@@ -3,8 +3,10 @@ package com.leclaude.papayooreloaded.testing
 import com.leclaude.papayooreloaded.data.repository.GameRepository
 import com.leclaude.papayooreloaded.data.repository.PlayerNameError
 import com.leclaude.papayooreloaded.data.repository.PlayerRepository
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
@@ -40,7 +42,8 @@ class FakeGameRepository(
     initialGames: List<SavedGame> = emptyList(),
 ) : GameRepository {
     val games = MutableStateFlow(initialGames)
-    val created = mutableListOf<Triple<List<PlayerId>, Int, VariantChoice>>()
+    val created = mutableListOf<CreatedGame>()
+    val drafts = mutableMapOf<Long, RoundDraft>()
 
     override fun observeGames(): Flow<List<SavedGame>> = games
 
@@ -48,10 +51,20 @@ class FakeGameRepository(
         list.firstOrNull { it.id == gameId }
     }
 
-    override suspend fun createGame(seating: List<PlayerId>, target: Int, variantChoice: VariantChoice): Long {
-        created += Triple(seating, target, variantChoice)
+    override suspend fun createGame(
+        seating: List<PlayerId>,
+        target: Int,
+        variantChoice: VariantChoice,
+        firstDealer: PlayerId,
+        dealerRotation: DealerRotation,
+    ): Long {
+        created += CreatedGame(seating, target, variantChoice, firstDealer, dealerRotation)
         lastChoice = variantChoice
         return created.size.toLong()
+    }
+
+    override suspend fun saveDraft(gameId: Long, draft: RoundDraft) {
+        drafts[gameId] = draft
     }
 
     override suspend fun lastVariantChoice(): VariantChoice = lastChoice
@@ -70,3 +83,11 @@ class FakeGameRepository(
 
     private fun unsupported(): Nothing = throw UnsupportedOperationException("Non utilisé dans ces tests")
 }
+
+data class CreatedGame(
+    val seating: List<PlayerId>,
+    val target: Int,
+    val variantChoice: VariantChoice,
+    val firstDealer: PlayerId,
+    val dealerRotation: DealerRotation,
+)

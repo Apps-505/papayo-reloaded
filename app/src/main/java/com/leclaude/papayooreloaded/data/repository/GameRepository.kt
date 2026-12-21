@@ -1,6 +1,8 @@
 package com.leclaude.papayooreloaded.data.repository
 
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
@@ -21,12 +23,24 @@ interface GameRepository {
      * Les variantes enregistrées sont celles de [variantChoice] ([VariantChoice.effective]),
      * et ce choix devient le dernier choix proposé.
      */
-    suspend fun createGame(seating: List<PlayerId>, target: Int, variantChoice: VariantChoice): Long
+    suspend fun createGame(
+        seating: List<PlayerId>,
+        target: Int,
+        variantChoice: VariantChoice,
+        firstDealer: PlayerId = seating.first(),
+        dealerRotation: DealerRotation = DealerRotation.CLOCKWISE,
+    ): Long
+
+    /** Enregistre la saisie du début de la manche en cours (couleur du Papayoo, paris). */
+    suspend fun saveDraft(gameId: Long, draft: RoundDraft)
 
     /** Derniers réglages de variantes, pour pré-remplir une nouvelle partie. */
     suspend fun lastVariantChoice(): VariantChoice
 
-    /** Ajoute la manche suivante ; la partie se termine si la cible est atteinte. */
+    /**
+     * Ajoute la manche suivante et efface la saisie du début de manche.
+     * La partie se termine si la cible est atteinte.
+     */
     suspend fun addRound(gameId: Long, input: RoundInput)
 
     /** Corrige la manche [number] (à partir de 1) ; la fin de partie est recalculée. */

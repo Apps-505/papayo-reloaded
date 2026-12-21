@@ -5,6 +5,7 @@ import androidx.lifecycle.viewModelScope
 import com.leclaude.papayooreloaded.data.repository.GameRepository
 import com.leclaude.papayooreloaded.data.repository.PlayerNameError
 import com.leclaude.papayooreloaded.data.repository.PlayerRepository
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.Variants
 import dagger.hilt.android.lifecycle.HiltViewModel
@@ -40,8 +41,18 @@ class NewGameViewModel @Inject constructor(
     }
 
     fun unseat(playerId: PlayerId) = state.update { current ->
-        current.copy(seated = current.seated.filterNot { it.id == playerId })
+        current.copy(
+            seated = current.seated.filterNot { it.id == playerId },
+            firstDealer = current.firstDealer.takeUnless { it == playerId },
+        )
     }
+
+    /** Choisit le joueur qui distribue la première manche (parmi les joueurs placés). */
+    fun setFirstDealer(playerId: PlayerId) = state.update { current ->
+        if (current.seated.any { it.id == playerId }) current.copy(firstDealer = playerId) else current
+    }
+
+    fun setDealerRotation(rotation: DealerRotation) = state.update { it.copy(dealerRotation = rotation) }
 
     /** Déplace [playerId] à la place occupée par [targetId] (glisser-déposer). */
     fun moveSeat(playerId: PlayerId, targetId: PlayerId) = state.update { current ->
@@ -101,11 +112,18 @@ class NewGameViewModel @Inject constructor(
 
     fun start() {
         val current = state.value
-        if (!current.canStart) return
+        val firstDealer = current.firstDealer
+        if (!current.canStart || firstDealer == null) return
         state.update { it.copy(creating = true) }
         viewModelScope.launch {
             val gameId = runCatching {
-                gameRepository.createGame(current.seated.map { it.id }, current.target, current.variantChoice)
+                gameRepository.createGame(
+                    seating = current.seated.map { it.id },
+                    target = current.target,
+                    variantChoice = current.variantChoice,
+                    firstDealer = firstDealer,
+                    dealerRotation = current.dealerRotation,
+                )
             }.getOrNull()
             state.update { it.copy(creating = false, createdGameId = gameId) }
         }

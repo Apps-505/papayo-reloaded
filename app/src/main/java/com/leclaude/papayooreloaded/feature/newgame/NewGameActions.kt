@@ -1,5 +1,6 @@
 package com.leclaude.papayooreloaded.feature.newgame
 
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.Variants
 
@@ -12,6 +13,8 @@ data class NewGameActions(
     val onShiftSeat: (PlayerId, Int) -> Unit = { _, _ -> },
     val onShowNewPlayerDialog: (Boolean) -> Unit = {},
     val onAddNewPlayer: (String) -> Unit = {},
+    val onFirstDealer: (PlayerId) -> Unit = {},
+    val onDealerRotation: (DealerRotation) -> Unit = {},
     val onTarget: (Int) -> Unit = {},
     val onVariantsEnabled: (Boolean) -> Unit = {},
     val onVariants: (Variants) -> Unit = {},

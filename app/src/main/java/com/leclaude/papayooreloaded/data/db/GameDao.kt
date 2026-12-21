@@ -42,6 +42,23 @@ abstract class GameDao {
     @Query("DELETE FROM rounds WHERE id = :roundId")
     abstract suspend fun deleteRound(roundId: Long)
 
+    @Query("UPDATE games SET draft_papayoo_suit = :suit WHERE id = :gameId")
+    abstract suspend fun updateDraftSuit(gameId: Long, suit: String?)
+
+    @Query("DELETE FROM draft_bets WHERE game_id = :gameId")
+    abstract suspend fun deleteDraftBets(gameId: Long)
+
+    @Insert
+    abstract suspend fun insertDraftBets(bets: List<DraftBetEntity>)
+
+    /** Remplace la saisie du début de manche, en une transaction. */
+    @Transaction
+    open suspend fun replaceDraft(gameId: Long, suit: String?, bets: List<DraftBetEntity>) {
+        updateDraftSuit(gameId, suit)
+        deleteDraftBets(gameId)
+        insertDraftBets(bets)
+    }
+
     /** Crée une partie et place ses joueurs, en une transaction. */
     @Transaction
     open suspend fun createGame(game: GameEntity, seating: List<Long>): Long {

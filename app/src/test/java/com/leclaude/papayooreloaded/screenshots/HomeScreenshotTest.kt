@@ -43,17 +43,21 @@ class HomeScreenshotTest : ScreenshotTest() {
     )
 
     @Test
-    fun withCurrentAndRecentGames() = capture("home_games") { HomeScreen(withGames, onNewGame = {}) }
+    fun withCurrentAndRecentGames() = capture("home_games") { HomeScreen(withGames, onNewGame = {}, onThemeMode = {}) }
 
     @Test
     fun withCurrentAndRecentGamesDark() = capture("home_games_dark", darkTheme = true) {
-        HomeScreen(withGames, onNewGame = {})
+        HomeScreen(withGames, onNewGame = {}, onThemeMode = {})
     }
 
     @Test
-    fun firstLaunch() = capture("home_empty") { HomeScreen(HomeUiState(loading = false), onNewGame = {}) }
+    fun firstLaunch() = capture("home_empty") {
+        HomeScreen(HomeUiState(loading = false), onNewGame = {}, onThemeMode = {})
+    }
 
     @Test
     @Config(qualifiers = "+fr")
-    fun withCurrentAndRecentGamesFrench() = capture("home_games_fr") { HomeScreen(withGames, onNewGame = {}) }
+    fun withCurrentAndRecentGamesFrench() = capture("home_games_fr") {
+        HomeScreen(withGames, onNewGame = {}, onThemeMode = {})
+    }
 }

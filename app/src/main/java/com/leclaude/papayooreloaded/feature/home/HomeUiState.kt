@@ -1,5 +1,6 @@
 package com.leclaude.papayooreloaded.feature.home
 
+import com.leclaude.papayooreloaded.data.settings.ThemeMode
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
@@ -7,6 +8,7 @@ import com.leclaude.papayooreloaded.domain.rules.SavedGame
 /** État de l'écran d'accueil. */
 data class HomeUiState(
     val loading: Boolean = true,
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
     val currentGame: CurrentGameUi? = null,
     val recentGames: List<RecentGameUi> = emptyList(),
 )
@@ -32,10 +34,11 @@ data class RecentGameUi(
 object HomeUiMapper {
     const val RECENT_GAMES = 3
 
-    fun map(games: List<SavedGame>, players: List<Player>): HomeUiState {
+    fun map(games: List<SavedGame>, players: List<Player>, themeMode: ThemeMode = ThemeMode.SYSTEM): HomeUiState {
         val names = players.associate { it.id to it.name }
         return HomeUiState(
             loading = false,
+            themeMode = themeMode,
             currentGame = games.firstOrNull { !it.isFinished }?.let { currentGame(it, names) },
             recentGames = games
                 .filter { it.isFinished }

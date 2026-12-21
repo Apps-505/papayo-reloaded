@@ -10,7 +10,9 @@ import com.leclaude.papayooreloaded.data.db.LastVariantsDao
 import com.leclaude.papayooreloaded.data.db.LastVariantsEntity
 import com.leclaude.papayooreloaded.data.db.PapayooDatabase
 import com.leclaude.papayooreloaded.data.db.VariantsMapper
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
 import com.leclaude.papayooreloaded.domain.rules.FinishState
@@ -36,8 +38,14 @@ class DefaultGameRepository @Inject constructor(
     override fun observeGame(gameId: Long): Flow<SavedGame?> =
         gameDao.observe(gameId).map { it?.let(GameMapper::toDomain) }
 
-    override suspend fun createGame(seating: List<PlayerId>, target: Int, variantChoice: VariantChoice): Long {
-        val setup = GameSetup(seating, variantChoice.effective)
+    override suspend fun createGame(
+        seating: List<PlayerId>,
+        target: Int,
+        variantChoice: VariantChoice,
+        firstDealer: PlayerId,
+        dealerRotation: DealerRotation,
+    ): Long {
+        val setup = GameSetup(seating, variantChoice.effective, firstDealer, dealerRotation)
         require(target > 0) { "La cible doit être positive : $target" }
         return database.withTransaction {
             lastVariantsDao.save(
@@ -54,10 +62,19 @@ class DefaultGameRepository @Inject constructor(
                     finishedManually = false,
                     sourceGameId = null,
                     variants = VariantsMapper.toColumns(setup.variants),
+                    firstDealerId = firstDealer.value,
+                    dealerRotation = dealerRotation.name,
                 ),
                 setup.players.map { it.value },
             )
         }
+    }
+
+    override suspend fun saveDraft(gameId: Long, draft: RoundDraft) = database.withTransaction {
+        val (_, game) = load(gameId)
+        require(!game.isFinished) { "La partie $gameId est terminée" }
+        require(game.setup.players.containsAll(draft.bets.keys)) { "Pari d'un joueur absent de la partie" }
+        gameDao.replaceDraft(gameId, draft.papayooSuit?.name, GameMapper.toDraftBets(gameId, draft))
     }
 
     override suspend fun lastVariantChoice(): VariantChoice = lastVariantsDao.get()
@@ -73,7 +90,8 @@ class DefaultGameRepository @Inject constructor(
             GameMapper.toRoundEntity(gameId, game.records.size + 1, record),
             GameMapper.toScoreEntities(input),
         )
-        saveFinish(details.game, game.copy(records = game.records + record))
+        gameDao.replaceDraft(gameId, suit = null, bets = emptyList())
+        saveFinish(details.game.copy(draftPapayooSuit = null), game.copy(records = game.records + record))
     }
 
     override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = database.withTransaction {
@@ -124,6 +142,7 @@ class DefaultGameRepository @Inject constructor(
                 finishedAt = null,
                 finishedManually = false,
                 sourceGameId = gameId,
+                draftPapayooSuit = null,
             ),
             game.setup.players.map { it.value },
         )

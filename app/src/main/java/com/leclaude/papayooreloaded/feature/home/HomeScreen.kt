@@ -1,6 +1,7 @@
 package com.leclaude.papayooreloaded.feature.home
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -17,13 +18,20 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
@@ -38,6 +46,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leclaude.papayooreloaded.R
+import com.leclaude.papayooreloaded.data.settings.ThemeMode
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.components.playerColor
@@ -49,12 +58,17 @@ import java.time.format.DateTimeFormatter
 @Composable
 fun HomeRoute(onNewGame: () -> Unit, modifier: Modifier = Modifier, viewModel: HomeViewModel = hiltViewModel()) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    HomeScreen(state = state, onNewGame = onNewGame, modifier = modifier)
+    HomeScreen(state = state, onNewGame = onNewGame, onThemeMode = viewModel::setThemeMode, modifier = modifier)
 }
 
 /** Accueil : partie en cours, nouvelle partie, dernières parties terminées. */
 @Composable
-fun HomeScreen(state: HomeUiState, onNewGame: () -> Unit, modifier: Modifier = Modifier) {
+fun HomeScreen(
+    state: HomeUiState,
+    onNewGame: () -> Unit,
+    onThemeMode: (ThemeMode) -> Unit,
+    modifier: Modifier = Modifier,
+) {
     Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
         LazyColumn(
             contentPadding = PaddingValues(
@@ -66,11 +80,16 @@ fun HomeScreen(state: HomeUiState, onNewGame: () -> Unit, modifier: Modifier = M
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
             item(key = "title") {
-                Text(
-                    text = stringResource(R.string.app_name),
-                    style = MaterialTheme.typography.headlineLarge,
-                    modifier = Modifier.semantics { heading() },
-                )
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Text(
+                        text = stringResource(R.string.app_name),
+                        style = MaterialTheme.typography.headlineLarge,
+                        modifier = Modifier
+                            .weight(1f)
+                            .semantics { heading() },
+                    )
+                    ThemeMenu(current = state.themeMode, onSelect = onThemeMode)
+                }
             }
             state.currentGame?.let { game ->
                 item(key = "current") { CurrentGameCard(game) }
@@ -100,6 +119,33 @@ fun HomeScreen(state: HomeUiState, onNewGame: () -> Unit, modifier: Modifier = M
                 }
             }
             items(state.recentGames, key = { it.gameId }) { RecentGameRow(it) }
+        }
+    }
+}
+
+/** Choix du thème : comme le téléphone, clair ou sombre. */
+@Composable
+private fun ThemeMenu(current: ThemeMode, onSelect: (ThemeMode) -> Unit) {
+    var expanded by remember { mutableStateOf(false) }
+    Box {
+        IconButton(onClick = { expanded = true }) {
+            Icon(painterResource(R.drawable.ic_theme), contentDescription = stringResource(R.string.theme_menu))
+        }
+        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
+            listOf(
+                ThemeMode.SYSTEM to R.string.theme_system,
+                ThemeMode.LIGHT to R.string.theme_light,
+                ThemeMode.DARK to R.string.theme_dark,
+            ).forEach { (mode, label) ->
+                DropdownMenuItem(
+                    text = { Text(stringResource(label)) },
+                    leadingIcon = { RadioButton(selected = mode == current, onClick = null) },
+                    onClick = {
+                        onSelect(mode)
+                        expanded = false
+                    },
+                )
+            }
         }
     }
 }

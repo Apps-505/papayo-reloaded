@@ -33,6 +33,7 @@ class NewGameScreenshotTest : ScreenshotTest() {
     private val filled = NewGameUiState(
         knownPlayers = players,
         seated = players.take(5),
+        firstDealer = players[2].id,
         target = 350,
         variantChoice = VariantChoice(enabled = true, variants = variants),
     )

@@ -8,10 +8,13 @@ import com.leclaude.papayooreloaded.data.db.GameDao
 import com.leclaude.papayooreloaded.data.db.LastVariantsDao
 import com.leclaude.papayooreloaded.data.db.PapayooDatabase
 import com.leclaude.papayooreloaded.data.db.PlayerDao
+import com.leclaude.papayooreloaded.data.db.SettingsDao
 import com.leclaude.papayooreloaded.data.repository.DefaultGameRepository
 import com.leclaude.papayooreloaded.data.repository.DefaultPlayerRepository
 import com.leclaude.papayooreloaded.data.repository.GameRepository
 import com.leclaude.papayooreloaded.data.repository.PlayerRepository
+import com.leclaude.papayooreloaded.data.settings.DefaultSettingsRepository
+import com.leclaude.papayooreloaded.data.settings.SettingsRepository
 import dagger.Binds
 import dagger.Module
 import dagger.Provides
@@ -37,6 +40,9 @@ object DatabaseModule {
 
     @Provides
     fun provideLastVariantsDao(database: PapayooDatabase): LastVariantsDao = database.lastVariantsDao()
+
+    @Provides
+    fun provideSettingsDao(database: PapayooDatabase): SettingsDao = database.settingsDao()
 }
 
 @Module
@@ -50,6 +56,10 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindGameRepository(repository: DefaultGameRepository): GameRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindSettingsRepository(repository: DefaultSettingsRepository): SettingsRepository
 
     @Binds
     abstract fun bindTimeSource(timeSource: SystemTimeSource): TimeSource

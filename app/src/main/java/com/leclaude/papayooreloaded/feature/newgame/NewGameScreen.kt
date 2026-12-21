@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -35,22 +36,28 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.CustomAccessibilityAction
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.role
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leclaude.papayooreloaded.R
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.Variants
 import com.leclaude.papayooreloaded.domain.rules.DealRules
+import com.leclaude.papayooreloaded.ui.components.ChoiceRow
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import sh.calvin.reorderable.ReorderableItem
+import sh.calvin.reorderable.ReorderableLazyListState
 import sh.calvin.reorderable.rememberReorderableLazyListState
 
 @Composable
@@ -72,6 +79,8 @@ fun NewGameRoute(
             onUnseat = viewModel::unseat,
             onMoveSeat = viewModel::moveSeat,
             onShiftSeat = viewModel::shiftSeat,
+            onFirstDealer = viewModel::setFirstDealer,
+            onDealerRotation = viewModel::setDealerRotation,
             onShowNewPlayerDialog = viewModel::showNewPlayerDialog,
             onAddNewPlayer = viewModel::addNewPlayer,
             onTarget = viewModel::setTarget,
@@ -105,18 +114,15 @@ fun NewGameScreen(state: NewGameUiState, actions: NewGameActions, modifier: Modi
         ) {
             item(key = "header") { Header(onBack = actions.onBack) }
             item(key = "playersTitle") { PlayersIntro() }
-            items(state.seated, key = { it.id.value }) { player ->
-                ReorderableItem(reorderState, key = player.id.value) { isDragging ->
-                    SeatRow(
-                        player = player,
-                        seat = state.seated.indexOf(player),
-                        isDragging = isDragging,
-                        dragHandle = { DragHandle(player.name, Modifier.draggableHandle()) },
-                        actions = actions,
-                    )
-                }
-            }
+            seatItems(state, reorderState, actions)
             item(key = "playersFooter") { PlayersFooter(state, actions) }
+            item(key = "dealing") {
+                DealingSection(
+                    dealerName = state.seated.firstOrNull { it.id == state.firstDealer }?.name,
+                    rotation = state.dealerRotation,
+                    onRotation = actions.onDealerRotation,
+                )
+            }
             item(key = "target") { TargetSection(target = state.target, onTarget = actions.onTarget) }
             item(key = "variants") {
                 VariantsSection(
@@ -153,6 +159,31 @@ private fun StartButton(enabled: Boolean, onClick: () -> Unit) {
     }
 }
 
+/** Joueurs placés, réordonnables par glisser-déposer. */
+private fun LazyListScope.seatItems(
+    state: NewGameUiState,
+    reorderState: ReorderableLazyListState,
+    actions: NewGameActions,
+) {
+    items(state.seated, key = { it.id.value }) { player ->
+        ReorderableItem(reorderState, key = player.id.value) { isDragging ->
+            SeatRow(
+                seat = SeatInfo(
+                    player,
+                    index = state.seated.indexOf(player),
+                    isDealer = player.id == state.firstDealer,
+                ),
+                isDragging = isDragging,
+                actions = actions,
+                dragHandle = { DragHandle(player.name, Modifier.draggableHandle()) },
+            )
+        }
+    }
+}
+
+/** Un joueur placé : sa place (à partir de 0) et s'il distribue la première manche. */
+private data class SeatInfo(val player: Player, val index: Int, val isDealer: Boolean)
+
 @Composable
 private fun Header(onBack: () -> Unit) {
     Row(verticalAlignment = Alignment.CenterVertically) {
@@ -180,13 +211,8 @@ private fun PlayersIntro() {
 }
 
 @Composable
-private fun SeatRow(
-    player: Player,
-    seat: Int,
-    isDragging: Boolean,
-    actions: NewGameActions,
-    dragHandle: @Composable () -> Unit,
-) {
+private fun SeatRow(seat: SeatInfo, isDragging: Boolean, actions: NewGameActions, dragHandle: @Composable () -> Unit) {
+    val player = seat.player
     val moveUp = stringResource(R.string.new_game_move_up)
     val moveDown = stringResource(R.string.new_game_move_down)
     Card(
@@ -211,13 +237,14 @@ private fun SeatRow(
             horizontalArrangement = Arrangement.spacedBy(10.dp),
         ) {
             Text(
-                text = (seat + 1).toString(),
+                text = (seat.index + 1).toString(),
                 style = MaterialTheme.typography.labelLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 modifier = Modifier.width(16.dp),
             )
-            PlayerAvatar(name = player.name, colorIndex = seat)
+            PlayerAvatar(name = player.name, colorIndex = seat.index)
             Text(text = player.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            DealerButton(name = player.name, selected = seat.isDealer, onClick = { actions.onFirstDealer(player.id) })
             IconButton(onClick = { actions.onUnseat(player.id) }) {
                 Icon(
                     painterResource(R.drawable.ic_close),

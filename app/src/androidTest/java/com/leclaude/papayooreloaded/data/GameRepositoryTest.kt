@@ -6,8 +6,10 @@ import com.leclaude.papayooreloaded.data.repository.DefaultGameRepository
 import com.leclaude.papayooreloaded.data.repository.DefaultPlayerRepository
 import com.leclaude.papayooreloaded.domain.model.BetPenalty
 import com.leclaude.papayooreloaded.domain.model.BetVariant
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PassRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
@@ -145,6 +147,33 @@ class GameRepositoryTest {
         assertFalse(resumed.isFinished)
         assertEquals(400, resumed.target)
         assertEquals(150, resumed.records.single().target)
+    }
+
+    @Test
+    fun dealerSettingsAreStored() = runTest {
+        val id = games.createGame(
+            seating,
+            target = 300,
+            variantChoice = VariantChoice.DEFAULT,
+            firstDealer = seating[2],
+            dealerRotation = DealerRotation.COUNTERCLOCKWISE,
+        )
+        val setup = game(id).setup
+        assertEquals(seating[2], setup.firstDealer)
+        assertEquals(DealerRotation.COUNTERCLOCKWISE, setup.dealerRotation)
+        assertEquals(seating[1], setup.dealer(2))
+    }
+
+    @Test
+    fun theRoundDraftIsKeptUntilTheRoundIsAdded() = runTest {
+        val id = games.createGame(seating, 300, VariantChoice(enabled = true, variants = variants))
+        val draft = RoundDraft(papayooSuit = Suit.HEARTS, bets = mapOf(seating[0] to 50))
+        games.saveDraft(id, draft)
+        assertEquals(draft, game(id).draft)
+        games.saveDraft(id, draft.copy(bets = mapOf(seating[1] to 20)))
+        assertEquals(mapOf(seating[1] to 20), game(id).draft.bets)
+        games.addRound(id, round(100, 50, 100))
+        assertEquals(RoundDraft.EMPTY, game(id).draft)
     }
 
     @Test

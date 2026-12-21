@@ -3,6 +3,10 @@ complexity:
   TooManyFunctions:
     # Les implémentations d'interfaces (dépôts) ne comptent que leurs fonctions propres.
     ignoreOverridden: true
+    # Un ViewModel expose une fonction par action de l'écran.
+    thresholdInClasses: 15
+    # Un dépôt expose une fonction par opération sur les données.
+    thresholdInInterfaces: 15
   LongParameterList:
     # Les paramètres avec valeur par défaut (options facultatives) ne comptent pas.
     ignoreDefaultParameters: true

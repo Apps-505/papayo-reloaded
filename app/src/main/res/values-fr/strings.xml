@@ -53,6 +53,17 @@
     <string name="new_game_variants_on">Activées : choisissez celles de cette partie</string>
     <string name="new_game_variants_off">Désactivées : règles de base uniquement</string>
     <string name="new_game_start">Commencer la partie</string>
+    <string name="theme_menu">Thème</string>
+    <string name="theme_system">Comme le téléphone</string>
+    <string name="theme_light">Clair</string>
+    <string name="theme_dark">Sombre</string>
+    <string name="new_game_dealer_title">Distribution</string>
+    <string name="new_game_dealer_hint">Touchez l\'icône cartes du joueur qui distribue en premier.</string>
+    <string name="new_game_dealer_missing">Choisissez qui distribue en premier</string>
+    <string name="new_game_dealer_first">%1$s distribue en premier</string>
+    <string name="new_game_dealer_button">Premier donneur : %1$s</string>
+    <string name="rotation_clockwise">Sens horaire</string>
+    <string name="rotation_counterclockwise">Sens anti-horaire</string>
     <plurals name="rounds_count">
         <item quantity="one">%d manche</item>
         <item quantity="many">%d manches</item>

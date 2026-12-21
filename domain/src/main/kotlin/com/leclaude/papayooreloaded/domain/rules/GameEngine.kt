@@ -1,14 +1,37 @@
 package com.leclaude.papayooreloaded.domain.rules
 
+import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.Variants
 
-/** Joueurs (dans l'ordre autour de la table) et variantes d'une partie. */
-data class GameSetup(val players: List<PlayerId>, val variants: Variants) {
+/**
+ * Joueurs (dans l'ordre autour de la table), variantes et distribution d'une partie.
+ *
+ * @property firstDealer joueur qui distribue la première manche.
+ * @property dealerRotation sens dans lequel la distribution tourne ensuite.
+ */
+data class GameSetup(
+    val players: List<PlayerId>,
+    val variants: Variants,
+    val firstDealer: PlayerId = players.first(),
+    val dealerRotation: DealerRotation = DealerRotation.CLOCKWISE,
+) {
     init {
         require(DealRules.isValidPlayerCount(players.size)) { "Nombre de joueurs invalide : ${players.size}" }
         require(players.distinct().size == players.size) { "Un joueur figure deux fois" }
+        require(firstDealer in players) { "Le premier donneur doit être un joueur de la partie" }
+    }
+
+    /** Joueur qui distribue la manche [roundNumber] (à partir de 1). */
+    fun dealer(roundNumber: Int): PlayerId {
+        require(roundNumber >= 1) { "Les manches sont numérotées à partir de 1 : $roundNumber" }
+        val step = when (dealerRotation) {
+            DealerRotation.CLOCKWISE -> 1
+            DealerRotation.COUNTERCLOCKWISE -> -1
+        }
+        val index = players.indexOf(firstDealer) + step * (roundNumber - 1)
+        return players[index.mod(players.size)]
     }
 }
 
