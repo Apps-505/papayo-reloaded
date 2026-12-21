@@ -1,7 +1,9 @@
 package com.leclaude.papayooreloaded.data
 
-import androidx.room.Room
-import androidx.room.testing.MigrationTestHelper
+import androidx.room3.Room
+import androidx.room3.testing.MigrationTestHelper
+import androidx.sqlite.driver.AndroidSQLiteDriver
+import androidx.sqlite.execSQL
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.leclaude.papayooreloaded.data.db.GameMapper
@@ -20,12 +22,20 @@ import kotlin.test.assertNotNull
 @RunWith(AndroidJUnit4::class)
 class MigrationTest {
 
+    private val instrumentation = InstrumentationRegistry.getInstrumentation()
+    private val file = instrumentation.targetContext.getDatabasePath(TEST_DB)
+
     @get:Rule
-    val helper = MigrationTestHelper(InstrumentationRegistry.getInstrumentation(), PapayooDatabase::class.java)
+    val helper = MigrationTestHelper(
+        instrumentation = instrumentation,
+        file = file,
+        driver = AndroidSQLiteDriver(),
+        databaseClass = PapayooDatabase::class,
+    )
 
     @Test
     fun migrate1To2KeepsGamesAndDefaultsTheDealer() = runTest {
-        helper.createDatabase(TEST_DB, 1).apply {
+        helper.createDatabase(1).apply {
             execSQL(
                 "INSERT INTO players (id, name, created_at) VALUES (1, 'Camille', 0), (2, 'Paul', 0), (3, 'Julie', 0)",
             )
@@ -39,13 +49,11 @@ class MigrationTest {
             close()
         }
 
-        helper.runMigrationsAndValidate(TEST_DB, 2, true).close()
+        helper.runMigrationsAndValidate(2).close()
 
-        val database = Room.databaseBuilder(
-            InstrumentationRegistry.getInstrumentation().targetContext,
-            PapayooDatabase::class.java,
-            TEST_DB,
-        ).build()
+        val database = Room.databaseBuilder<PapayooDatabase>(instrumentation.targetContext, file.absolutePath)
+            .setDriver(AndroidSQLiteDriver())
+            .build()
         val game = GameMapper.toDomain(assertNotNull(database.gameDao().get(7)))
         assertEquals(PlayerId(2), game.setup.firstDealer)
         assertEquals(DealerRotation.CLOCKWISE, game.setup.dealerRotation)
@@ -56,7 +64,7 @@ class MigrationTest {
 
     @Test
     fun migrate2To3KeepsGamesAndSettings() = runTest {
-        helper.createDatabase(TEST_DB, 2).apply {
+        helper.createDatabase(2).apply {
             execSQL(
                 "INSERT INTO players (id, name, created_at) VALUES (1, 'Camille', 0), (2, 'Paul', 0), (3, 'Julie', 0)",
             )
@@ -71,13 +79,11 @@ class MigrationTest {
             close()
         }
 
-        helper.runMigrationsAndValidate(TEST_DB, 3, true).close()
+        helper.runMigrationsAndValidate(3).close()
 
-        val database = Room.databaseBuilder(
-            InstrumentationRegistry.getInstrumentation().targetContext,
-            PapayooDatabase::class.java,
-            TEST_DB,
-        ).build()
+        val database = Room.databaseBuilder<PapayooDatabase>(instrumentation.targetContext, file.absolutePath)
+            .setDriver(AndroidSQLiteDriver())
+            .build()
         val game = GameMapper.toDomain(assertNotNull(database.gameDao().get(7)))
         // Activité inconnue avant la version 3 : la date de création en tient lieu.
         assertEquals(1000L, game.lastActivityAt)

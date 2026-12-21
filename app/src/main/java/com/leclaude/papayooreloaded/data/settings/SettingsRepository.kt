@@ -1,6 +1,6 @@
 package com.leclaude.papayooreloaded.data.settings
 
-import androidx.room.withTransaction
+import androidx.room3.withWriteTransaction
 import com.leclaude.papayooreloaded.data.db.AppSettingsEntity
 import com.leclaude.papayooreloaded.data.db.PapayooDatabase
 import com.leclaude.papayooreloaded.data.db.SettingsDao
@@ -47,7 +47,7 @@ class DefaultSettingsRepository @Inject constructor(
 
     /** Lit, modifie et enregistre la ligne de réglages, sans toucher aux autres colonnes. */
     private suspend fun update(change: (AppSettingsEntity) -> AppSettingsEntity) {
-        database.withTransaction {
+        database.withWriteTransaction {
             settingsDao.save(change(settingsDao.get() ?: AppSettingsEntity(themeMode = null)))
         }
     }

@@ -1,8 +1,8 @@
 package com.leclaude.papayooreloaded.data.db
 
-import androidx.room.AutoMigration
-import androidx.room.Database
-import androidx.room.RoomDatabase
+import androidx.room3.AutoMigration
+import androidx.room3.Database
+import androidx.room3.RoomDatabase
 
 /**
  * Base de l'application. Toute modification du schéma incrémente [version] et fournit une migration

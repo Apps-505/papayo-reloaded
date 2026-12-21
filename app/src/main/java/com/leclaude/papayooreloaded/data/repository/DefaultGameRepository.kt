@@ -1,6 +1,6 @@
 package com.leclaude.papayooreloaded.data.repository
 
-import androidx.room.withTransaction
+import androidx.room3.withWriteTransaction
 import com.leclaude.papayooreloaded.core.TimeSource
 import com.leclaude.papayooreloaded.data.db.GameDao
 import com.leclaude.papayooreloaded.data.db.GameEntity
@@ -47,7 +47,7 @@ class DefaultGameRepository @Inject constructor(
     ): Long {
         val setup = GameSetup(seating, variantChoice.effective, firstDealer, dealerRotation)
         require(target > 0) { "La cible doit être positive : $target" }
-        return database.withTransaction {
+        return database.withWriteTransaction {
             lastVariantsDao.save(
                 LastVariantsEntity(
                     enabled = variantChoice.enabled,
@@ -72,7 +72,7 @@ class DefaultGameRepository @Inject constructor(
         }
     }
 
-    override suspend fun saveDraft(gameId: Long, draft: RoundDraft) = database.withTransaction {
+    override suspend fun saveDraft(gameId: Long, draft: RoundDraft) = database.withWriteTransaction {
         val (_, game) = load(gameId)
         require(!game.isFinished) { "La partie $gameId est terminée" }
         require(game.setup.players.containsAll(draft.bets.keys)) { "Pari d'un joueur absent de la partie" }
@@ -84,7 +84,7 @@ class DefaultGameRepository @Inject constructor(
         ?.let { VariantChoice(enabled = it.enabled, variants = VariantsMapper.toDomain(it.variants)) }
         ?: VariantChoice.DEFAULT
 
-    override suspend fun addRound(gameId: Long, input: RoundInput) = database.withTransaction {
+    override suspend fun addRound(gameId: Long, input: RoundInput) = database.withWriteTransaction {
         val (details, game) = load(gameId)
         require(!game.isFinished) { "La partie $gameId est terminée" }
         val record = RoundRecord(input = input, target = game.target)
@@ -98,7 +98,7 @@ class DefaultGameRepository @Inject constructor(
         gameDao.touch(gameId, timeSource.now())
     }
 
-    override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = database.withTransaction {
+    override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = database.withWriteTransaction {
         val (details, game) = load(gameId)
         val old = requireNotNull(details.rounds.firstOrNull { it.round.number == number }) {
             "La partie $gameId n'a pas de manche $number"
@@ -115,7 +115,7 @@ class DefaultGameRepository @Inject constructor(
         gameDao.touch(gameId, timeSource.now())
     }
 
-    override suspend fun deleteLastRound(gameId: Long) = database.withTransaction {
+    override suspend fun deleteLastRound(gameId: Long) = database.withWriteTransaction {
         val (details, game) = load(gameId)
         val last =
             requireNotNull(details.rounds.maxByOrNull { it.round.number }) { "La partie $gameId n'a aucune manche" }
@@ -124,13 +124,13 @@ class DefaultGameRepository @Inject constructor(
         gameDao.touch(gameId, timeSource.now())
     }
 
-    override suspend fun finishGame(gameId: Long) = database.withTransaction {
+    override suspend fun finishGame(gameId: Long) = database.withWriteTransaction {
         val (details, game) = load(gameId)
         require(!game.isFinished) { "La partie $gameId est déjà terminée" }
         gameDao.updateGame(details.game.copy(finishedAt = timeSource.now(), finishedManually = true))
     }
 
-    override suspend fun resumeGame(gameId: Long, newTarget: Int?) = database.withTransaction {
+    override suspend fun resumeGame(gameId: Long, newTarget: Int?) = database.withWriteTransaction {
         val (details, game) = load(gameId)
         require(game.isFinished) { "La partie $gameId est déjà en cours" }
         val target = GameLifecycle.targetForResume(game.progress, newTarget)
@@ -142,7 +142,7 @@ class DefaultGameRepository @Inject constructor(
         gameDao.touch(gameId, timeSource.now())
     }
 
-    override suspend fun duplicateGame(gameId: Long, newTarget: Int?): Long = database.withTransaction {
+    override suspend fun duplicateGame(gameId: Long, newTarget: Int?): Long = database.withWriteTransaction {
         val (details, game) = load(gameId)
         val target = GameLifecycle.targetForResume(game.progress, newTarget)
         val copyId = gameDao.createGame(
@@ -167,7 +167,7 @@ class DefaultGameRepository @Inject constructor(
         copyId
     }
 
-    override suspend fun deleteGame(gameId: Long) = database.withTransaction {
+    override suspend fun deleteGame(gameId: Long) = database.withWriteTransaction {
         val (details, _) = load(gameId)
         val ownRounds = details.rounds.associate { it.round.number to it.round.inherited }
         gameDao.copiesOf(gameId).forEach { copy ->

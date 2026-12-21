@@ -1,7 +1,8 @@
 package com.leclaude.papayooreloaded.data.di
 
 import android.content.Context
-import androidx.room.Room
+import androidx.room3.Room
+import androidx.sqlite.driver.AndroidSQLiteDriver
 import com.leclaude.papayooreloaded.core.SystemTimeSource
 import com.leclaude.papayooreloaded.core.TimeSource
 import com.leclaude.papayooreloaded.data.backup.BackupFileStore
@@ -34,7 +35,9 @@ object DatabaseModule {
     @Provides
     @Singleton
     fun provideDatabase(@ApplicationContext context: Context): PapayooDatabase =
-        Room.databaseBuilder(context, PapayooDatabase::class.java, PapayooDatabase.NAME).build()
+        Room.databaseBuilder<PapayooDatabase>(context, context.getDatabasePath(PapayooDatabase.NAME).absolutePath)
+            .setDriver(AndroidSQLiteDriver())
+            .build()
 
     @Provides
     fun providePlayerDao(database: PapayooDatabase): PlayerDao = database.playerDao()

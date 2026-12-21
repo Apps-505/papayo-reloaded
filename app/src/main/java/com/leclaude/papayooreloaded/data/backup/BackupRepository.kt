@@ -1,6 +1,6 @@
 package com.leclaude.papayooreloaded.data.backup
 
-import androidx.room.withTransaction
+import androidx.room3.withWriteTransaction
 import com.leclaude.papayooreloaded.core.TimeSource
 import com.leclaude.papayooreloaded.data.db.GameDao
 import com.leclaude.papayooreloaded.data.db.GameEntity
@@ -45,7 +45,7 @@ class DefaultBackupRepository @Inject constructor(
     private val timeSource: TimeSource,
 ) : BackupRepository {
 
-    override suspend fun export(): String = database.withTransaction {
+    override suspend fun export(): String = database.withWriteTransaction {
         val players = playerDao.getAll().map { Player(PlayerId(it.id), it.name) }
         val games = gameDao.getAll().map(GameMapper::toDomain)
         BackupMapper.encode(players, games, timeSource.now())
@@ -53,37 +53,39 @@ class DefaultBackupRepository @Inject constructor(
 
     override suspend fun hasData(): Boolean = playerDao.getAll().isNotEmpty() || gameDao.getAll().isNotEmpty()
 
-    override suspend fun import(content: BackupContent, mode: ImportMode): ImportResult = database.withTransaction {
-        if (mode == ImportMode.REPLACE) {
-            gameDao.deleteAll()
-            playerDao.deleteAll()
-        }
-        val now = timeSource.now()
-        var playersAdded = 0
-        val playerIds = content.players.associate { player ->
-            val existing = playerDao.findByName(player.name)
-            player.id to PlayerId(
-                existing?.id
-                    ?: playerDao.insert(PlayerEntity(name = player.name, createdAt = now)).also { playersAdded++ },
-            )
-        }
-        val existingKeys = gameDao.getAll().associate { details ->
-            GameKey(details.game.createdAt, details.players.sortedBy { it.seat }.map { it.playerId }) to details.game.id
-        }
-        val gameIds = mutableMapOf<Long, Long>()
-        var skipped = 0
-        content.games.sortedBy { it.createdAt }.forEach { game ->
-            val remapped = remap(game, playerIds)
-            val existingId = existingKeys[GameKey(remapped.createdAt, remapped.setup.players.map { it.value })]
-            if (existingId != null) {
-                gameIds[game.id] = existingId
-                skipped++
-            } else {
-                gameIds[game.id] = insert(remapped, sourceGameId = game.sourceGameId?.let(gameIds::get))
+    override suspend fun import(content: BackupContent, mode: ImportMode): ImportResult =
+        database.withWriteTransaction {
+            if (mode == ImportMode.REPLACE) {
+                gameDao.deleteAll()
+                playerDao.deleteAll()
             }
+            val now = timeSource.now()
+            var playersAdded = 0
+            val playerIds = content.players.associate { player ->
+                val existing = playerDao.findByName(player.name)
+                player.id to PlayerId(
+                    existing?.id
+                        ?: playerDao.insert(PlayerEntity(name = player.name, createdAt = now)).also { playersAdded++ },
+                )
+            }
+            val existingKeys = gameDao.getAll().associate { details ->
+                GameKey(details.game.createdAt, details.players.sortedBy { it.seat }.map { it.playerId }) to
+                    details.game.id
+            }
+            val gameIds = mutableMapOf<Long, Long>()
+            var skipped = 0
+            content.games.sortedBy { it.createdAt }.forEach { game ->
+                val remapped = remap(game, playerIds)
+                val existingId = existingKeys[GameKey(remapped.createdAt, remapped.setup.players.map { it.value })]
+                if (existingId != null) {
+                    gameIds[game.id] = existingId
+                    skipped++
+                } else {
+                    gameIds[game.id] = insert(remapped, sourceGameId = game.sourceGameId?.let(gameIds::get))
+                }
+            }
+            ImportResult(gamesAdded = content.games.size - skipped, gamesSkipped = skipped, playersAdded = playersAdded)
         }
-        ImportResult(gamesAdded = content.games.size - skipped, gamesSkipped = skipped, playersAdded = playersAdded)
-    }
 
     private suspend fun insert(game: SavedGame, sourceGameId: Long?): Long {
         val (finishedAt, manual) = GameMapper.toFinishColumns(game.finish)

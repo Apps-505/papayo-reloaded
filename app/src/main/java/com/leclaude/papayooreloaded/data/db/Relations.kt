@@ -1,7 +1,7 @@
 package com.leclaude.papayooreloaded.data.db
 
-import androidx.room.Embedded
-import androidx.room.Relation
+import androidx.room3.Embedded
+import androidx.room3.Relation
 
 data class RoundWithScores(
     @Embedded val round: RoundEntity,
