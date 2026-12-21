@@ -225,7 +225,7 @@
         <item quantity="other">%1$d of %2$d entered rounds</item>
     </plurals>
     <plurals name="stats_recent_places">
-        <item quantity="one">Place in the last game</item>
+        <item quantity="one">Place in the last %1$d game</item>
         <item quantity="other">Place in the last %1$d games</item>
     </plurals>
 </resources>

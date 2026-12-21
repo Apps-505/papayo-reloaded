@@ -234,7 +234,7 @@
         <item quantity="other">%1$d sur %2$d manches renseignées</item>
     </plurals>
     <plurals name="stats_recent_places">
-        <item quantity="one">Place à la dernière partie</item>
+        <item quantity="one">Place aux %1$d dernières parties</item>
         <item quantity="many">Place aux %1$d dernières parties</item>
         <item quantity="other">Place aux %1$d dernières parties</item>
     </plurals>
