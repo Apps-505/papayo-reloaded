@@ -7,6 +7,7 @@ import com.leclaude.papayooreloaded.testing.MainDispatcherRule
 import com.leclaude.papayooreloaded.testing.SampleGames
 import com.leclaude.papayooreloaded.testing.SampleGames.round
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
@@ -67,9 +68,9 @@ class HistoryTest {
     @Test
     fun `target choices start from the current target and skip values under the minimum`() {
         val request = TargetRequest(gameId = 2, action = TargetAction.RESUME, currentTarget = 200, minimumTarget = 211)
-        assertEquals(listOf(false, false, true, true), TargetChoices.of(request).map { it.valid })
+        assertEquals(listOf(false, true, true, true), TargetChoices.of(request).map { it.valid })
         assertEquals(listOf(200, 250, 300, 450), TargetChoices.of(request).map { it.target })
-        assertEquals(300, TargetChoices.default(request))
+        assertEquals(250, TargetChoices.default(request))
         assertEquals(211, TargetChoices.parse("211", request))
         assertNull(TargetChoices.parse("210", request))
         assertNull(TargetChoices.parse("", request))
@@ -79,7 +80,7 @@ class HistoryTest {
     fun `resuming opens a game in progress and reopens a game stopped early`() = runTest {
         val repository = FakeGameRepository(initialGames = games)
         val viewModel = HistoryViewModel(FakePlayerRepository(SampleGames.players), repository)
-        backgroundScope.launch { viewModel.uiState.collect {} }
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
         val cards = viewModel.uiState.value.games
 
         viewModel.resume(cards.first { it.gameId == 3L })
@@ -95,7 +96,7 @@ class HistoryTest {
     fun `resuming a game whose target is reached asks for a new target`() = runTest {
         val repository = FakeGameRepository(initialGames = games)
         val viewModel = HistoryViewModel(FakePlayerRepository(SampleGames.players), repository)
-        backgroundScope.launch { viewModel.uiState.collect {} }
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
         viewModel.resume(viewModel.uiState.value.games.first { it.gameId == 2L })
         val request = assertNotNull(viewModel.uiState.value.targetRequest)
@@ -113,7 +114,7 @@ class HistoryTest {
     fun `duplicating always asks for the target and opens the copy`() = runTest {
         val repository = FakeGameRepository(initialGames = games)
         val viewModel = HistoryViewModel(FakePlayerRepository(SampleGames.players), repository)
-        backgroundScope.launch { viewModel.uiState.collect {} }
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
         viewModel.duplicate(viewModel.uiState.value.games.first { it.gameId == 1L })
         assertEquals(TargetAction.DUPLICATE, viewModel.uiState.value.targetRequest?.action)
@@ -129,7 +130,7 @@ class HistoryTest {
     fun `deleting needs a confirmation`() = runTest {
         val repository = FakeGameRepository(initialGames = games)
         val viewModel = HistoryViewModel(FakePlayerRepository(SampleGames.players), repository)
-        backgroundScope.launch { viewModel.uiState.collect {} }
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { viewModel.uiState.collect {} }
 
         viewModel.askDelete(2L)
         assertEquals(2L, viewModel.uiState.value.deleteRequest)
