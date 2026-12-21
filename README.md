@@ -66,7 +66,7 @@ web/      Version web (WebAssembly) : point d'entrée, base Room dans le navigat
   worker/           Web Worker SQLite (SQLite WASM, stockage OPFS), module npm local
 ```
 
-Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), les règles fonctionnelles dans [docs/REGLES.md](docs/REGLES.md), les décisions dans [docs/adr/](docs/adr/), l'utilisation dans [docs/GUIDE.md](docs/GUIDE.md).
+Les règles de travail des agents (dont : lever les ambiguïtés avant d'implémenter) sont dans [AGENTS.md](AGENTS.md). Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), les règles fonctionnelles dans [docs/REGLES.md](docs/REGLES.md), les décisions dans [docs/adr/](docs/adr/), l'utilisation dans [docs/GUIDE.md](docs/GUIDE.md).
 
 ## Tests
 

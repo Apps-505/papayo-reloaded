@@ -64,7 +64,7 @@ sealed interface EditError {
  * Règles de modification d'une partie commencée (voir docs/REGLES.md).
  *
  * Une modification vaut à partir de la prochaine manche. Si un changement est déjà prévu pour cette manche
- * (modification précédente, ou variantes changées pendant la manche), la nouvelle modification le remplace :
+ * (modification précédente, ou variantes et cible changées pendant la manche), la nouvelle modification le remplace :
  * elle se calcule toujours depuis l'état d'avant ce changement, la « base ».
  */
 object GameEditing {
@@ -122,24 +122,22 @@ object GameEditing {
     }
 
     /**
-     * Vrai si la modification ne touche que les variantes : elle peut alors se faire pendant une manche commencée
-     * sans effacer son début (couleur du Papayoo, paris).
+     * Vrai si la modification garde le début d'une manche commencée : elle ne touche que les variantes et la cible
+     * (ni les joueurs, ni leur ordre, ni le donneur, ni le sens).
      */
-    fun onlyVariants(edit: GameEdit, game: SavedGame): Boolean {
-        val baseGame = base(game)
-        val base = baseGame.progress
+    fun keepsDraft(edit: GameEdit, game: SavedGame): Boolean {
+        val base = base(game).progress
         return edit.players == base.setup.players &&
             edit.nextDealer == base.nextRound.dealer &&
-            edit.dealerRotation == base.setup.dealerRotation &&
-            edit.target == baseGame.target
+            edit.dealerRotation == base.setup.dealerRotation
     }
 
     /**
-     * Début de manche à garder après la modification : intact si seules les variantes changent
+     * Début de manche à garder après la modification : intact si seules les variantes ou la cible changent
      * (sans les paris si ceux-ci sont désactivés), sinon effacé.
      */
     fun draftAfter(edit: GameEdit, game: SavedGame): RoundDraft = when {
-        !onlyVariants(edit, game) -> RoundDraft.EMPTY
+        !keepsDraft(edit, game) -> RoundDraft.EMPTY
         edit.variants.bet == null -> game.draft.copy(bets = emptyMap())
         else -> game.draft
     }

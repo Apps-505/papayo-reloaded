@@ -51,7 +51,7 @@ class EditGameLogicTest {
     }
 
     @Test
-    fun `removing the dealer asks for a new one and a started round is erased unless only variants change`() {
+    fun `removing the dealer asks for a new one and a started round is erased unless only variants or target change`() {
         val started = game.copy(draft = RoundDraft(Suit.SPADES))
         val form = EditGameLogic.initialForm(started)
         val withoutDealer = form.copy(seated = form.seated - form.dealer!!, dealer = null)
@@ -60,6 +60,8 @@ class EditGameLogicTest {
 
         val variants = form.copy(variantChoice = VariantChoice(enabled = false, variants = form.variantChoice.variants))
         assertFalse(EditGameLogic.map(variants, started, players).erasesDraft)
-        assertTrue(EditGameLogic.map(form.copy(target = "500"), started, players).erasesDraft)
+        assertFalse(EditGameLogic.map(form.copy(target = "500"), started, players).erasesDraft)
+        val reordered = form.copy(seated = form.seated.reversed())
+        assertTrue(EditGameLogic.map(reordered, started, players).erasesDraft)
     }
 }

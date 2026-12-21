@@ -87,7 +87,7 @@ Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la part
 
 Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se reprend depuis l'historique). La modification vaut **à partir de la prochaine manche** ; une manche terminée garde toujours ses règles, y compris si on la corrige.
 
-- **Cible** : au-dessus du plus haut score des joueurs présents ensuite (scores d'arrivée compris) ; une cible déjà atteinte est refusée.
+- **Cible** : au-dessus du plus haut score des joueurs présents ensuite (scores d'arrivée compris) ; une cible déjà atteinte est refusée. Elle peut changer pendant une manche commencée sans effacer son début.
 - **Variantes** : peuvent changer même pendant une manche commencée (couleur du Papayoo ou paris saisis) ; elles s'appliquent alors à cette manche. Son début est gardé, sans les paris si ceux-ci sont désactivés.
 - **Joueurs** (de 3 à 8) :
   - **arrivée** : le joueur démarre avec un score d'arrivée, proposé à la moyenne des scores des joueurs présents (arrondie à l'entier le plus proche) et modifiable. Ce score n'est pas une manche : il ne compte pas dans ses statistiques ;
@@ -96,7 +96,7 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
   - **ordre autour de la table** : modifiable ; l'écart et la rotation du donneur suivent le nouvel ordre.
 - **Donneur et sens** : on choisit le donneur de la prochaine manche et le sens de rotation ; les donneurs des manches jouées ne changent pas.
 - **Cycle de l'écart** : il repart du début quand la rotation de l'écart ou le nombre de joueurs change ; sinon il continue.
-- **Manche commencée** : changer autre chose que les variantes efface son début (couleur du Papayoo, paris), après confirmation.
+- **Manche commencée** : changer les joueurs, leur ordre, le donneur ou le sens efface son début (couleur du Papayoo, paris), après confirmation ; changer les variantes ou la cible le garde.
 - **Trace** : une ligne dans le tableau des manches, avant la manche concernée (ex. « Avant la manche 5 : cible 350 → 500 ; Léa arrive (212 pts) »).
 - Deux modifications avant la même manche n'en font qu'une ; revenir aux paramètres d'avant la supprime.
 - Une partie dupliquée garde les changements de l'originale.

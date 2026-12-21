@@ -183,16 +183,18 @@ class GameEditingTest {
     }
 
     @Test
-    fun a_started_round_keeps_its_draft_when_only_variants_change() {
+    fun a_started_round_keeps_its_draft_when_only_variants_or_target_change() {
         val started = game.copy(draft = RoundDraft(Suit.HEARTS, mapOf(CAMILLE to 20)))
         assertEquals(started.draft, GameEditing.draftAfter(edit(variants = bets), started))
         assertEquals(
             RoundDraft(Suit.HEARTS),
             GameEditing.draftAfter(edit(variants = Variants(grandSlam = true)), started),
         )
-        assertEquals(RoundDraft.EMPTY, GameEditing.draftAfter(edit(target = 400), started))
+        // La cible ne touche pas au début de manche.
+        assertEquals(started.draft, GameEditing.draftAfter(edit(target = 400), started))
         assertEquals(RoundDraft.EMPTY, GameEditing.draftAfter(edit(players = FOUR_PLAYERS), started))
-        assertFalse(GameEditing.onlyVariants(edit(dealer = SAM), started))
+        assertFalse(GameEditing.keepsDraft(edit(dealer = SAM), started))
+        assertFalse(GameEditing.keepsDraft(edit(rotation = DealerRotation.COUNTERCLOCKWISE), started))
     }
 
     @Test

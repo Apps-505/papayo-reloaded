@@ -271,7 +271,7 @@
     </string-array>
     <string name="edit_game">Edit the game</string>
     <string name="edit_game_from_round">Applies from round %1$d</string>
-    <string name="edit_game_round_started">Round %1$d has started. Changing only the variants keeps what was entered (Papayoo suit, bets).</string>
+    <string name="edit_game_round_started">Round %1$d has started. Changing only the variants or the target keeps what was entered (Papayoo suit, bets).</string>
     <string name="edit_game_erases_draft">This change erases the start of round %1$d (Papayoo suit, bets).</string>
     <string name="edit_game_players_hint">Clockwise. A player who joins starts with the score below (proposed: the average, %1$d).</string>
     <string name="edit_game_arrival">Starting score</string>

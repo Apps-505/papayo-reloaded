@@ -50,7 +50,7 @@ interface GameRepository {
 
     /**
      * Modifie les paramètres d'une partie en cours à partir de la prochaine manche (voir [GameEditing]) :
-     * joueurs, variantes, donneur, sens, cible. Un début de manche est gardé si seules les variantes changent,
+     * joueurs, variantes, donneur, sens, cible. Un début de manche est gardé si seules les variantes ou la cible changent,
      * effacé sinon.
      */
     suspend fun editGame(gameId: Long, edit: GameEdit)

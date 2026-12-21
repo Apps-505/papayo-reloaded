@@ -10,7 +10,7 @@ Les paramètres d'une partie (joueurs, ordre, variantes, donneur, cible) étaien
 ## Décision
 
 - **Domaine** : une partie garde ses paramètres de création et une liste de `SetupChange`, chacun valable à partir d'une manche (`beforeRound`) : joueurs présents, variantes, donneur de cette manche, sens, scores d'arrivée, cible avant et après. `GameEngine` rejoue les manches en appliquant les changements : chaque manche a ses `RoundRules` (joueurs, variantes, donneur, rang dans le cycle d'écart), utilisées pour la saisie, la correction et la validation.
-- **Modification** (`GameEditing`) : toujours calculée depuis l'état d'avant le changement prévu pour la prochaine manche (« base ») ; elle le remplace, ou le supprime si elle ne change rien. Le début de manche est gardé si seules les variantes changent.
+- **Modification** (`GameEditing`) : toujours calculée depuis l'état d'avant le changement prévu pour la prochaine manche (« base ») ; elle le remplace, ou le supprime si elle ne change rien. Le début de manche est gardé si seules les variantes ou la cible changent.
 - **Base** : version 4, tables `setup_changes` et `setup_change_players` (migration automatique, testée). Les manches ne stockent pas leurs règles : elles se déduisent des changements.
 - **Sauvegarde** : format version 2 (`changes` par partie). Une appli plus ancienne refuse un fichier version 2 au lieu d'ignorer les changements, ce qui fausserait les scores. Les fichiers version 1 restent importables (fichiers de référence v1 et v2, `BackupCompatibilityTest`).
 

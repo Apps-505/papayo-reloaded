@@ -285,7 +285,7 @@
     </string-array>
     <string name="edit_game">Modifier la partie</string>
     <string name="edit_game_from_round">S’applique à partir de la manche %1$d</string>
-    <string name="edit_game_round_started">La manche %1$d est commencée. Ne changer que les variantes garde ce qui a été saisi (couleur du Papayoo, paris).</string>
+    <string name="edit_game_round_started">La manche %1$d est commencée. Ne changer que les variantes ou la cible garde ce qui a été saisi (couleur du Papayoo, paris).</string>
     <string name="edit_game_erases_draft">Ce changement efface le début de la manche %1$d (couleur du Papayoo, paris).</string>
     <string name="edit_game_players_hint">Dans le sens des aiguilles d’une montre. Un joueur qui arrive démarre avec le score indiqué (proposé : la moyenne, %1$d).</string>
     <string name="edit_game_arrival">Score d’arrivée</string>
