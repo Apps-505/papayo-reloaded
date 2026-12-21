@@ -35,6 +35,7 @@ kotlin {
     }
 }
 
+// Ressources dans src/commonMain/composeResources : la classe Res n'est générée que pour ce jeu de sources.
 compose.resources {
     packageOfResClass = "com.leclaude.papayooreloaded.web.resources"
 }

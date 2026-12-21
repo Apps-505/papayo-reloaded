@@ -121,7 +121,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 - Le VFS « opfs » de SQLite exige une page isolée (en-têtes COOP/COEP) : `web/webpack.config.d/` pour le serveur de développement, `web/src/wasmJsMain/resources/_headers` pour Cloudflare Pages.
 - Navigation : `bindToBrowserNavigation()` relie l'historique du navigateur (bouton et geste Retour) ; l'adresse vient des `@SerialName` des destinations (`#partie/12`).
 - Grand écran : contenu limité à 640 dp et centré (aussi sur tablette Android).
-- Polices : le navigateur ne fournit aucune police de secours à Compose ; `web/composeResources/font/symbols.ttf` (sous-ensemble de Noto Sans Math : ♠ ♥ ♦ ♣, flèches, ✓, ⋮, ≤ ≥) est préchargé comme police de secours. Un nouveau symbole dans les textes doit y être ajouté.
+- Polices : le navigateur ne fournit aucune police de secours à Compose ; `web/src/commonMain/composeResources/font/symbols.ttf` (sous-ensemble de Noto Sans Math : ♠ ♥ ♦ ♣, flèches, ✓, ⋮, ≤ ≥) est préchargé comme police de secours. Un nouveau symbole dans les textes doit y être ajouté.
 - Build : `./gradlew :web:wasmJsBrowserDistribution` → `web/build/dist/wasmJs/productionExecutable/` ; essai local : `./gradlew :web:wasmJsBrowserDevelopmentRun`.
 - Dépendances npm figées par `kotlin-js-store/wasm/yarn.lock` (mis à jour par le workflow « Screenshot references », vérifié par la CI).
 
