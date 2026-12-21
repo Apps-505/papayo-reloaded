@@ -47,19 +47,18 @@ En ligne de commande :
 ## Organisation du code
 
 ```
-domain/   Kotlin pur, sans Android : modèles, règles du jeu, statistiques
+domain/   Kotlin Multiplatform (JVM + WebAssembly) : modèles, règles du jeu, statistiques
   model/    Joueur, variantes, saisie d'une manche
   rules/    Distribution, écart, score d'une manche, déroulement d'une partie, classement
   stats/    Résumés statistiques, statistiques d'un joueur
-app/      Application Android (Compose, Material 3, Koin)
-  feature/home/     Accueil : partie en cours, dernières parties
-  feature/newgame/  Nouvelle partie : joueurs, premier donneur, cible, variantes
-  feature/game/     Partie : classement, graphe, manches, fin de partie
-  feature/round/    Début de manche (écart, dé, paris) et saisie de fin de manche
-  ui/               Thème, polices, navigation, composants partagés
-  data/db/          Room : entités, DAO, conversions
+shared/   Kotlin Multiplatform (Android + WebAssembly), Compose Multiplatform, Material 3, Koin
+  feature/          Écrans et ViewModels : accueil, nouvelle partie, partie, manches, historique, joueurs, stats
+  ui/               Thème, polices, navigation, formats de dates et de nombres, composants
+  data/db/          Room 3 : entités, DAO, conversions ; schémas dans shared/schemas/
   data/repository/  Dépôts des joueurs et des parties
-  data/di/          Modules Koin
+  data/backup/      Sauvegarde JSON, rappel
+  composeResources/ Textes (anglais, français), polices, icônes
+app/      Application Android : point d'entrée, base Room (pilote Android), fichiers de sauvegarde, Koin
 ```
 
 Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), les règles fonctionnelles dans [docs/REGLES.md](docs/REGLES.md), les décisions dans [docs/adr/](docs/adr/), l'utilisation dans [docs/GUIDE.md](docs/GUIDE.md).

@@ -5,22 +5,20 @@
 L'application suit l'architecture recommandée par Google (*Guide to app architecture*), comme Click2Play : couche **UI** (Compose + ViewModel), couche **domaine** (modèles et règles), couche **données** (Room). Différence : le domaine est un **module Gradle à part, en Kotlin pur** (voir [ADR 0002](adr/0002-module-domain-kotlin-pur.md)).
 
 ```
- ┌─────────── app ────────────┐
- │ Screen ⇄ ViewModel          │
- │ data/repository  (Koin)     │──► data/db : Room 3
- └──────────────┬─────────────┘
-                │ appelle
-                ▼
- ┌────────── domain ──────────┐
- │ model/  Variants, RoundInput│
- │ rules/  RoundScorer         │
- │         GameEngine, Ranking │
- │         PassPlanner, ...    │
- │ stats/  PlayerStats         │
- └────────────────────────────┘
+ ┌──────────── app (Android) ────────────┐
+ │ MainActivity, Application, Koin :      │
+ │ base Room (pilote Android), fichiers   │
+ └───────────────────┬───────────────────┘
+                     │
+ ┌──────── shared (Android + web) ────────┐   ┌───── domain (JVM + web) ─────┐
+ │ feature/  écrans ⇄ ViewModels          │──►│ model/  Variants, RoundInput │
+ │ ui/       thème, navigation, formats   │   │ rules/  RoundScorer, ...     │
+ │ data/     Room 3, dépôts, sauvegarde   │   │ stats/  PlayerStats          │
+ │ composeResources/ textes, polices      │   └──────────────────────────────┘
+ └────────────────────────────────────────┘
 ```
 
-Règle de dépendance : `app` → `domain`. `domain` ne dépend de rien (ni Android, ni bibliothèque). Les écrans ne connaissent que les interfaces de dépôts (`GameRepository`, `PlayerRepository`, `SettingsRepository`), ce qui permet de les tester avec des doublures.
+Règle de dépendance : `app` → `shared` → `domain`. `domain` ne dépend de rien (ni Android, ni bibliothèque). `shared` est en Kotlin Multiplatform (Android et WebAssembly) : son code commun n'utilise aucune API d'Android ni de Java ; ce qui en dépend est déclaré en `expect` et fourni par plateforme (`androidMain`, `wasmJsMain`) : couleurs dynamiques, sélecteurs de fichiers et partage. Voir [ADR 0011](adr/0011-kotlin-multiplatform.md). Les écrans ne connaissent que les interfaces de dépôts (`GameRepository`, `PlayerRepository`, `SettingsRepository`), ce qui permet de les tester avec des doublures.
 
 ## Le moteur de règles (`domain`)
 
@@ -45,7 +43,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 - **Variantes désactivées** : une partie créée avec l'interrupteur désactivé enregistre `Variants.NONE`. Les dernières variantes utilisées sont mémorisées à part (table `last_variants`), pour les proposer à la partie suivante.
 - **Arrêt anticipé** : une partie peut être déclarée terminée avant la cible ; le classement est celui du moment (`GameForStats.finished`).
 
-## Données (`app/data`)
+## Données (`shared/data`, base créée dans `app`)
 
 ### Base Room 3 (`papayoo.db`, voir [ADR 0011](adr/0011-kotlin-multiplatform.md))
 
@@ -72,7 +70,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | 2 | Premier donneur et sens de rotation, saisie du début de manche (`draft_bets`, `games.draft_papayoo_suit`), réglages (`app_settings`) | Automatique (`AutoMigration`), testée par `MigrationTest` |
 | 3 | Dernière activité d'une partie (`games.last_activity_at`), date du dernier export et report du rappel (`app_settings`) | Automatique, testée par `MigrationTest` |
 
-### Sauvegarde (`data/backup`, voir [ADR 0010](adr/0010-sauvegarde-json.md))
+### Sauvegarde (`shared/data/backup` ; fichiers Android dans `app`, voir [ADR 0010](adr/0010-sauvegarde-json.md))
 
 | Élément | Rôle |
 |---|---|
@@ -93,7 +91,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 - **Schéma Room** : incrémenter `PapayooDatabase.version`, ajouter une migration et son test. Le nouveau schéma exporté (`shared/schemas/`) est committé par le workflow « Screenshot references », qui refuse toute modification d'un schéma déjà publié.
 - **Synchronisation** (plus tard) : nouvelle implémentation des interfaces de dépôts, liée dans `data/di/DataModule.kt`.
 
-## Interface (`app/feature`, `app/ui`)
+## Interface (`shared/feature`, `shared/ui`)
 
 Voir [ADR 0005](adr/0005-interface.md).
 
@@ -108,6 +106,8 @@ Voir [ADR 0005](adr/0005-interface.md).
 | Joueurs | `feature/players/` | Joueurs connus, parties jouées et victoires |
 | Statistiques d'un joueur | `feature/stats/` | Partie en cours ou toutes les parties : indicateurs, répartition, dernières places ; ouverte aussi depuis le classement d'une partie |
 
+- Textes, pluriels, polices et icônes : ressources Compose Multiplatform (`shared/src/commonMain/composeResources/`). Différences avec Android, vérifiées par `StringResourcesTest` : arguments toujours numérotés (`%1$d`), apostrophes typographiques (’) au lieu de `\'`, mêmes clés en anglais et en français.
+- Dates et nombres : `ui/format` (kotlinx-datetime ; noms des mois et des jours et séparateur décimal dans les ressources).
 - Chaque écran : `<Nom>Route` (ViewModel fourni par Koin, navigation) et `<Nom>Screen` sans état, testé par des captures.
 - L'état de l'accueil est calculé par `HomeUiMapper` (fonction pure, testée) à partir des parties et des joueurs.
 - Navigation : `ui/navigation/PapayooNavHost.kt`. Barre du bas (Accueil, Historique, Joueurs) sur ces trois écrans seulement ; parcours d'une partie : Accueil → Nouvelle partie → Partie → Début de manche → Fin de manche → Partie.

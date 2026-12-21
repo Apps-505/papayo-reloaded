@@ -23,4 +23,6 @@ Passer le projet à Kotlin Multiplatform, avec l'interface en Compose Multiplatf
 - Room 3 : nouveau paquet, transactions par `withWriteTransaction`, relations en `parentColumns`/`entityColumns`, tests de migration sur l'API des pilotes. Schéma inchangé : les bases existantes s'ouvrent sans migration.
 - Koin : modules `dataModule` et `viewModelModule`, ViewModels par `koinViewModel()`, `SavedStateHandle` fourni par Koin. Plus de génération de code ni de contournement `kotlin-metadata-jvm`.
 - Les noms des tests du module `domain` n'ont plus d'espaces (interdits sur la cible web).
+- Module `shared` (plugin Android-KMP d'AGP 9) : données, écrans, thème et navigation communs ; l'appli Android ne garde que son point d'entrée, la base (pilote Android) et les fichiers. La CI compile le code commun pour WebAssembly à chaque push.
+- Ressources Compose Multiplatform au lieu des ressources Android : arguments numérotés, pas d'échappement `\'` (vérifié par un test) ; dates avec kotlinx-datetime.
 - Le projet préfère les dépôts déclarés dans `settings.gradle.kts` : Node.js, Yarn et Binaryen y sont déclarés pour la cible web.
