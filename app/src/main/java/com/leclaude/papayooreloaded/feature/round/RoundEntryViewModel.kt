@@ -1,0 +1,153 @@
+package com.leclaude.papayooreloaded.feature.round
+
+import androidx.lifecycle.SavedStateHandle
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.leclaude.papayooreloaded.data.repository.GameRepository
+import com.leclaude.papayooreloaded.data.repository.PlayerRepository
+import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.Suit
+import com.leclaude.papayooreloaded.domain.model.Variants
+import com.leclaude.papayooreloaded.domain.rules.SavedGame
+import com.leclaude.papayooreloaded.feature.game.GameViewModel
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.SharingStarted
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import javax.inject.Inject
+
+/**
+ * Saisie de fin de manche.
+ *
+ * @property roundNumber manche saisie ; [editing] vrai pour corriger une manche déjà enregistrée.
+ * @property saved vrai une fois la manche enregistrée : l'écran se ferme.
+ */
+data class RoundEntryUi(
+    val roundNumber: Int,
+    val editing: Boolean,
+    val seats: List<SeatUi>,
+    val variants: Variants,
+    val papayooSuit: Suit?,
+    val form: RoundEntryForm,
+    val evaluation: RoundEntryEvaluation,
+    val saving: Boolean = false,
+    val saved: Boolean = false,
+)
+
+data class RoundEntryUiState(val loading: Boolean = true, val entry: RoundEntryUi? = null)
+
+@HiltViewModel
+class RoundEntryViewModel @Inject constructor(
+    savedStateHandle: SavedStateHandle,
+    playerRepository: PlayerRepository,
+    private val gameRepository: GameRepository,
+) : ViewModel() {
+
+    private val gameId: Long = requireNotNull(savedStateHandle.get<Long>(GameViewModel.GAME_ID)) { "gameId manquant" }
+
+    /** Manche à corriger ; 0 (ou absent) : nouvelle manche. */
+    private val editNumber: Int = savedStateHandle.get<Int>(ROUND_NUMBER) ?: 0
+
+    private val form = MutableStateFlow<RoundEntryForm?>(null)
+    private val saveState = MutableStateFlow(SaveState())
+
+    val uiState: StateFlow<RoundEntryUiState> =
+        combine(gameRepository.observeGame(gameId), playerRepository.observePlayers(), form, saveState) {
+                game,
+                players,
+                currentForm,
+                save,
+            ->
+            if (game == null || currentForm == null) return@combine RoundEntryUiState(loading = game == null)
+            val names = players.associate { it.id to it.name }
+            val seats = game.setup.players.mapIndexed { index, id -> SeatUi(id, names[id].orEmpty(), index) }
+            val source = sourceRecord(game)
+            val suit = source?.input?.papayooSuit ?: game.draft.papayooSuit
+            val bets = source?.input?.bets ?: game.draft.bets
+            RoundEntryUiState(
+                loading = false,
+                entry = RoundEntryUi(
+                    roundNumber = if (editNumber > 0) editNumber else game.progress.nextRoundNumber,
+                    editing = editNumber > 0,
+                    seats = seats,
+                    variants = game.setup.variants,
+                    papayooSuit = suit,
+                    form = currentForm,
+                    evaluation = RoundEntryLogic.evaluate(
+                        currentForm,
+                        game.setup.players,
+                        game.setup.variants,
+                        suit,
+                        bets,
+                    ),
+                    saving = save.saving,
+                    saved = save.saved,
+                ),
+            )
+        }.stateIn(viewModelScope, SharingStarted.Eagerly, RoundEntryUiState())
+
+    init {
+        viewModelScope.launch {
+            val game = gameRepository.observeGame(gameId).first() ?: return@launch
+            val initial = sourceRecord(game)?.let(RoundEntryForm::from) ?: RoundEntryForm()
+            form.value = initial.copy(detailPlayer = game.setup.players.first())
+        }
+    }
+
+    fun setMode(mode: EntryMode) = updateForm { it.copy(mode = mode) }
+
+    fun setTotal(player: PlayerId, text: String) = updateForm { it.copy(totals = it.totals + (player to text)) }
+
+    /** Désigne qui a ramassé le Papayoo (saisie rapide) ; toucher de nouveau le même joueur l'efface. */
+    fun setPapayooHolder(player: PlayerId) =
+        updateForm { it.copy(papayooHolder = player.takeUnless { p -> p == it.papayooHolder }) }
+
+    fun setPayooOneHolder(player: PlayerId) =
+        updateForm { it.copy(payooOneHolder = player.takeUnless { p -> p == it.payooOneHolder }) }
+
+    fun selectDetailPlayer(player: PlayerId) = updateForm { it.copy(detailPlayer = player) }
+
+    fun togglePayoo(payoo: Int) = updateForm { current ->
+        val player = current.detailPlayer ?: return@updateForm current
+        RoundEntryLogic.togglePayoo(current, player, payoo)
+    }
+
+    /** Attribue le Papayoo au joueur affiché (saisie détaillée), ou le retire s'il l'a déjà. */
+    fun toggleDetailPapayoo() = updateForm { current ->
+        val player = current.detailPlayer ?: return@updateForm current
+        current.copy(detailPapayooHolder = player.takeUnless { it == current.detailPapayooHolder })
+    }
+
+    fun save() {
+        val entry = uiState.value.entry
+        val input = entry?.evaluation?.input?.takeIf { entry.evaluation.score != null }
+        if (input == null || saveState.value.saving || saveState.value.saved) return
+        saveState.value = SaveState(saving = true)
+        viewModelScope.launch {
+            val result = runCatching {
+                if (editNumber > 0) {
+                    gameRepository.replaceRound(gameId, editNumber, input)
+                } else {
+                    gameRepository.addRound(gameId, input)
+                }
+            }
+            saveState.value = SaveState(saving = false, saved = result.isSuccess)
+        }
+    }
+
+    private fun updateForm(change: (RoundEntryForm) -> RoundEntryForm) = form.update { current -> current?.let(change) }
+
+    private fun sourceRecord(game: SavedGame) = if (editNumber > 0) game.records.getOrNull(editNumber - 1) else null
+
+    private data class SaveState(val saving: Boolean = false, val saved: Boolean = false)
+
+    companion object {
+        /** Nom de l'argument de navigation : manche à corriger (0 : nouvelle manche). */
+        const val ROUND_NUMBER = "roundNumber"
+    }
+}

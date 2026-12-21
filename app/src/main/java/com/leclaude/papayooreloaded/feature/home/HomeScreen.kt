@@ -56,9 +56,20 @@ import java.time.ZoneId
 import java.time.format.DateTimeFormatter
 
 @Composable
-fun HomeRoute(onNewGame: () -> Unit, modifier: Modifier = Modifier, viewModel: HomeViewModel = hiltViewModel()) {
+fun HomeRoute(
+    onNewGame: () -> Unit,
+    onOpenGame: (Long) -> Unit,
+    modifier: Modifier = Modifier,
+    viewModel: HomeViewModel = hiltViewModel(),
+) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    HomeScreen(state = state, onNewGame = onNewGame, onThemeMode = viewModel::setThemeMode, modifier = modifier)
+    HomeScreen(
+        state = state,
+        onNewGame = onNewGame,
+        onThemeMode = viewModel::setThemeMode,
+        modifier = modifier,
+        onOpenGame = onOpenGame,
+    )
 }
 
 /** Accueil : partie en cours, nouvelle partie, dernières parties terminées. */
@@ -68,6 +79,7 @@ fun HomeScreen(
     onNewGame: () -> Unit,
     onThemeMode: (ThemeMode) -> Unit,
     modifier: Modifier = Modifier,
+    onOpenGame: (Long) -> Unit = {},
 ) {
     Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
         LazyColumn(
@@ -92,7 +104,7 @@ fun HomeScreen(
                 }
             }
             state.currentGame?.let { game ->
-                item(key = "current") { CurrentGameCard(game) }
+                item(key = "current") { CurrentGameCard(game, onOpen = { onOpenGame(game.gameId) }) }
             }
             item(key = "new") {
                 Button(
@@ -118,7 +130,7 @@ fun HomeScreen(
                     )
                 }
             }
-            items(state.recentGames, key = { it.gameId }) { RecentGameRow(it) }
+            items(state.recentGames, key = { it.gameId }) { RecentGameRow(it, onOpen = { onOpenGame(it.gameId) }) }
         }
     }
 }
@@ -151,7 +163,7 @@ private fun ThemeMenu(current: ThemeMode, onSelect: (ThemeMode) -> Unit) {
 }
 
 @Composable
-private fun CurrentGameCard(game: CurrentGameUi) {
+private fun CurrentGameCard(game: CurrentGameUi, onOpen: () -> Unit) {
     Card(
         shape = RoundedCornerShape(22.dp),
         colors = CardDefaults.cardColors(
@@ -175,6 +187,15 @@ private fun CurrentGameCard(game: CurrentGameUi) {
                 )
             }
             game.ranking.forEach { row -> RankingRow(row) }
+            Button(
+                onClick = onOpen,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .heightIn(min = 48.dp),
+                shape = RoundedCornerShape(14.dp),
+            ) {
+                Text(stringResource(R.string.home_resume), style = MaterialTheme.typography.labelLarge)
+            }
         }
     }
 }
@@ -201,7 +222,7 @@ private fun RankingRow(row: RankingRowUi) {
 }
 
 @Composable
-private fun RecentGameRow(game: RecentGameUi) {
+private fun RecentGameRow(game: RecentGameUi, onOpen: () -> Unit) {
     val locale = LocalConfiguration.current.locales[0]
     val date = DateTimeFormatter.ofPattern("d MMM", locale)
         .format(Instant.ofEpochMilli(game.finishedAt).atZone(ZoneId.systemDefault()))
@@ -211,7 +232,7 @@ private fun RecentGameRow(game: RecentGameUi) {
         if (game.grandSlam) add(stringResource(R.string.variant_grand_slam))
         if (game.finishedEarly) add(stringResource(R.string.home_finished_early))
     }.joinToString(" · ")
-    Card(shape = RoundedCornerShape(14.dp)) {
+    Card(shape = RoundedCornerShape(14.dp), onClick = onOpen) {
         Row(
             modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically,

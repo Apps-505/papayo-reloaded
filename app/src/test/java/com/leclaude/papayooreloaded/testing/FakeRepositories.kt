@@ -9,6 +9,7 @@ import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
+import com.leclaude.papayooreloaded.domain.rules.RoundRecord
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -36,7 +37,7 @@ class FakePlayerRepository(initial: List<Player> = emptyList()) : PlayerReposito
     }
 }
 
-/** Faux dépôt : garde les parties créées ; les opérations sur les manches ne servent pas ici. */
+/** Faux dépôt en mémoire : parties créées, saisie du début de manche, ajout et correction de manches. */
 class FakeGameRepository(
     private var lastChoice: VariantChoice = VariantChoice.DEFAULT,
     initialGames: List<SavedGame> = emptyList(),
@@ -65,13 +66,28 @@ class FakeGameRepository(
 
     override suspend fun saveDraft(gameId: Long, draft: RoundDraft) {
         drafts[gameId] = draft
+        update(gameId) { it.copy(draft = draft) }
     }
 
     override suspend fun lastVariantChoice(): VariantChoice = lastChoice
 
-    override suspend fun addRound(gameId: Long, input: RoundInput) = unsupported()
+    override suspend fun addRound(gameId: Long, input: RoundInput) = update(gameId) { game ->
+        game.copy(records = game.records + RoundRecord(input, game.target), draft = RoundDraft.EMPTY)
+    }
 
-    override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = unsupported()
+    override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = update(gameId) { game ->
+        game.copy(
+            records = game.records.mapIndexed { index, record ->
+                if (index ==
+                    number - 1
+                ) {
+                    record.copy(input = input)
+                } else {
+                    record
+                }
+            },
+        )
+    }
 
     override suspend fun deleteLastRound(gameId: Long) = unsupported()
 
@@ -80,6 +96,10 @@ class FakeGameRepository(
     override suspend fun resumeGame(gameId: Long, newTarget: Int?) = unsupported()
 
     override suspend fun duplicateGame(gameId: Long, newTarget: Int?): Long = unsupported()
+
+    private fun update(gameId: Long, change: (SavedGame) -> SavedGame) {
+        games.value = games.value.map { if (it.id == gameId) change(it) else it }
+    }
 
     private fun unsupported(): Nothing = throw UnsupportedOperationException("Non utilisé dans ces tests")
 }
