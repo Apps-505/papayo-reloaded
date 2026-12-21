@@ -12,6 +12,7 @@ import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import kotlinx.coroutines.test.runTest
+import org.junit.Before
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -24,6 +25,12 @@ class MigrationTest {
 
     private val instrumentation = InstrumentationRegistry.getInstrumentation()
     private val file = instrumentation.targetContext.getDatabasePath(TEST_DB)
+
+    /** Chaque test part d'un fichier absent : le helper refuse de créer une base qui existe déjà. */
+    @Before
+    fun deleteDatabase() {
+        instrumentation.targetContext.deleteDatabase(TEST_DB)
+    }
 
     @get:Rule
     val helper = MigrationTestHelper(
