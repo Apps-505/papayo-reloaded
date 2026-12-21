@@ -5,7 +5,7 @@
 // - la base papayoo.db est créée dans l'espace de fichiers privé du site (OPFS) et survit au rechargement.
 // Capture d'écran : smoke-screenshot.png.
 import { createServer } from 'node:http'
-import { readFile } from 'node:fs/promises'
+import { readdir, readFile } from 'node:fs/promises'
 import { extname, join, normalize } from 'node:path'
 import { chromium } from 'playwright'
 
@@ -39,6 +39,7 @@ const server = createServer(async (req, res) => {
         res.end()
     }
 })
+console.log(`Site : ${(await readdir(root)).join(', ')}`)
 await new Promise((resolve) => server.listen(port, resolve))
 
 const problems = []

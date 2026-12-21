@@ -13,7 +13,11 @@ kotlin {
     wasmJs {
         // Nom des fichiers produits : papayoo.js (chargé par index.html).
         outputModuleName.set("papayoo")
-        browser()
+        browser {
+            commonWebpackConfig {
+                outputFileName = "papayoo.js"
+            }
+        }
         binaries.executable()
     }
 
