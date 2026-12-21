@@ -13,12 +13,13 @@ pluginManagement {
 }
 
 dependencyResolutionManagement {
-    repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    // Les dépôts ajoutés par les plugins (Node.js pour la cible web) sont ignorés au profit de ceux déclarés ici.
+    repositoriesMode.set(RepositoriesMode.PREFER_SETTINGS)
     repositories {
         google()
         mavenCentral()
         // Outils téléchargés par le plugin Kotlin pour la cible WebAssembly (tests et build web).
-        // Déclarés ici car le projet interdit les dépôts ajoutés par les modules.
+        // Déclarés ici : les dépôts ajoutés par les plugins sont ignorés (PREFER_SETTINGS).
         ivy("https://nodejs.org/dist") {
             name = "Node.js"
             patternLayout { artifact("v[revision]/[artifact](-v[revision]-[classifier]).[ext]") }
