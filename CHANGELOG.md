@@ -4,6 +4,10 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
+### Modifié
+
+- Socle multiplateforme (lot 1 de la version web) : règles en Kotlin Multiplatform, testées sur JVM et WebAssembly ; Room 3 ; Koin à la place de Hilt. Aucun changement visible dans l'appli.
+
 ### Ajouté
 
 - Sauvegarde : export JSON dans un dossier ou par partage, import avec fusion ou remplacement, rappel sur l'accueil (30 jours, report d'une semaine) ; menu ⋮ de l'accueil (thème, sauvegarde).

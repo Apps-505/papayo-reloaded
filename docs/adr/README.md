@@ -7,10 +7,11 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0001](0001-android-natif.md) | Android natif, Kotlin et Compose | Acceptée |
 | [0002](0002-module-domain-kotlin-pur.md) | Règles du jeu dans un module Kotlin pur | Acceptée |
 | [0003](0003-regles-du-jeu.md) | Règles du jeu et variantes retenues | Acceptée |
-| [0004](0004-room-2-8.md) | Base de données : Room 2.8 | Acceptée |
+| [0004](0004-room-2-8.md) | Base de données : Room 2.8 | Remplacée par 0011 (Room 3) |
 | [0005](0005-interface.md) | Interface : thème, polices, navigation, tests d'écran | Acceptée |
-| [0006](0006-injection-hilt.md) | Injection de dépendances : Hilt | Acceptée |
+| [0006](0006-injection-hilt.md) | Injection de dépendances : Hilt | Remplacée par 0011 (Koin) |
 | [0007](0007-qualite-et-tests.md) | Qualité du code et stratégie de tests | Acceptée |
 | [0008](0008-dependances-et-publication.md) | Dépendances, versions et publication | Acceptée |
 | [0009](0009-saisie-en-cours-en-base.md) | Début de manche enregistré en base | Acceptée |
 | [0010](0010-sauvegarde-json.md) | Sauvegarde : export et import JSON | Acceptée |
+| [0011](0011-kotlin-multiplatform.md) | Kotlin Multiplatform pour une version web | Acceptée |

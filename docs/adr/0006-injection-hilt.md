@@ -1,7 +1,7 @@
 # 0006 — Injection de dépendances : Hilt
 
 - Date : 2026-12-21
-- Statut : acceptée
+- Statut : remplacée par [0011](0011-kotlin-multiplatform.md) (Koin)
 
 ## Contexte
 

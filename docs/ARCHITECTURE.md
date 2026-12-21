@@ -7,7 +7,7 @@ L'application suit l'architecture recommandée par Google (*Guide to app archite
 ```
  ┌─────────── app ────────────┐
  │ Screen ⇄ ViewModel          │
- │ data/repository  (Hilt)     │──► data/db : Room
+ │ data/repository  (Koin)     │──► data/db : Room 3
  └──────────────┬─────────────┘
                 │ appelle
                 ▼
@@ -47,7 +47,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 
 ## Données (`app/data`)
 
-### Base Room (`papayoo.db`, voir [ADR 0004](adr/0004-room-2-8.md))
+### Base Room 3 (`papayoo.db`, voir [ADR 0011](adr/0011-kotlin-multiplatform.md))
 
 | Table | Rôle | Clés |
 |---|---|---|
@@ -108,7 +108,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 | Joueurs | `feature/players/` | Joueurs connus, parties jouées et victoires |
 | Statistiques d'un joueur | `feature/stats/` | Partie en cours ou toutes les parties : indicateurs, répartition, dernières places ; ouverte aussi depuis le classement d'une partie |
 
-- Chaque écran : `<Nom>Route` (ViewModel Hilt, navigation) et `<Nom>Screen` sans état, testé par des captures.
+- Chaque écran : `<Nom>Route` (ViewModel fourni par Koin, navigation) et `<Nom>Screen` sans état, testé par des captures.
 - L'état de l'accueil est calculé par `HomeUiMapper` (fonction pure, testée) à partir des parties et des joueurs.
 - Navigation : `ui/navigation/PapayooNavHost.kt`. Barre du bas (Accueil, Historique, Joueurs) sur ces trois écrans seulement ; parcours d'une partie : Accueil → Nouvelle partie → Partie → Début de manche → Fin de manche → Partie.
 - La logique de saisie (`RoundEntryLogic`) et les états d'écran (`GameUiMapper`, `RoundStartUiMapper`) sont des fonctions pures, testées sur la JVM.
@@ -118,7 +118,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 | Sujet | Choix | Détail |
 |---|---|---|
 | Langage, build | Kotlin, Gradle (catalogue `libs.versions.toml`), Kotlin intégré à AGP | [ADR 0001](adr/0001-android-natif.md) |
-| Injection | Hilt | [ADR 0006](adr/0006-injection-hilt.md) |
+| Injection | Koin | [ADR 0011](adr/0011-kotlin-multiplatform.md) |
 | Qualité, tests, CI | ktlint, detekt, Kover, lint, Roborazzi, tests instrumentés | [ADR 0007](adr/0007-qualite-et-tests.md) |
 | Dépendances, versions, signature | Dependabot (fusion auto si CI verte), SemVer, Releases | [ADR 0008](adr/0008-dependances-et-publication.md) |
 
@@ -128,7 +128,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 
 | Contournement | Fichier | Raison | À retirer quand |
 |---|---|---|---|
-| `kotlin-metadata-jvm` forcé sur la version de Kotlin | `app/build.gradle.kts` | Hilt ne lit pas les métadonnées des versions de Kotlin plus récentes que la sienne | Hilt embarque une version suffisante |
+| Dépôts Node.js, Yarn, Binaryen déclarés, mode `PREFER_SETTINGS` | `settings.gradle.kts` | Le plugin Kotlin les ajoute dans le projet, ce que le mode strict interdit | Le plugin Kotlin permet de les déclarer autrement |
 | Kotlin de detekt forcé (`detektKotlin`) | `build.gradle.kts` racine | detekt 1.x est compilé avec Kotlin 2.0.21 | passage à detekt 2 |
 | `compileSdk` 37 révision mineure 1 | `app/build.gradle.kts` | exigé par les bibliothèques Compose de décembre 2026 | — (réglage normal) |
 

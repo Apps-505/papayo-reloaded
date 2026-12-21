@@ -51,7 +51,7 @@ domain/   Kotlin pur, sans Android : modèles, règles du jeu, statistiques
   model/    Joueur, variantes, saisie d'une manche
   rules/    Distribution, écart, score d'une manche, déroulement d'une partie, classement
   stats/    Résumés statistiques, statistiques d'un joueur
-app/      Application Android (Compose, Material 3, Hilt)
+app/      Application Android (Compose, Material 3, Koin)
   feature/home/     Accueil : partie en cours, dernières parties
   feature/newgame/  Nouvelle partie : joueurs, premier donneur, cible, variantes
   feature/game/     Partie : classement, graphe, manches, fin de partie
@@ -59,7 +59,7 @@ app/      Application Android (Compose, Material 3, Hilt)
   ui/               Thème, polices, navigation, composants partagés
   data/db/          Room : entités, DAO, conversions
   data/repository/  Dépôts des joueurs et des parties
-  data/di/          Modules Hilt
+  data/di/          Modules Koin
 ```
 
 Le détail des choix techniques est dans [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), les règles fonctionnelles dans [docs/REGLES.md](docs/REGLES.md), les décisions dans [docs/adr/](docs/adr/), l'utilisation dans [docs/GUIDE.md](docs/GUIDE.md).
