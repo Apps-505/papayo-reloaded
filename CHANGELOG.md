@@ -11,6 +11,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 ### Ajouté
 
 - Version web (lot 2) : module `web` (navigateur, WebAssembly) avec la même interface ; base SQLite dans le navigateur (Room 3, Web Worker SQLite WASM, stockage OPFS) ; boutons Précédent/Suivant et adresse (`#partie/12`) reliés à la navigation ; contenu centré et limité en largeur sur grand écran ; police de symboles pour ♠ ♥ ♦ ♣ et les flèches. Build web dans la CI, téléchargeable en artefact. Sauvegarde par fichier sur le web : lot 3.
+- Graphe de progression : échelle sur le plus haut score atteint (+10 %), bouton « Voir la cible » (masqué à partir de 80 % de la cible).
 - Modifier une partie en cours (bouton ✎) : cible, variantes et cible (même pendant une manche commencée, sans effacer son début), joueurs (arrivée avec un score proposé à la moyenne, départ, retour, ordre), donneur et sens ; à partir de la prochaine manche, chaque manche garde ses règles ; trace dans le tableau des manches. Schéma de base version 4 et format de sauvegarde version 2 (les sauvegardes version 1 restent importables).
 - Mise en ligne de la version web sur Cloudflare Pages : production à chaque étiquette de version, version de test à chaque push sur `main`, aperçu par PR.
 - Sauvegardes : les anciennes sauvegardes restent importables après une évolution du format (fichier de référence par version, vérifié par un test).

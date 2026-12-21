@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -16,11 +17,18 @@ import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.leclaude.papayooreloaded.resources.Res
+import com.leclaude.papayooreloaded.resources.game_chart_zoom_scores
+import com.leclaude.papayooreloaded.resources.game_chart_zoom_target
 import com.leclaude.papayooreloaded.resources.game_progression
 import com.leclaude.papayooreloaded.resources.game_round_short
 import com.leclaude.papayooreloaded.resources.game_series_detail
@@ -36,8 +44,26 @@ import org.jetbrains.compose.resources.stringResource
 fun ProgressCard(game: GameUi, selected: Int?, onSelect: (Int?) -> Unit) {
     Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
-            SectionTitle(stringResource(Res.string.game_progression))
-            ScoreChart(series = game.series, target = game.target, selected = selected, onSelect = onSelect)
+            // Zoom arrière jusqu'à la cible : jamais mémorisé, la partie s'ouvre toujours sur les scores.
+            var wantsTarget by rememberSaveable(game.gameId) { mutableStateOf(false) }
+            val highest = ChartScale.highest(game.series)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                SectionTitle(stringResource(Res.string.game_progression), modifier = Modifier.weight(1f))
+                if (ChartScale.zoomAvailable(highest, game.target)) {
+                    val label = when {
+                        wantsTarget -> Res.string.game_chart_zoom_scores
+                        else -> Res.string.game_chart_zoom_target
+                    }
+                    TextButton(onClick = { wantsTarget = !wantsTarget }) { Text(stringResource(label)) }
+                }
+            }
+            ScoreChart(
+                series = game.series,
+                target = game.target,
+                selected = selected,
+                onSelect = onSelect,
+                wantsTarget = wantsTarget,
+            )
             FlowRow(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
                 game.series.forEachIndexed { index, series ->
                     FilterChip(

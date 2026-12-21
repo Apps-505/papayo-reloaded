@@ -101,6 +101,13 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
 - Deux modifications avant la même manche n'en font qu'une ; revenir aux paramètres d'avant la supprime.
 - Une partie dupliquée garde les changements de l'originale.
 
+### Graphe de progression
+
+- Une courbe par joueur : son score avant la première manche, puis après chaque manche. Un joueur qui arrive démarre à son score d'arrivée ; une absence interrompt la courbe.
+- **Échelle par défaut** : le haut du graphe est le plus haut score atteint dans la partie (toutes les courbes, joueurs partis compris), plus 10 %. La cible, hors du cadre, est rappelée en haut (« Cible 500 ↑ »).
+- **Bouton « Voir la cible »** : élargit l'échelle jusqu'à la cible (ligne pointillée) ; « Zoomer sur les scores » revient à la vue par défaut. Ce choix n'est pas mémorisé : la partie s'ouvre toujours sur la vue par défaut.
+- Dès que le plus haut score atteint 80 % de la cible (ou s'il n'y a aucun score positif), le graphe montre directement la cible et le bouton est masqué. Si la cible est dépassée, l'échelle va jusqu'au plus haut score.
+
 ## 6. Statistiques
 
 - Deux portées :

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.leclaude.papayooreloaded.resources.Res
 import com.leclaude.papayooreloaded.resources.game_chart_description
+import com.leclaude.papayooreloaded.resources.game_chart_target_above
 import com.leclaude.papayooreloaded.ui.components.playerColor
 import org.jetbrains.compose.resources.stringResource
 import kotlin.math.ceil
@@ -42,7 +43,7 @@ private class ChartFrame(
     values: IntRange,
 ) {
     private val minValue = values.first
-    private val maxValue = values.last
+    val maxValue = values.last
 
     fun x(round: Int): Float = left + width * round / rounds.coerceAtLeast(1)
 
@@ -64,6 +65,7 @@ fun ScoreChart(
     selected: Int?,
     onSelect: (Int?) -> Unit,
     modifier: Modifier = Modifier,
+    wantsTarget: Boolean = false,
 ) {
     val textMeasurer = rememberTextMeasurer()
     val labelStyle = TextStyle(color = MaterialTheme.colorScheme.onSurfaceVariant, fontSize = 11.sp)
@@ -72,9 +74,11 @@ fun ScoreChart(
     val gridColor = MaterialTheme.colorScheme.outlineVariant
     val description = stringResource(Res.string.game_chart_description)
     val rounds = (series.firstOrNull()?.points?.size ?: 1) - 1
-    val values = series.flatMap { it.points.filterNotNull() } + listOf(0, target)
-    val minValue = values.min()
-    val maxValue = values.max()
+    val highest = ChartScale.highest(series)
+    val showsTarget = ChartScale.showsTarget(highest, target, wantsTarget)
+    val minValue = (series.flatMap { it.points.filterNotNull() } + 0).min()
+    val maxValue = ChartScale.top(highest, target, wantsTarget)
+    val targetLabel = stringResource(Res.string.game_chart_target_above, target)
     Canvas(
         modifier = modifier
             .fillMaxWidth()
@@ -88,7 +92,14 @@ fun ScoreChart(
             },
     ) {
         val frame = frame(size.width, size.height, rounds, minValue, maxValue)
-        drawGrid(frame, target, targetColor, gridColor, textMeasurer, labelStyle)
+        if (showsTarget) {
+            drawGrid(frame, target, targetColor, gridColor, textMeasurer, labelStyle)
+        } else {
+            drawGrid(frame, null, targetColor, gridColor, textMeasurer, labelStyle)
+            // Cible hors du cadre : simple rappel en haut à droite.
+            val label = textMeasurer.measure(targetLabel, labelStyle.copy(color = targetColor))
+            drawText(label, topLeft = Offset(frame.left + frame.width - label.size.width, 0f))
+        }
         series.forEachIndexed { index, line ->
             if (index !=
                 selected
@@ -151,7 +162,7 @@ private fun distance(points: List<Offset?>, tap: Offset): Float =
 @Suppress("LongParameterList")
 private fun DrawScope.drawGrid(
     frame: ChartFrame,
-    target: Int,
+    target: Int?,
     targetColor: Color,
     gridColor: Color,
     textMeasurer: TextMeasurer,
@@ -159,14 +170,17 @@ private fun DrawScope.drawGrid(
 ) {
     val right = frame.left + frame.width
     drawLine(gridColor, Offset(frame.left, frame.y(0)), Offset(right, frame.y(0)), strokeWidth = 1.dp.toPx())
-    drawLine(
-        targetColor,
-        Offset(frame.left, frame.y(target)),
-        Offset(right, frame.y(target)),
-        strokeWidth = 1.5.dp.toPx(),
-        pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())),
-    )
-    listOf(0, target).forEach { value ->
+    if (target != null) {
+        drawLine(
+            targetColor,
+            Offset(frame.left, frame.y(target)),
+            Offset(right, frame.y(target)),
+            strokeWidth = 1.5.dp.toPx(),
+            pathEffect = PathEffect.dashPathEffect(floatArrayOf(6.dp.toPx(), 4.dp.toPx())),
+        )
+    }
+    // Graduations : 0, et la cible ou le haut du cadre.
+    listOf(0, target ?: frame.maxValue).forEach { value ->
         val label = textMeasurer.measure(value.toString(), labelStyle)
         drawText(
             label,

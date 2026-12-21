@@ -308,4 +308,7 @@
     <string name="change_dealer">%1$s distribue</string>
     <string name="game_departed">Partis en cours de partie</string>
     <string name="game_departed_row">%1$s · %2$d pts au départ</string>
+    <string name="game_chart_target_above">Cible %1$d ↑</string>
+    <string name="game_chart_zoom_target">Voir la cible</string>
+    <string name="game_chart_zoom_scores">Zoomer sur les scores</string>
 </resources>
