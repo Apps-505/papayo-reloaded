@@ -10,7 +10,6 @@ import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.model.Variants
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import com.leclaude.papayooreloaded.feature.game.GameViewModel
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -19,7 +18,6 @@ import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
 /**
  * Saisie de fin de manche.
@@ -41,8 +39,7 @@ data class RoundEntryUi(
 
 data class RoundEntryUiState(val loading: Boolean = true, val entry: RoundEntryUi? = null)
 
-@HiltViewModel
-class RoundEntryViewModel @Inject constructor(
+class RoundEntryViewModel(
     savedStateHandle: SavedStateHandle,
     playerRepository: PlayerRepository,
     private val gameRepository: GameRepository,

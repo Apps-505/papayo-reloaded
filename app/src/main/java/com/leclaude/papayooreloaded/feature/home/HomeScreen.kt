@@ -44,7 +44,6 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.core.net.toUri
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leclaude.papayooreloaded.R
 import com.leclaude.papayooreloaded.data.backup.BackupFiles
@@ -53,6 +52,7 @@ import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.components.playerColor
 import com.leclaude.papayooreloaded.ui.theme.ScoreTextStyle
+import org.koin.compose.viewmodel.koinViewModel
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -62,8 +62,8 @@ fun HomeRoute(
     onNewGame: () -> Unit,
     onOpenGame: (Long) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: HomeViewModel = hiltViewModel(),
-    backupViewModel: BackupViewModel = hiltViewModel(),
+    viewModel: HomeViewModel = koinViewModel(),
+    backupViewModel: BackupViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     val backup by backupViewModel.uiState.collectAsStateWithLifecycle()

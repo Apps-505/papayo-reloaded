@@ -10,18 +10,15 @@ import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.rules.PapayooDeck
 import com.leclaude.papayooreloaded.feature.game.GameViewModel
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 import kotlin.random.Random
 
 /** Début de manche : chaque changement est enregistré aussitôt (saisie du début de manche). */
-@HiltViewModel
-class RoundStartViewModel @Inject constructor(
+class RoundStartViewModel(
     savedStateHandle: SavedStateHandle,
     playerRepository: PlayerRepository,
     private val gameRepository: GameRepository,

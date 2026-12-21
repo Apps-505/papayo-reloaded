@@ -3,7 +3,6 @@ package com.leclaude.papayooreloaded.data.backup
 import android.content.Context
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
-import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -11,8 +10,6 @@ import java.io.IOException
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import javax.inject.Inject
-import javax.inject.Singleton
 
 /**
  * Fichiers de sauvegarde : lecture et écriture des documents choisis par l'utilisateur (adresses `content://`
@@ -30,8 +27,7 @@ interface BackupFileStore {
     suspend fun shareable(text: String, name: String): String
 }
 
-@Singleton
-class BackupFiles @Inject constructor(@ApplicationContext private val context: Context) : BackupFileStore {
+class BackupFiles(private val context: Context) : BackupFileStore {
 
     override fun fileName(now: Long): String = "papayoo-reloaded-" +
         DateTimeFormatter.ISO_LOCAL_DATE.format(Instant.ofEpochMilli(now).atZone(ZoneId.systemDefault())) +

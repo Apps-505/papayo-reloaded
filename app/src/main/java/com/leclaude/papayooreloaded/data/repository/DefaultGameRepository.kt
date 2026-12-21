@@ -23,9 +23,8 @@ import com.leclaude.papayooreloaded.domain.rules.RoundScorer
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
-class DefaultGameRepository @Inject constructor(
+class DefaultGameRepository(
     private val database: PapayooDatabase,
     private val gameDao: GameDao,
     private val lastVariantsDao: LastVariantsDao,

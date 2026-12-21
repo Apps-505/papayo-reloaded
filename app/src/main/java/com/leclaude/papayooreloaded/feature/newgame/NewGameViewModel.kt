@@ -8,19 +8,14 @@ import com.leclaude.papayooreloaded.data.repository.PlayerRepository
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.Variants
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class NewGameViewModel @Inject constructor(
-    private val playerRepository: PlayerRepository,
-    private val gameRepository: GameRepository,
-) : ViewModel() {
+class NewGameViewModel(private val playerRepository: PlayerRepository, private val gameRepository: GameRepository) :
+    ViewModel() {
 
     private val state = MutableStateFlow(NewGameUiState())
     val uiState: StateFlow<NewGameUiState> = state.asStateFlow()

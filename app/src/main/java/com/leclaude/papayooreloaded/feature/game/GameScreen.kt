@@ -41,13 +41,13 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leclaude.papayooreloaded.R
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.theme.ScoreTextStyle
+import org.koin.compose.viewmodel.koinViewModel
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
@@ -59,7 +59,7 @@ fun GameRoute(
     onEditRound: (Int) -> Unit,
     modifier: Modifier = Modifier,
     onPlayerStats: (PlayerId, Boolean) -> Unit = { _, _ -> },
-    viewModel: GameViewModel = hiltViewModel(),
+    viewModel: GameViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     GameScreen(

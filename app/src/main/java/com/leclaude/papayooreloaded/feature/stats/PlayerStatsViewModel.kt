@@ -6,16 +6,13 @@ import androidx.lifecycle.viewModelScope
 import com.leclaude.papayooreloaded.data.repository.GameRepository
 import com.leclaude.papayooreloaded.data.repository.PlayerRepository
 import com.leclaude.papayooreloaded.domain.model.PlayerId
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
-import javax.inject.Inject
 
-@HiltViewModel
-class PlayerStatsViewModel @Inject constructor(
+class PlayerStatsViewModel(
     savedStateHandle: SavedStateHandle,
     gameRepository: GameRepository,
     playerRepository: PlayerRepository,

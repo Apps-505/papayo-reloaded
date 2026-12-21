@@ -43,20 +43,20 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leclaude.papayooreloaded.R
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
+import org.koin.compose.viewmodel.koinViewModel
 
 @Composable
 fun RoundStartRoute(
     onBack: () -> Unit,
     onContinue: () -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: RoundStartViewModel = hiltViewModel(),
+    viewModel: RoundStartViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     RoundStartScreen(

@@ -13,7 +13,6 @@ import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
-import javax.inject.Inject
 
 /** Fusionner : ajouter ce qui manque. Remplacer : effacer les données actuelles, puis importer. */
 enum class ImportMode { MERGE, REPLACE }
@@ -38,7 +37,7 @@ interface BackupRepository {
     suspend fun import(content: BackupContent, mode: ImportMode): ImportResult
 }
 
-class DefaultBackupRepository @Inject constructor(
+class DefaultBackupRepository(
     private val database: PapayooDatabase,
     private val playerDao: PlayerDao,
     private val gameDao: GameDao,

@@ -6,7 +6,6 @@ import com.leclaude.papayooreloaded.data.db.PapayooDatabase
 import com.leclaude.papayooreloaded.data.db.SettingsDao
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
 /** Suivi des sauvegardes : date du dernier export, rappel reporté jusqu'à une date. */
 data class BackupSettings(val lastExportAt: Long? = null, val snoozedUntil: Long? = null)
@@ -26,10 +25,8 @@ interface SettingsRepository {
     suspend fun snoozeBackupReminder(until: Long)
 }
 
-class DefaultSettingsRepository @Inject constructor(
-    private val database: PapayooDatabase,
-    private val settingsDao: SettingsDao,
-) : SettingsRepository {
+class DefaultSettingsRepository(private val database: PapayooDatabase, private val settingsDao: SettingsDao) :
+    SettingsRepository {
 
     override fun observeThemeMode(): Flow<ThemeMode> = settingsDao.observe().map { settings ->
         settings?.themeMode?.let { stored -> ThemeMode.entries.firstOrNull { it.name == stored } } ?: ThemeMode.SYSTEM

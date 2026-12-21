@@ -7,12 +7,9 @@ import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
-import javax.inject.Inject
 
-class DefaultPlayerRepository @Inject constructor(
-    private val playerDao: PlayerDao,
-    private val timeSource: TimeSource,
-) : PlayerRepository {
+class DefaultPlayerRepository(private val playerDao: PlayerDao, private val timeSource: TimeSource) :
+    PlayerRepository {
 
     override fun observePlayers(): Flow<List<Player>> = playerDao.observeAll().map { players ->
         players.map { Player(PlayerId(it.id), it.name) }

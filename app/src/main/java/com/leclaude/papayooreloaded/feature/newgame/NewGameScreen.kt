@@ -45,7 +45,6 @@ import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
-import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leclaude.papayooreloaded.R
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
@@ -56,6 +55,7 @@ import com.leclaude.papayooreloaded.domain.rules.DealRules
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
+import org.koin.compose.viewmodel.koinViewModel
 import sh.calvin.reorderable.ReorderableItem
 import sh.calvin.reorderable.ReorderableLazyListState
 import sh.calvin.reorderable.rememberReorderableLazyListState
@@ -65,7 +65,7 @@ fun NewGameRoute(
     onBack: () -> Unit,
     onGameCreated: (Long) -> Unit,
     modifier: Modifier = Modifier,
-    viewModel: NewGameViewModel = hiltViewModel(),
+    viewModel: NewGameViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
     LaunchedEffect(state.createdGameId) {

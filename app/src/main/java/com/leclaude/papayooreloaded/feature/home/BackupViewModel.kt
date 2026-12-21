@@ -14,7 +14,6 @@ import com.leclaude.papayooreloaded.data.backup.ImportMode
 import com.leclaude.papayooreloaded.data.backup.ImportResult
 import com.leclaude.papayooreloaded.data.repository.GameRepository
 import com.leclaude.papayooreloaded.data.settings.SettingsRepository
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -23,7 +22,6 @@ import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import java.io.IOException
-import javax.inject.Inject
 
 /** Message affiché après un export ou un import. */
 sealed interface BackupMessage {
@@ -56,8 +54,7 @@ data class BackupUiState(
     val shareUri: String? = null,
 )
 
-@HiltViewModel
-class BackupViewModel @Inject constructor(
+class BackupViewModel(
     gameRepository: GameRepository,
     private val backupRepository: BackupRepository,
     private val settingsRepository: SettingsRepository,

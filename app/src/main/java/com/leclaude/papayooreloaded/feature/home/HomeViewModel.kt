@@ -6,16 +6,13 @@ import com.leclaude.papayooreloaded.data.repository.GameRepository
 import com.leclaude.papayooreloaded.data.repository.PlayerRepository
 import com.leclaude.papayooreloaded.data.settings.SettingsRepository
 import com.leclaude.papayooreloaded.data.settings.ThemeMode
-import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
-import javax.inject.Inject
 
-@HiltViewModel
-class HomeViewModel @Inject constructor(
+class HomeViewModel(
     gameRepository: GameRepository,
     playerRepository: PlayerRepository,
     private val settingsRepository: SettingsRepository,

@@ -3,7 +3,6 @@ plugins {
     alias(libs.plugins.kotlin.compose)
     alias(libs.plugins.kotlin.serialization)
     alias(libs.plugins.ksp)
-    alias(libs.plugins.hilt)
     alias(libs.plugins.room3)
     alias(libs.plugins.roborazzi)
 }
@@ -105,17 +104,6 @@ roborazzi {
     outputDir.set(file("src/test/snapshots"))
 }
 
-// Hilt lit les métadonnées Kotlin des classes compilées : sa bibliothèque de lecture
-// doit connaître la version de Kotlin du projet.
-val kotlinVersion = libs.versions.kotlin.get()
-configurations.configureEach {
-    resolutionStrategy.eachDependency {
-        if (requested.group == "org.jetbrains.kotlin" && requested.name == "kotlin-metadata-jvm") {
-            useVersion(kotlinVersion)
-        }
-    }
-}
-
 dependencies {
     implementation(project(":domain"))
 
@@ -124,7 +112,6 @@ dependencies {
     implementation(libs.androidx.lifecycle.viewmodel.compose)
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.navigation.compose)
-    implementation(libs.androidx.hilt.lifecycle.viewmodel.compose)
     implementation(libs.kotlinx.serialization.json)
     implementation(libs.reorderable)
 
@@ -140,8 +127,9 @@ dependencies {
     implementation(libs.androidx.sqlite.framework)
     ksp(libs.androidx.room3.compiler)
 
-    implementation(libs.hilt.android)
-    ksp(libs.hilt.compiler)
+    implementation(platform(libs.koin.bom))
+    implementation(libs.koin.android)
+    implementation(libs.koin.compose.viewmodel)
 
     implementation(libs.kotlinx.coroutines.android)
 
