@@ -98,7 +98,7 @@
     <string name="game_finish_confirm_title">Finish the game?</string>
     <string name="game_finish_confirm_text">The game is closed with the current scores.</string>
     <string name="game_undo">Delete the last round</string>
-    <string name="game_undo_confirm_text">Round %1$d will be deleted.</string>
+    <string name="game_undo_confirm_text">This deletes round %1$d.</string>
     <string name="game_finished">Game over</string>
     <string name="game_dealer">Dealer: %1$s</string>
     <string name="game_chart_description">Cumulative scores after each round</string>
@@ -136,8 +136,8 @@
     <string name="entry_error_payoo_one">Choose who took the Payoo 1</string>
     <string name="entry_error_holder">%1$s doesn\'t have enough points for that card</string>
     <string name="entry_error_negative">Points can\'t be negative</string>
-    <string name="entry_bet_won">Bet %1$d won</string>
-    <string name="entry_bet_lost">Bet %1$d missed: +%2$d</string>
+    <string name="entry_bet_won">Bet won (%1$d)</string>
+    <string name="entry_bet_lost">Bet missed (%1$d): +%2$d</string>
     <string name="entry_payoo_one_bonus">Payoo 1: −10</string>
     <string name="entry_grand_slam">Grand Slam!</string>
     <string name="entry_validate">Validate the round</string>
