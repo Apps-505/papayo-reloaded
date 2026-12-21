@@ -13,6 +13,7 @@ import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
+import com.leclaude.papayooreloaded.ui.icons.PlayerIcons
 
 /** Fusionner : ajouter ce qui manque. Remplacer : effacer les données actuelles, puis importer. */
 enum class ImportMode { MERGE, REPLACE }
@@ -45,7 +46,7 @@ class DefaultBackupRepository(
 ) : BackupRepository {
 
     override suspend fun export(): String = database.withWriteTransaction {
-        val players = playerDao.getAll().map { Player(PlayerId(it.id), it.name) }
+        val players = playerDao.getAll().map { Player(PlayerId(it.id), it.name, it.icon) }
         val games = gameDao.getAll().map(GameMapper::toDomain)
         BackupMapper.encode(players, games, timeSource.now())
     }
@@ -61,10 +62,12 @@ class DefaultBackupRepository(
             val now = timeSource.now()
             var playersAdded = 0
             val playerIds = content.players.associate { player ->
+                // Un joueur déjà présent garde son icône ; un nouveau prend celle du fichier, ou une tirée au hasard.
                 val existing = playerDao.findByName(player.name)
                 player.id to PlayerId(
-                    existing?.id
-                        ?: playerDao.insert(PlayerEntity(name = player.name, createdAt = now)).also { playersAdded++ },
+                    existing?.id ?: playerDao.insert(
+                        PlayerEntity(name = player.name, createdAt = now, icon = importedIcon(player.icon)),
+                    ).also { playersAdded++ },
                 )
             }
             val existingKeys = gameDao.getAll().associate { details ->
@@ -85,6 +88,10 @@ class DefaultBackupRepository(
             }
             ImportResult(gamesAdded = content.games.size - skipped, gamesSkipped = skipped, playersAdded = playersAdded)
         }
+
+    /** Icône du fichier si elle existe dans le catalogue, sinon une icône libre tirée au hasard. */
+    private suspend fun importedIcon(icon: String?): String =
+        icon?.takeIf { PlayerIcons.find(it) != null } ?: PlayerIcons.randomId(playerDao.getAll().map { it.icon })
 
     private suspend fun insert(game: SavedGame, sourceGameId: Long?): Long {
         val (finishedAt, manual) = GameMapper.toFinishColumns(game.finish)

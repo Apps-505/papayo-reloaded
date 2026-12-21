@@ -96,9 +96,9 @@ class EditGameViewModel(
     fun showNewPlayerDialog(show: Boolean) = screen.update { it.copy(newPlayerDialog = show, nameError = null) }
 
     /** Crée le joueur et le fait arriver dans la partie ; en cas d'erreur, la fenêtre reste ouverte. */
-    fun addNewPlayer(name: String) {
+    fun addNewPlayer(name: String, icon: String? = null) {
         viewModelScope.launch {
-            playerRepository.addPlayer(name)
+            playerRepository.addPlayer(name, icon)
                 .onSuccess { player ->
                     seat(player.id)
                     screen.update { it.copy(newPlayerDialog = false, nameError = null) }

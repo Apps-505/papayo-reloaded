@@ -18,6 +18,6 @@ data class EditGameActions(
     val onVariantsEnabled: (Boolean) -> Unit = {},
     val onVariants: (Variants) -> Unit = {},
     val onShowNewPlayerDialog: (Boolean) -> Unit = {},
-    val onAddNewPlayer: (String) -> Unit = {},
+    val onAddNewPlayer: (name: String, icon: String) -> Unit = { _, _ -> },
     val onSave: () -> Unit = {},
 )

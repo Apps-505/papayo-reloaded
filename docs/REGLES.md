@@ -21,6 +21,16 @@ Le code qui applique ces règles est dans le module `domain` (`rules/`), couvert
 - La distribution tourne ensuite dans le sens horaire (par défaut) ou anti-horaire, au choix à la création.
 - Sans la variante « Écart tournant », l'écart se donne au voisin de gauche.
 
+### Icônes des joueurs
+
+- Chaque joueur a une icône, affichée dans sa pastille de couleur (à la place de l'initiale) partout dans l'appli.
+- Icônes : Fluent Emoji de Microsoft, style **Flat** ; tous les **animaux**, toutes les **plantes** et tous les **objets** (catégories Unicode).
+- **Création d'un joueur** : une icône est tirée au hasard parmi celles qu'aucun joueur n'a ; si toutes sont prises, parmi toutes. Elle est montrée dans la fenêtre « Nouveau joueur » et peut être changée avant de valider.
+- **Joueurs créés avant les icônes** : une icône leur est tirée au hasard (mêmes règles) au premier démarrage de la nouvelle version.
+- **Changer d'icône** : en touchant l'icône du joueur dans l'onglet Joueurs, dans ses statistiques ou dans la fenêtre « Nouveau joueur ». Le choix manuel peut reprendre une icône déjà prise.
+- **Sélecteur** : onglets Animaux, Plantes, Objets ; une recherche par nom ou mot-clé (français ou anglais, sans tenir compte des majuscules ni des accents) porte sur toutes les catégories.
+- **Import d'une sauvegarde** : un joueur déjà présent (même nom) garde son icône ; un joueur créé par l'import prend celle du fichier, ou une icône tirée au hasard si le fichier n'en a pas (ancienne sauvegarde) ou si elle est inconnue.
+
 ## 2. Points d'une manche
 
 - Les Payoos (1 à 20) valent leur nombre de points ; le Papayoo (7 de la couleur tirée au dé) vaut 40.

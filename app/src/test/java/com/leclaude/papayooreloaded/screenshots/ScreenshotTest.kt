@@ -3,9 +3,13 @@ package com.leclaude.papayooreloaded.screenshots
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.github.takahirom.roborazzi.captureScreenRoboImage
+import com.leclaude.papayooreloaded.testing.SampleGames
+import com.leclaude.papayooreloaded.ui.icons.LocalPlayerIcons
 import com.leclaude.papayooreloaded.ui.theme.PapayooTheme
 import org.junit.Rule
 import org.robolectric.annotation.GraphicsMode
@@ -20,12 +24,21 @@ abstract class ScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    protected fun capture(name: String, darkTheme: Boolean = false, content: @Composable () -> Unit) {
+    /** [screen] : capture tout l'écran, fenêtres de dialogue comprises (sinon, le seul contenu de la page). */
+    protected fun capture(
+        name: String,
+        darkTheme: Boolean = false,
+        screen: Boolean = false,
+        content: @Composable () -> Unit,
+    ) {
         composeRule.setContent {
             PapayooTheme(darkTheme = darkTheme, dynamicColor = false) {
-                Surface(color = MaterialTheme.colorScheme.background, content = content)
+                CompositionLocalProvider(LocalPlayerIcons provides SampleGames.icons) {
+                    Surface(color = MaterialTheme.colorScheme.background, content = content)
+                }
             }
         }
-        composeRule.onRoot().captureRoboImage("src/test/snapshots/$name.png")
+        val path = "src/test/snapshots/$name.png"
+        if (screen) captureScreenRoboImage(path) else composeRule.onRoot().captureRoboImage(path)
     }
 }

@@ -2,10 +2,12 @@ package com.leclaude.papayooreloaded
 
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.navigation.NavController
 import com.leclaude.papayooreloaded.data.settings.ThemeMode
+import com.leclaude.papayooreloaded.ui.icons.LocalPlayerIcons
 import com.leclaude.papayooreloaded.ui.navigation.PapayooNavHost
 import com.leclaude.papayooreloaded.ui.theme.PapayooTheme
 import org.koin.compose.viewmodel.koinViewModel
@@ -23,7 +25,10 @@ fun App(onNavHostReady: suspend (NavController) -> Unit = {}) {
         ThemeMode.LIGHT -> false
         ThemeMode.DARK -> true
     }
+    val playerIcons by viewModel.playerIcons.collectAsStateWithLifecycle()
     PapayooTheme(darkTheme = darkTheme) {
-        PapayooNavHost(onNavHostReady = onNavHostReady)
+        CompositionLocalProvider(LocalPlayerIcons provides playerIcons) {
+            PapayooNavHost(onNavHostReady = onNavHostReady)
+        }
     }
 }

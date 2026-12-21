@@ -16,3 +16,4 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0010](0010-sauvegarde-json.md) | Sauvegarde : export et import JSON | Acceptée |
 | [0011](0011-kotlin-multiplatform.md) | Kotlin Multiplatform pour une version web | Acceptée |
 | [0012](0012-modifier-une-partie.md) | Modifier les paramètres d'une partie en cours | Acceptée |
+| [0013](0013-icones-des-joueurs.md) | Icônes des joueurs | Acceptée |

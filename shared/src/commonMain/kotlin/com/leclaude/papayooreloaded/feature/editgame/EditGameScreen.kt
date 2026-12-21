@@ -73,7 +73,7 @@ fun EditGameRoute(onBack: () -> Unit, modifier: Modifier = Modifier, viewModel: 
             onVariantsEnabled = viewModel::setVariantsEnabled,
             onVariants = viewModel::setVariants,
             onShowNewPlayerDialog = viewModel::showNewPlayerDialog,
-            onAddNewPlayer = viewModel::addNewPlayer,
+            onAddNewPlayer = { name, icon -> viewModel.addNewPlayer(name, icon) },
             onSave = viewModel::save,
         ),
         modifier = modifier,

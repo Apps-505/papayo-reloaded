@@ -63,7 +63,7 @@ object BackupMapper {
 
     fun toFile(players: List<Player>, games: List<SavedGame>, exportedAt: Long) = BackupFile(
         exportedAt = exportedAt,
-        players = players.map { BackupPlayer(it.id.value, it.name) },
+        players = players.map { BackupPlayer(it.id.value, it.name, it.icon) },
         games = games.map(::toBackupGame),
     )
 
@@ -142,7 +142,7 @@ object BackupMapper {
         require(file.games.map { it.id }.toSet().size == file.games.size) { "Identifiants de parties en double" }
         val known = file.players.map { it.id }.toSet()
         return BackupContent(
-            players = file.players.map { Player(PlayerId(it.id), it.name.trim()) },
+            players = file.players.map { Player(PlayerId(it.id), it.name.trim(), it.icon) },
             games = file.games.map { toGame(it, known) },
         )
     }

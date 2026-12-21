@@ -59,7 +59,7 @@ class BackupCompatibilityTest {
     }
 
     @Test
-    fun version2AddsChangesDuringTheGame() {
+    fun version2AddsChangesDuringTheGameAndPlayerIcons() {
         val copy = BackupMapper.decode(reference(2)).games.single { it.id == 2L }
         val change = copy.changes.single()
         assertEquals(2, change.beforeRound)
@@ -68,6 +68,14 @@ class BackupCompatibilityTest {
         assertEquals(400 to 500, change.previousTarget to change.target)
         assertEquals(100, copy.progress.totals.getValue(PlayerId(4)))
         assertEquals(PlayerId(2), copy.progress.nextRound.dealer)
+        assertEquals(
+            listOf("fox", "octopus", "sunflower", "trumpet"),
+            BackupMapper.decode(reference(2)).players.map {
+                it.icon
+            },
+        )
+        // Fichier d'avant les icônes : pas d'icône (une est tirée à l'import).
+        assertTrue(BackupMapper.decode(reference(1)).players.all { it.icon == null })
     }
 
     @Test

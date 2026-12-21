@@ -2,7 +2,7 @@
 
 Application Android pour **compter les points au Papayoo**, avec les variantes de la maison, des graphes de progression, des statistiques par joueur et l'historique des parties.
 
-> État actuel : toutes les fonctionnalités ci-dessous sont en place, sur Android et en version web (https://main.papayoo-reloaded.pages.dev, version de test). En cours : sauvegarde, hors ligne et installation de la version web (lot 3), puis icônes de joueurs.
+> État actuel : toutes les fonctionnalités ci-dessous sont en place, sur Android et en version web (https://main.papayoo-reloaded.pages.dev, version de test). En cours : sauvegarde, hors ligne et installation de la version web (lot 3), puis l’installation de la version web.
 
 ## Fonctionnalités
 
@@ -14,6 +14,7 @@ Application Android pour **compter les points au Papayoo**, avec les variantes d
 - Historique : recherche, filtre, reprendre une partie (même terminée, en relevant la cible), la dupliquer ou la supprimer.
 - Sauvegarde : export et import JSON (anciennes sauvegardes toujours importables), rappel.
 - Statistiques par joueur, sur la partie en cours ou sur toutes les parties.
+- Icônes des joueurs (animaux, plantes, objets), tirées au hasard et modifiables.
 - Plus tard : saisie par photo des plis (V2), synchronisation entre téléphones.
 
 ## Prérequis
@@ -98,7 +99,7 @@ Après une modification volontaire de l'interface, mettre à jour les référenc
 
 ## Licences
 
-Polices Space Grotesk et Inter, et police de symboles Noto Sans Math (version web, sous-ensemble) : SIL Open Font License 1.1 (`docs/licenses/`). Worker SQLite de la version web (`web/worker/worker.js`) : exemple d’AndroidX, Apache 2.0.
+Polices Space Grotesk et Inter, et police de symboles Noto Sans Math (version web, sous-ensemble) : SIL Open Font License 1.1 (`docs/licenses/`). Worker SQLite de la version web (`web/worker/worker.js`) : exemple d’AndroidX, Apache 2.0. Icônes des joueurs : Fluent Emoji (Microsoft), MIT ; noms des icônes : emojibase-data, MIT.
 
 ## Signature
 

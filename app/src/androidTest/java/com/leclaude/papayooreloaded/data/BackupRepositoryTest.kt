@@ -76,6 +76,28 @@ class BackupRepositoryTest {
     }
 
     @Test
+    fun importKeepsTheIconOfAnExistingPlayerAndTakesTheFileIconForANewOne() = runTest {
+        seed(source, listOf("Camille", "Paul", "Julie"))
+        val (sourcePlayers) = repositories(source)
+        val byName = sourcePlayers.observePlayers().first().associateBy { it.name }
+        sourcePlayers.setIcon(byName.getValue("Camille").id, "fox")
+        sourcePlayers.setIcon(byName.getValue("Paul").id, "octopus")
+        val text = repositories(source).third.export()
+        val (players, _, backup) = repositories(target)
+        val paul = players.addPlayer("Paul", icon = "trumpet").getOrThrow()
+
+        backup.import(BackupMapper.decode(text), ImportMode.MERGE)
+        val icons = players.observePlayers().first().associate { it.name to it.icon }
+        assertEquals("fox", icons["Camille"])
+        assertEquals("trumpet", icons[paul.name])
+        // Ancienne sauvegarde sans icône : une icône est tirée.
+        val withoutIcons = text.replace(Regex("\"icon\": \"[a-z_]+\""), "\"icon\": null")
+        val (emptyPlayers, _, emptyBackup) = repositories(inMemoryDatabase())
+        emptyBackup.import(BackupMapper.decode(withoutIcons), ImportMode.MERGE)
+        assertTrue(emptyPlayers.observePlayers().first().all { it.icon != null })
+    }
+
+    @Test
     fun replaceDeletesCurrentDataFirst() = runTest {
         seed(source, listOf("Camille", "Paul", "Julie"))
         seed(target, listOf("Hugo", "Inès", "Marc"))

@@ -1,5 +1,6 @@
 package com.leclaude.papayooreloaded.ui.components
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.size
@@ -13,6 +14,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.leclaude.papayooreloaded.ui.icons.LocalPlayerIcons
+import com.leclaude.papayooreloaded.ui.icons.PlayerIcons
+import org.jetbrains.compose.resources.painterResource
 
 /** Couleurs des joueurs dans une partie, par ordre de place (lisibles avec un texte foncé). */
 private val playerColors = listOf(
@@ -30,22 +34,41 @@ private val avatarText = Color(0xFF1B1F1D)
 
 fun playerColor(index: Int): Color = playerColors[index.mod(playerColors.size)]
 
-/** Pastille ronde portant l'initiale d'un joueur. */
+/**
+ * Pastille ronde à la couleur du joueur, portant son icône ([icon], par défaut celle du joueur de ce nom
+ * fournie par [LocalPlayerIcons]) ou, à défaut, son initiale.
+ */
 @Composable
-fun PlayerAvatar(name: String, colorIndex: Int, modifier: Modifier = Modifier, size: Dp = 32.dp) {
+fun PlayerAvatar(
+    name: String,
+    colorIndex: Int,
+    modifier: Modifier = Modifier,
+    size: Dp = 32.dp,
+    icon: String? = LocalPlayerIcons.current[name],
+) {
+    val playerIcon = PlayerIcons.find(icon)
     Box(
         modifier = modifier
             .size(size)
             .background(playerColor(colorIndex), CircleShape),
         contentAlignment = Alignment.Center,
     ) {
-        Text(
-            text = name.take(1).uppercase(),
-            color = avatarText,
-            fontWeight = FontWeight.Bold,
-            fontSize = (size.value * AVATAR_TEXT_RATIO).sp,
-        )
+        if (playerIcon != null) {
+            Image(
+                painter = painterResource(playerIcon.drawable),
+                contentDescription = null,
+                modifier = Modifier.size(size * AVATAR_ICON_RATIO),
+            )
+        } else {
+            Text(
+                text = name.take(1).uppercase(),
+                color = avatarText,
+                fontWeight = FontWeight.Bold,
+                fontSize = (size.value * AVATAR_TEXT_RATIO).sp,
+            )
+        }
     }
 }
 
 private const val AVATAR_TEXT_RATIO = 0.42f
+private const val AVATAR_ICON_RATIO = 0.68f

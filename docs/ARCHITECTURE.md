@@ -51,7 +51,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 
 | Table | Rôle | Clés |
 |---|---|---|
-| `players` | Joueurs connus | `id` auto, `name` unique |
+| `players` | Joueurs connus, avec leur icône ([ADR 0013](adr/0013-icones-des-joueurs.md)) | `id` auto, `name` unique |
 | `games` | Partie : cible, fin (date, arrêt manuel), partie d'origine si copie, variantes (colonnes `variant_*`), premier donneur et sens de rotation, couleur du Papayoo saisie au début de la manche en cours | `id` auto |
 | `game_players` | Place de chaque joueur (`seat` dans le sens des aiguilles d'une montre) | (`game_id`, `seat`) ; (`game_id`, `player_id`) unique |
 | `rounds` | Manche : numéro, cible en vigueur, héritée ou non, Papayoo, Payoo 1 | `id` auto ; (`game_id`, `number`) unique |

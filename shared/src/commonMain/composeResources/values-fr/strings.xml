@@ -311,4 +311,13 @@
     <string name="game_chart_target_above">Cible %1$d ↑</string>
     <string name="game_chart_zoom_target">Voir la cible</string>
     <string name="game_chart_zoom_scores">Zoomer sur les scores</string>
+    <string name="icon_language">fr</string>
+    <string name="icons_title">Choisir une icône</string>
+    <string name="icons_search">Rechercher (animal, plante, objet…)</string>
+    <string name="icons_animals">Animaux</string>
+    <string name="icons_plants">Plantes</string>
+    <string name="icons_objects">Objets</string>
+    <string name="icons_none">Aucune icône trouvée</string>
+    <string name="icons_change">Changer l’icône</string>
+    <string name="icons_change_of">Changer l’icône de %1$s</string>
 </resources>

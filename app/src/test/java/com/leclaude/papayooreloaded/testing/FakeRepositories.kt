@@ -23,7 +23,7 @@ class FakePlayerRepository(initial: List<Player> = emptyList()) : PlayerReposito
 
     override fun observePlayers(): Flow<List<Player>> = players
 
-    override suspend fun addPlayer(name: String): Result<Player> {
+    override suspend fun addPlayer(name: String, icon: String?): Result<Player> {
         val cleaned = name.trim()
         return when {
             cleaned.isEmpty() -> Result.failure(PlayerNameError.Blank())
@@ -32,12 +32,18 @@ class FakePlayerRepository(initial: List<Player> = emptyList()) : PlayerReposito
                 Result.failure(PlayerNameError.AlreadyUsed(cleaned))
 
             else -> {
-                val player = Player(PlayerId(players.value.size + 1L), cleaned)
+                val player = Player(PlayerId(players.value.size + 1L), cleaned, icon)
                 players.value = players.value + player
                 Result.success(player)
             }
         }
     }
+
+    override suspend fun setIcon(playerId: PlayerId, icon: String) {
+        players.value = players.value.map { if (it.id == playerId) it.copy(icon = icon) else it }
+    }
+
+    override suspend fun assignMissingIcons() = Unit
 }
 
 /** Faux dépôt en mémoire : parties créées, saisie du début de manche, ajout et correction de manches. */

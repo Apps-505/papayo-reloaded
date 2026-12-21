@@ -297,4 +297,13 @@
     <string name="game_chart_target_above">Target %1$d ↑</string>
     <string name="game_chart_zoom_target">Show the target</string>
     <string name="game_chart_zoom_scores">Zoom on scores</string>
+    <string name="icon_language">en</string>
+    <string name="icons_title">Choose an icon</string>
+    <string name="icons_search">Search (animal, plant, object…)</string>
+    <string name="icons_animals">Animals</string>
+    <string name="icons_plants">Plants</string>
+    <string name="icons_objects">Objects</string>
+    <string name="icons_none">No icon found</string>
+    <string name="icons_change">Change the icon</string>
+    <string name="icons_change_of">Change the icon of %1$s</string>
 </resources>

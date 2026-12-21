@@ -5,6 +5,7 @@ import com.leclaude.papayooreloaded.data.db.PlayerDao
 import com.leclaude.papayooreloaded.data.db.PlayerEntity
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.ui.icons.PlayerIcons
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 
@@ -12,10 +13,10 @@ class DefaultPlayerRepository(private val playerDao: PlayerDao, private val time
     PlayerRepository {
 
     override fun observePlayers(): Flow<List<Player>> = playerDao.observeAll().map { players ->
-        players.map { Player(PlayerId(it.id), it.name) }
+        players.map { Player(PlayerId(it.id), it.name, it.icon) }
     }
 
-    override suspend fun addPlayer(name: String): Result<Player> {
+    override suspend fun addPlayer(name: String, icon: String?): Result<Player> {
         val cleaned = name.trim()
         return when {
             cleaned.isEmpty() -> Result.failure(PlayerNameError.Blank())
@@ -23,9 +24,23 @@ class DefaultPlayerRepository(private val playerDao: PlayerDao, private val time
             playerDao.findByName(cleaned) != null -> Result.failure(PlayerNameError.AlreadyUsed(cleaned))
 
             else -> {
-                val id = playerDao.insert(PlayerEntity(name = cleaned, createdAt = timeSource.now()))
-                Result.success(Player(PlayerId(id), cleaned))
+                val chosen = icon?.takeIf { PlayerIcons.find(it) != null } ?: freeIcon()
+                val id = playerDao.insert(PlayerEntity(name = cleaned, createdAt = timeSource.now(), icon = chosen))
+                Result.success(Player(PlayerId(id), cleaned, chosen))
             }
         }
     }
+
+    override suspend fun setIcon(playerId: PlayerId, icon: String) {
+        require(PlayerIcons.find(icon) != null) { "Icône inconnue : $icon" }
+        playerDao.updateIcon(playerId.value, icon)
+    }
+
+    override suspend fun assignMissingIcons() {
+        playerDao.getAll().filter { it.icon == null }.forEach { player ->
+            playerDao.updateIcon(player.id, freeIcon())
+        }
+    }
+
+    private suspend fun freeIcon(): String = PlayerIcons.randomId(playerDao.getAll().map { it.icon })
 }

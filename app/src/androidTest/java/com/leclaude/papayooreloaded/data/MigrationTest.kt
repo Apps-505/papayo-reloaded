@@ -127,6 +127,23 @@ class MigrationTest {
         database.close()
     }
 
+    @Test
+    fun migrate4To5AddsTheIconColumn() = runTest {
+        helper.createDatabase(4).apply {
+            execSQL("INSERT INTO players (id, name, created_at) VALUES (1, 'Camille', 0)")
+            close()
+        }
+
+        helper.runMigrationsAndValidate(5).close()
+
+        val database = Room.databaseBuilder<PapayooDatabase>(instrumentation.targetContext, file.absolutePath)
+            .setDriver(AndroidSQLiteDriver())
+            .build()
+        val player = assertNotNull(database.playerDao().findByName("Camille"))
+        assertEquals(null, player.icon)
+        database.close()
+    }
+
     private companion object {
         const val TEST_DB = "migration-test"
     }

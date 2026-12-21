@@ -101,7 +101,7 @@ fun NewGameRoute(
             onFirstDealer = viewModel::setFirstDealer,
             onDealerRotation = viewModel::setDealerRotation,
             onShowNewPlayerDialog = viewModel::showNewPlayerDialog,
-            onAddNewPlayer = viewModel::addNewPlayer,
+            onAddNewPlayer = { name, icon -> viewModel.addNewPlayer(name, icon) },
             onTarget = viewModel::setTarget,
             onVariantsEnabled = viewModel::setVariantsEnabled,
             onVariants = viewModel::setVariants,

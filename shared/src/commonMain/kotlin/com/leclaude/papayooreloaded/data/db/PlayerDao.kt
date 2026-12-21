@@ -20,6 +20,9 @@ interface PlayerDao {
     @Query("SELECT * FROM players WHERE name = :name COLLATE NOCASE LIMIT 1")
     suspend fun findByName(name: String): PlayerEntity?
 
+    @Query("UPDATE players SET icon = :icon WHERE id = :playerId")
+    suspend fun updateIcon(playerId: Long, icon: String)
+
     /** Refuse un nom déjà pris (index unique) en levant une exception. */
     @Insert(onConflict = OnConflictStrategy.ABORT)
     suspend fun insert(player: PlayerEntity): Long

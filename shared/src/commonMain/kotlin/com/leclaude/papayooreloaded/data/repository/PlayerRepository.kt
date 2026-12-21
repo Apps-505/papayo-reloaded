@@ -1,6 +1,7 @@
 package com.leclaude.papayooreloaded.data.repository
 
 import com.leclaude.papayooreloaded.domain.model.Player
+import com.leclaude.papayooreloaded.domain.model.PlayerId
 import kotlinx.coroutines.flow.Flow
 
 /** Joueurs connus de l'application. */
@@ -10,9 +11,16 @@ interface PlayerRepository {
 
     /**
      * Ajoute un joueur. Le nom est nettoyé des espaces autour ; il doit être non vide et unique
-     * (sans tenir compte de la casse), sinon le résultat est un échec.
+     * (sans tenir compte de la casse), sinon le résultat est un échec. Sans [icon], une icône est tirée au hasard
+     * parmi celles qu'aucun joueur n'a.
      */
-    suspend fun addPlayer(name: String): Result<Player>
+    suspend fun addPlayer(name: String, icon: String? = null): Result<Player>
+
+    /** Change l'icône d'un joueur (une icône déjà prise par un autre joueur est permise). */
+    suspend fun setIcon(playerId: PlayerId, icon: String)
+
+    /** Donne une icône tirée au hasard à chaque joueur qui n'en a pas (joueurs créés avant les icônes). */
+    suspend fun assignMissingIcons()
 }
 
 /** Erreurs à l'ajout d'un joueur. */

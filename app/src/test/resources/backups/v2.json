@@ -5,19 +5,23 @@
     "players": [
         {
             "id": 1,
-            "name": "Camille"
+            "name": "Camille",
+            "icon": "fox"
         },
         {
             "id": 2,
-            "name": "Paul"
+            "name": "Paul",
+            "icon": "octopus"
         },
         {
             "id": 3,
-            "name": "Léa"
+            "name": "Léa",
+            "icon": "sunflower"
         },
         {
             "id": 4,
-            "name": "Sam"
+            "name": "Sam",
+            "icon": "trumpet"
         }
     ],
     "games": [

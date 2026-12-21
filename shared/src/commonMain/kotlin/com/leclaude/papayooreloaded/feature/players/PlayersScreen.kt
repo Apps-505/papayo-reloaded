@@ -28,7 +28,7 @@ import com.leclaude.papayooreloaded.resources.games_count
 import com.leclaude.papayooreloaded.resources.players_empty
 import com.leclaude.papayooreloaded.resources.players_title
 import com.leclaude.papayooreloaded.resources.wins_count
-import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
+import com.leclaude.papayooreloaded.ui.icons.EditableAvatar
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -40,12 +40,17 @@ fun PlayersRoute(
     viewModel: PlayersViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
-    PlayersScreen(state = state, onOpenPlayer = onOpenPlayer, modifier = modifier)
+    PlayersScreen(state = state, onOpenPlayer = onOpenPlayer, onIconChange = viewModel::setIcon, modifier = modifier)
 }
 
-/** Joueurs connus : parties jouées et victoires ; un joueur ouvre ses statistiques. */
+/** Joueurs connus : parties jouées et victoires ; un joueur ouvre ses statistiques, son icône se change au toucher. */
 @Composable
-fun PlayersScreen(state: PlayersUiState, onOpenPlayer: (PlayerId) -> Unit, modifier: Modifier = Modifier) {
+fun PlayersScreen(
+    state: PlayersUiState,
+    onOpenPlayer: (PlayerId) -> Unit,
+    modifier: Modifier = Modifier,
+    onIconChange: (PlayerId, String) -> Unit = { _, _ -> },
+) {
     Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
         LazyColumn(
             contentPadding = PaddingValues(
@@ -83,7 +88,7 @@ fun PlayersScreen(state: PlayersUiState, onOpenPlayer: (PlayerId) -> Unit, modif
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        PlayerAvatar(player.name, player.colorIndex, size = 40.dp)
+                        EditableAvatar(player.name, player.colorIndex, size = 40.dp) { onIconChange(player.id, it) }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(player.name, style = MaterialTheme.typography.titleMedium)
                             Text(

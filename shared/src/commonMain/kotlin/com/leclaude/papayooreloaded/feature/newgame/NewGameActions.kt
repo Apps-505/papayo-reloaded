@@ -12,7 +12,7 @@ data class NewGameActions(
     val onMoveSeat: (PlayerId, PlayerId) -> Unit = { _, _ -> },
     val onShiftSeat: (PlayerId, Int) -> Unit = { _, _ -> },
     val onShowNewPlayerDialog: (Boolean) -> Unit = {},
-    val onAddNewPlayer: (String) -> Unit = {},
+    val onAddNewPlayer: (name: String, icon: String) -> Unit = { _, _ -> },
     val onFirstDealer: (PlayerId) -> Unit = {},
     val onDealerRotation: (DealerRotation) -> Unit = {},
     val onTarget: (Int) -> Unit = {},

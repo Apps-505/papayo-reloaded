@@ -39,7 +39,7 @@ import com.leclaude.papayooreloaded.resources.stats_empty
 import com.leclaude.papayooreloaded.resources.stats_scope_all
 import com.leclaude.papayooreloaded.resources.stats_scope_current
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
-import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
+import com.leclaude.papayooreloaded.ui.icons.EditableAvatar
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -58,6 +58,7 @@ fun PlayerStatsRoute(
         onScope = viewModel::setScope,
         onPlayer = viewModel::selectPlayer,
         modifier = modifier,
+        onIconChange = viewModel::setIcon,
     )
 }
 
@@ -69,6 +70,7 @@ fun PlayerStatsScreen(
     onScope: (StatsScope) -> Unit,
     onPlayer: (PlayerId) -> Unit,
     modifier: Modifier = Modifier,
+    onIconChange: (PlayerId, String) -> Unit = { _, _ -> },
 ) {
     val player = state.player
     Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
@@ -82,7 +84,7 @@ fun PlayerStatsScreen(
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
         ) {
-            item(key = "header") { Header(player, onBack, onPlayer) }
+            item(key = "header") { Header(player, onBack, onPlayer) { onIconChange(player.playerId, it) } }
             item(key = "scope") {
                 ChoiceRow(
                     options = listOf(
@@ -115,13 +117,18 @@ fun PlayerStatsScreen(
 }
 
 @Composable
-private fun Header(player: PlayerStatsUi, onBack: () -> Unit, onPlayer: (PlayerId) -> Unit) {
+private fun Header(
+    player: PlayerStatsUi,
+    onBack: () -> Unit,
+    onPlayer: (PlayerId) -> Unit,
+    onIconChange: (String) -> Unit,
+) {
     var expanded by remember { mutableStateOf(false) }
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         IconButton(onClick = onBack) {
             Icon(painterResource(Res.drawable.ic_arrow_back), contentDescription = stringResource(Res.string.back))
         }
-        PlayerAvatar(player.name, player.colorIndex, size = 44.dp)
+        EditableAvatar(player.name, player.colorIndex, size = 44.dp, onIconChange = onIconChange)
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = player.name,

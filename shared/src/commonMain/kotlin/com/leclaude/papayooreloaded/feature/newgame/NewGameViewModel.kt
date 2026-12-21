@@ -70,9 +70,9 @@ class NewGameViewModel(private val playerRepository: PlayerRepository, private v
     fun showNewPlayerDialog(show: Boolean) = state.update { it.copy(newPlayerDialog = show, nameError = null) }
 
     /** Crée le joueur et le place à la table ; en cas d'erreur, la fenêtre reste ouverte avec le message. */
-    fun addNewPlayer(name: String) {
+    fun addNewPlayer(name: String, icon: String? = null) {
         viewModelScope.launch {
-            playerRepository.addPlayer(name)
+            playerRepository.addPlayer(name, icon)
                 .onSuccess { player ->
                     state.update {
                         it.copy(

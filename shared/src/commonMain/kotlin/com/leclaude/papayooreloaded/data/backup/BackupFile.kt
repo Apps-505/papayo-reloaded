@@ -20,13 +20,14 @@ data class BackupFile(
     companion object {
         const val FORMAT = "papayoo-reloaded"
 
-        /** 2 : changements de paramètres en cours de partie (`BackupGame.changes`). */
+        /** 2 : changements de paramètres en cours de partie (`BackupGame.changes`), icône des joueurs. */
         const val CURRENT_VERSION = 2
     }
 }
 
+/** [icon] : identifiant de l'icône du joueur ; absent des fichiers d'avant les icônes. */
 @Serializable
-data class BackupPlayer(val id: Long, val name: String)
+data class BackupPlayer(val id: Long, val name: String, val icon: String? = null)
 
 /** [seats] : joueurs dans le sens des aiguilles d'une montre. [sourceGameId] : partie d'origine d'une copie. */
 @Serializable

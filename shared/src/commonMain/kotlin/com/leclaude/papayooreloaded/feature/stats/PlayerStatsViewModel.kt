@@ -11,11 +11,12 @@ import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
+import kotlinx.coroutines.launch
 
 class PlayerStatsViewModel(
     savedStateHandle: SavedStateHandle,
     gameRepository: GameRepository,
-    playerRepository: PlayerRepository,
+    private val playerRepository: PlayerRepository,
 ) : ViewModel() {
 
     private val player = MutableStateFlow(
@@ -41,6 +42,10 @@ class PlayerStatsViewModel(
 
     fun selectPlayer(id: PlayerId) {
         player.value = id
+    }
+
+    fun setIcon(playerId: PlayerId, icon: String) {
+        viewModelScope.launch { playerRepository.setIcon(playerId, icon) }
     }
 
     companion object {

@@ -18,6 +18,16 @@ object SampleGames {
     }
     val ids = players.map { it.id }
 
+    /** Icônes des joueurs d'exemple (et de Max, qui arrive en cours de partie), par nom. */
+    val icons = mapOf(
+        "Camille" to "fox",
+        "Paul" to "octopus",
+        "Julie" to "sunflower",
+        "Sam" to "trumpet",
+        "Léa" to "butterfly",
+        "Max" to "guitar",
+    )
+
     val variants = Variants(
         grandSlam = true,
         payooOneBonus = true,

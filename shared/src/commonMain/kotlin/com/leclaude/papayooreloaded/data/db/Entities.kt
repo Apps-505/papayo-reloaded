@@ -12,6 +12,8 @@ data class PlayerEntity(
     @PrimaryKey(autoGenerate = true) val id: Long = 0,
     val name: String,
     @ColumnInfo(name = "created_at") val createdAt: Long,
+    /** Identifiant de l'icône (catalogue `PlayerIcons`) ; null avant la version 5 du schéma, jusqu'au tirage. */
+    val icon: String? = null,
 )
 
 /**
