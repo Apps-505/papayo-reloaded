@@ -191,7 +191,7 @@ class GameEditingTest {
             GameEditing.draftAfter(edit(variants = Variants(grandSlam = true)), started),
         )
         // La cible ne touche pas au début de manche.
-        assertEquals(started.draft, GameEditing.draftAfter(edit(target = 400), started))
+        assertEquals(started.draft, GameEditing.draftAfter(edit(variants = bets, target = 400), started))
         assertEquals(RoundDraft.EMPTY, GameEditing.draftAfter(edit(players = FOUR_PLAYERS), started))
         assertFalse(GameEditing.keepsDraft(edit(dealer = SAM), started))
         assertFalse(GameEditing.keepsDraft(edit(rotation = DealerRotation.COUNTERCLOCKWISE), started))
