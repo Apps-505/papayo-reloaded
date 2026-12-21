@@ -130,6 +130,8 @@ dependencies {
     testImplementation(libs.kotlinx.coroutines.test)
     testImplementation(libs.kotlinx.datetime)
     testImplementation(libs.koin.test)
+    // Lecture des ressources Compose (icônes) dans les tests.
+    testImplementation(libs.compose.mp.resources)
     testImplementation(platform(libs.androidx.compose.bom))
     testImplementation(libs.androidx.compose.ui.test.junit4)
     testImplementation(libs.robolectric)
