@@ -50,36 +50,10 @@ fun TargetDialog(request: TargetRequest, onConfirm: (Int) -> Unit, onDismiss: ()
             )
         },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.selectableGroup()) {
-                Text(
-                    text = stringResource(R.string.target_minimum, request.minimumTarget),
-                    style = MaterialTheme.typography.bodyMedium,
-                )
-                choices.forEach { choice ->
-                    val label = if (choice.step == 0) {
-                        stringResource(R.string.target_keep, choice.target)
-                    } else {
-                        stringResource(R.string.target_step, choice.target, choice.step)
-                    }
-                    ChoiceLine(label, selected = selected == choice.target, enabled = choice.valid) {
-                        selected = choice.target
-                    }
-                }
-                ChoiceLine(stringResource(R.string.target_other), selected = selected == null, enabled = true) {
-                    selected = null
-                }
-                if (selected == null) {
-                    OutlinedTextField(
-                        value = other,
-                        onValueChange = { other = it.filter(Char::isDigit).take(TARGET_DIGITS) },
-                        label = { Text(stringResource(R.string.target_other_label)) },
-                        isError = other.isNotEmpty() && target == null,
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier.fillMaxWidth(),
-                    )
-                }
-            }
+            TargetChoicesContent(request, choices, selected, other, target, onSelect = { selected = it }, onOther = {
+                other =
+                    it
+            })
         },
         confirmButton = {
             TextButton(onClick = { target?.let(onConfirm) }, enabled = target != null) {
@@ -98,6 +72,47 @@ fun TargetDialog(request: TargetRequest, onConfirm: (Int) -> Unit, onDismiss: ()
         },
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) } },
     )
+}
+
+@Suppress("LongParameterList")
+@Composable
+private fun TargetChoicesContent(
+    request: TargetRequest,
+    choices: List<TargetChoices.Choice>,
+    selected: Int?,
+    other: String,
+    target: Int?,
+    onSelect: (Int?) -> Unit,
+    onOther: (String) -> Unit,
+) {
+    Column(verticalArrangement = Arrangement.spacedBy(4.dp), modifier = Modifier.selectableGroup()) {
+        Text(
+            text = stringResource(R.string.target_minimum, request.minimumTarget),
+            style = MaterialTheme.typography.bodyMedium,
+        )
+        choices.forEach { choice ->
+            val label = if (choice.step == 0) {
+                stringResource(R.string.target_keep, choice.target)
+            } else {
+                stringResource(R.string.target_step, choice.target, choice.step)
+            }
+            ChoiceLine(label, selected = selected == choice.target, enabled = choice.valid) { onSelect(choice.target) }
+        }
+        ChoiceLine(stringResource(R.string.target_other), selected = selected == null, enabled = true) {
+            onSelect(null)
+        }
+        if (selected == null) {
+            OutlinedTextField(
+                value = other,
+                onValueChange = { onOther(it.filter(Char::isDigit).take(TARGET_DIGITS)) },
+                label = { Text(stringResource(R.string.target_other_label)) },
+                isError = other.isNotEmpty() && target == null,
+                singleLine = true,
+                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                modifier = Modifier.fillMaxWidth(),
+            )
+        }
+    }
 }
 
 @Composable

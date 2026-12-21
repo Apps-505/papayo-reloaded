@@ -134,6 +134,11 @@ fun HistoryScreen(state: HistoryUiState, actions: HistoryActions, modifier: Modi
             items(state.games, key = { it.gameId }) { game -> HistoryCard(game, actions) }
         }
     }
+    HistoryDialogs(state, actions)
+}
+
+@Composable
+private fun HistoryDialogs(state: HistoryUiState, actions: HistoryActions) {
     state.targetRequest?.let { request ->
         TargetDialog(request, onConfirm = actions.onConfirmTarget, onDismiss = actions.onDismissTarget)
     }

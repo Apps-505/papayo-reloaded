@@ -37,9 +37,9 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 import kotlin.math.roundToInt
 
-private fun decimal(value: Double, locale: Locale): String = String.format(locale, "%.1f", value)
+internal fun decimal(value: Double, locale: Locale): String = String.format(locale, "%.1f", value)
 
-private fun percent(part: Int, whole: Int): Int = if (whole ==
+internal fun percent(part: Int, whole: Int): Int = if (whole ==
     0
 ) {
     0
@@ -53,15 +53,15 @@ internal fun Banner(player: PlayerStatsUi) {
     val locale = LocalConfiguration.current.locales[0]
     val stats = player.stats
     val standing = player.standing
-    val (label, main, side, sub) = if (standing != null) {
-        listOf(
+    val text = if (standing != null) {
+        BannerText(
             stringResource(R.string.stats_current_place),
             "${standing.place} / ${standing.playerCount}",
             standing.total.toString(),
             stringResource(R.string.stats_current_score),
         )
     } else {
-        listOf(
+        BannerText(
             stringResource(R.string.stats_wins),
             "${stats.wins} / ${stats.gamesFinished}",
             stringResource(R.string.stats_percent, percent(stats.wins, stats.gamesFinished)),
@@ -78,126 +78,18 @@ internal fun Banner(player: PlayerStatsUi) {
     ) {
         Row(modifier = Modifier.padding(16.dp), verticalAlignment = Alignment.CenterVertically) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(label, style = MaterialTheme.typography.bodyMedium)
-                Text(main, style = ScoreTextStyle.copy(fontSize = 32.sp))
+                Text(text.label, style = MaterialTheme.typography.bodyMedium)
+                Text(text.main, style = ScoreTextStyle.copy(fontSize = 32.sp))
             }
             Column(horizontalAlignment = Alignment.End) {
-                Text(side, style = ScoreTextStyle.copy(fontSize = 22.sp))
-                Text(sub, style = MaterialTheme.typography.bodySmall)
+                Text(text.side, style = ScoreTextStyle.copy(fontSize = 22.sp))
+                Text(text.sub, style = MaterialTheme.typography.bodySmall)
             }
         }
     }
 }
 
-private data class Tile(val label: String, val value: String, val sub: String)
-
-@Composable
-internal fun Tiles(player: PlayerStatsUi) {
-    val locale = LocalConfiguration.current.locales[0]
-    val stats = player.stats
-    val scores = stats.roundScores ?: return
-    val rounds = scores.count
-    val none = stringResource(R.string.stats_none)
-    val points = stringResource(R.string.stats_points)
-    val tiles = buildList {
-        add(Tile(stringResource(R.string.stats_mean), decimal(scores.mean, locale), points))
-        add(Tile(stringResource(R.string.stats_median), decimal(scores.median, locale), points))
-        add(Tile(stringResource(R.string.stats_worst), stats.worstRound.value(), stats.worstRound.date(locale)))
-        add(Tile(stringResource(R.string.stats_best), stats.bestRound.value(), stats.bestRound.date(locale)))
-        add(
-            Tile(
-                stringResource(R.string.stats_deviation),
-                decimal(scores.standardDeviation, locale),
-                stringResource(R.string.stats_regularity),
-            ),
-        )
-        if (player.scope == StatsScope.ALL_GAMES) {
-            add(
-                Tile(
-                    stringResource(R.string.stats_final_score),
-                    stats.averageFinalScore?.roundToInt()?.toString() ?: none,
-                    stringResource(R.string.stats_per_game),
-                ),
-            )
-        }
-        add(
-            Tile(
-                stringResource(R.string.stats_papayoo),
-                if (stats.papayooKnownRounds ==
-                    0
-                ) {
-                    none
-                } else {
-                    stringResource(R.string.stats_percent, percent(stats.papayooTaken, stats.papayooKnownRounds))
-                },
-                stringResource(R.string.stats_papayoo_sub, stats.papayooTaken, stats.papayooKnownRounds),
-            ),
-        )
-        add(
-            Tile(
-                stringResource(R.string.stats_bets),
-                if (stats.betsPlaced == 0) none else "${stats.betsWon} / ${stats.betsPlaced}",
-                if (stats.betsPlaced ==
-                    0
-                ) {
-                    ""
-                } else {
-                    stringResource(R.string.stats_percent, percent(stats.betsWon, stats.betsPlaced))
-                },
-            ),
-        )
-        add(
-            Tile(
-                stringResource(R.string.stats_grand_slams),
-                stats.grandSlams.toString(),
-                stringResource(R.string.stats_grand_slams_sub),
-            ),
-        )
-        add(
-            Tile(
-                stringResource(R.string.stats_zero_rounds),
-                stats.roundsWithoutPoints.toString(),
-                stringResource(R.string.stats_percent, percent(stats.roundsWithoutPoints, rounds)),
-            ),
-        )
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        tiles.chunked(2).forEach { pair ->
-            Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                pair.forEach { TileCard(it, Modifier.weight(1f)) }
-                if (pair.size == 1) Box(Modifier.weight(1f))
-            }
-        }
-    }
-}
-
-private fun RoundHighlight?.value(): String = this?.total?.toString() ?: "—"
-
-private fun RoundHighlight?.date(locale: Locale): String = this?.let {
-    DateTimeFormatter.ofPattern(
-        "d MMM yyyy",
-        locale,
-    ).format(Instant.ofEpochMilli(it.playedAt).atZone(ZoneId.systemDefault()))
-}.orEmpty()
-
-@Composable
-private fun TileCard(tile: Tile, modifier: Modifier = Modifier) {
-    Card(shape = RoundedCornerShape(16.dp), modifier = modifier) {
-        Column(modifier = Modifier.padding(horizontal = 14.dp, vertical = 12.dp)) {
-            Text(
-                tile.label,
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            Text(tile.value, style = ScoreTextStyle.copy(fontSize = 22.sp))
-            Text(
-                tile.sub,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-        }
-    }
-}
+private data class BannerText(val label: String, val main: String, val side: String, val sub: String)
 
 /** Libellé d'une tranche : « ≤0 », « 1–20 », « 121+ ». */
 private fun binLabel(bin: Pair<Int?, Int?>): String = when {
@@ -214,46 +106,7 @@ internal fun DistributionCard(distribution: List<Int>) {
     Card(shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Text(stringResource(R.string.stats_distribution), style = MaterialTheme.typography.titleMedium)
-            Row(
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(BAR_AREA.dp)
-                    .semantics { contentDescription = description },
-            ) {
-                distribution.forEach { count ->
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .clearAndSetSemantics {},
-                        verticalArrangement = Arrangement.Bottom,
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                    ) {
-                        Text(count.toString(), style = MaterialTheme.typography.labelSmall)
-                        Box(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .height((BAR_HEIGHT * count / max).dp)
-                                .background(
-                                    if (count ==
-                                        max
-                                    ) {
-                                        MaterialTheme.colorScheme.tertiary
-                                    } else {
-                                        MaterialTheme.colorScheme.tertiaryContainer
-                                    },
-                                    RoundedCornerShape(
-                                        topStart = 6.dp,
-                                        topEnd = 6.dp,
-                                        bottomStart = 2.dp,
-                                        bottomEnd = 2.dp,
-                                    ),
-                                ),
-                        )
-                    }
-                }
-            }
+            DistributionBars(distribution, max, description)
             Row(horizontalArrangement = Arrangement.spacedBy(6.dp), modifier = Modifier.clearAndSetSemantics {}) {
                 labels.forEach { label ->
                     Text(
@@ -305,6 +158,50 @@ internal fun RecentPlacesCard(places: List<Int>) {
     }
 }
 
-private const val PERCENT = 100
+internal const val PERCENT = 100
 private const val BAR_AREA = 130
 private const val BAR_HEIGHT = 100
+
+@Composable
+private fun DistributionBars(distribution: List<Int>, max: Int, description: String) {
+    Row(
+        horizontalArrangement = Arrangement.spacedBy(6.dp),
+        modifier = Modifier
+            .fillMaxWidth()
+            .height(BAR_AREA.dp)
+            .semantics { contentDescription = description },
+    ) {
+        distribution.forEach { count ->
+            Column(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight()
+                    .clearAndSetSemantics {},
+                verticalArrangement = Arrangement.Bottom,
+                horizontalAlignment = Alignment.CenterHorizontally,
+            ) {
+                Text(count.toString(), style = MaterialTheme.typography.labelSmall)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height((BAR_HEIGHT * count / max).dp)
+                        .background(
+                            if (count ==
+                                max
+                            ) {
+                                MaterialTheme.colorScheme.tertiary
+                            } else {
+                                MaterialTheme.colorScheme.tertiaryContainer
+                            },
+                            RoundedCornerShape(
+                                topStart = 6.dp,
+                                topEnd = 6.dp,
+                                bottomStart = 2.dp,
+                                bottomEnd = 2.dp,
+                            ),
+                        ),
+                )
+            }
+        }
+    }
+}
