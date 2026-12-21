@@ -48,7 +48,11 @@ const page = await browser.newPage({ viewport: { width: 412, height: 915 } })
 page.on('pageerror', (e) => problems.push(`Erreur JavaScript : ${e.message}`))
 page.on('console', (m) => {
     console.log(`[console.${m.type()}] ${m.text()}`)
-    if (m.type() === 'error') problems.push(`Console : ${m.text()}`)
+    // Les ressources introuvables sont signalées avec leur adresse par l'écouteur « response ».
+    if (m.type() === 'error' && !m.text().startsWith('Failed to load resource')) problems.push(`Console : ${m.text()}`)
+})
+page.on('response', (r) => {
+    if (r.status() >= 400) problems.push(`Ressource introuvable (${r.status()}) : ${r.url()}`)
 })
 page.on('requestfailed', (r) => problems.push(`Requête échouée : ${r.url()}`))
 
