@@ -53,6 +53,11 @@ jobs:
       - name: Lint Android
         run: ./gradlew lintDebug
 
+      # En cas d'échec, toutes les erreurs de lint dans le journal (Gradle n'affiche que la première).
+      - name: Détail du lint
+        if: failure()
+        run: cat app/build/reports/lint-results-debug.txt || true
+
       # Vérifie que la version release (R8, réduction des ressources) compile.
       - name: Build release
         run: ./gradlew assembleRelease
