@@ -10,6 +10,9 @@ interface SettingsDao {
     @Query("SELECT * FROM app_settings WHERE id = ${AppSettingsEntity.SINGLE_ROW_ID}")
     fun observe(): Flow<AppSettingsEntity?>
 
+    @Query("SELECT * FROM app_settings WHERE id = ${AppSettingsEntity.SINGLE_ROW_ID}")
+    suspend fun get(): AppSettingsEntity?
+
     @Upsert
     suspend fun save(settings: AppSettingsEntity)
 }

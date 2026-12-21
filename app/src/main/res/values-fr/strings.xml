@@ -238,4 +238,41 @@
         <item quantity="many">Place aux %1$d dernières parties</item>
         <item quantity="other">Place aux %1$d dernières parties</item>
     </plurals>
+    <string name="home_menu">Menu</string>
+    <string name="backup_export_folder">Exporter dans un dossier…</string>
+    <string name="backup_share">Partager une sauvegarde</string>
+    <string name="backup_import">Importer une sauvegarde…</string>
+    <string name="backup_export">Exporter</string>
+    <string name="backup_later">Plus tard</string>
+    <string name="backup_reminder_never">Vos parties n\'ont jamais été sauvegardées</string>
+    <string name="backup_reminder_text">Exportez-les dans un fichier pour les garder si vous changez ou perdez votre téléphone.</string>
+    <string name="backup_import_choice">Fusionner ajoute les parties que vous n\'avez pas encore et garde les vôtres. Remplacer efface vos joueurs et vos parties actuels, puis importe ce fichier.</string>
+    <string name="backup_merge">Fusionner</string>
+    <string name="backup_replace">Remplacer</string>
+    <string name="backup_exported">Sauvegarde enregistrée</string>
+    <string name="backup_export_failed">La sauvegarde n\'a pas pu être écrite</string>
+    <string name="backup_import_unreadable">Le fichier n\'a pas pu être lu</string>
+    <string name="backup_import_not_backup">Ce fichier n\'est pas une sauvegarde de Papayoo Reloaded</string>
+    <string name="backup_import_newer">Cette sauvegarde vient d\'une version plus récente de l\'appli : mettez-la d\'abord à jour</string>
+    <string name="backup_import_invalid">Cette sauvegarde est abîmée : rien n\'a été importé</string>
+    <plurals name="backup_reminder_days">
+        <item quantity="one">Dernière sauvegarde il y a %d jour</item>
+        <item quantity="many">Dernière sauvegarde il y a %d jours</item>
+        <item quantity="other">Dernière sauvegarde il y a %d jours</item>
+    </plurals>
+    <plurals name="backup_import_title">
+        <item quantity="one">Importer %d partie</item>
+        <item quantity="many">Importer %d parties</item>
+        <item quantity="other">Importer %d parties</item>
+    </plurals>
+    <plurals name="backup_imported">
+        <item quantity="one">%d partie importée</item>
+        <item quantity="many">%d parties importées</item>
+        <item quantity="other">%d parties importées</item>
+    </plurals>
+    <plurals name="backup_skipped">
+        <item quantity="one">%d déjà présente</item>
+        <item quantity="many">%d déjà présentes</item>
+        <item quantity="other">%d déjà présentes</item>
+    </plurals>
 </resources>

@@ -3,6 +3,7 @@ package com.leclaude.papayooreloaded.feature.home
 import com.leclaude.papayooreloaded.data.settings.ThemeMode
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.rules.GameLifecycle
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 
 /** État de l'écran d'accueil. */
@@ -39,7 +40,7 @@ object HomeUiMapper {
         return HomeUiState(
             loading = false,
             themeMode = themeMode,
-            currentGame = games.firstOrNull { !it.isFinished }?.let { currentGame(it, names) },
+            currentGame = GameLifecycle.current(games)?.let { currentGame(it, names) },
             recentGames = games
                 .filter { it.isFinished }
                 .sortedByDescending { it.finish?.at }

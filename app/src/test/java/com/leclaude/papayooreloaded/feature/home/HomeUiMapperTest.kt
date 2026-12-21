@@ -67,4 +67,11 @@ class HomeUiMapperTest {
         assertTrue(shown.finishedEarly)
         assertEquals(listOf("Camille", "Paul"), shown.winners)
     }
+
+    @Test
+    fun `the current game is the unfinished game used last`() {
+        val older = game(1, emptyList(), target = 300, finishedAt = null).copy(lastActivityAt = 50)
+        val newer = game(2, emptyList(), target = 300, finishedAt = null).copy(lastActivityAt = 10)
+        assertEquals(1L, HomeUiMapper.map(listOf(newer, older), players).currentGame?.gameId)
+    }
 }

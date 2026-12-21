@@ -14,6 +14,7 @@ import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.model.VariantChoice
 import com.leclaude.papayooreloaded.domain.model.Variants
+import com.leclaude.papayooreloaded.domain.rules.GameLifecycle
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
@@ -209,5 +210,18 @@ class GameRepositoryTest {
         // La seconde copie garde ses manches héritées : la première copie les compte déjà.
         assertEquals(listOf(true, true), game(secondCopyId).records.map { it.inherited })
         assertEquals(listOf(secondCopyId, copyId), games.observeGames().first().map { it.id })
+    }
+
+    @Test
+    fun playingOrResumingAGameMakesItTheCurrentOne() = runTest {
+        val first = games.createGame(seating, 300, VariantChoice(enabled = false, variants = variants))
+        val second = games.createGame(seating, 300, VariantChoice(enabled = false, variants = variants))
+        assertEquals(second, GameLifecycle.current(games.observeGames().first())?.id)
+
+        games.addRound(first, round(50, 50, 150))
+        assertEquals(first, GameLifecycle.current(games.observeGames().first())?.id)
+
+        games.touchGame(second)
+        assertEquals(second, GameLifecycle.current(games.observeGames().first())?.id)
     }
 }

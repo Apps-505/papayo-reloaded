@@ -34,6 +34,7 @@ Le code qui applique ces règles est dans le module `domain` (`rules/`), couvert
 - La partie s'arrête dès qu'un joueur atteint ou dépasse la cible ; le plus petit score gagne.
 - Ex æquo possibles : ils partagent la place, la suivante est sautée (1, 1, 3).
 - Une partie peut être déclarée terminée avant la cible : le classement est celui du moment.
+- Plusieurs parties peuvent être en cours. La **partie en cours** (accueil, statistiques) est celle utilisée en dernier : création, reprise depuis l'historique, début de manche, manche ajoutée, corrigée ou supprimée.
 - Une partie terminée peut être reprise :
   - arrêtée avant la cible, elle reprend telle quelle ;
   - cible atteinte, on en choisit une nouvelle : actuelle +50, +100, +250, ou valeur libre ; elle doit dépasser tous les scores.
@@ -86,10 +87,20 @@ Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la part
 
 - Deux portées :
   - **toutes les parties** : les manches copiées dans une partie dupliquée ne comptent qu'une fois ;
-  - **partie en cours** (la plus récente non terminée) : toutes ses manches, copiées comprises ; onglet grisé s'il n'y a pas de partie en cours ou si le joueur n'y figure pas.
+  - **partie en cours** (celle de l'accueil) : toutes ses manches, copiées comprises ; onglet grisé s'il n'y a pas de partie en cours ou si le joueur n'y figure pas.
 - Calculées sur le résultat de manche (après Grand Chelem, bonus et paris) : moyenne, médiane, écart type, meilleure et pire manche (avec la date de la partie).
 - Répartition des résultats de manche par tranches : ≤ 0, 1–20, 21–40, 41–60, 61–80, 81–120, 121 et plus.
 - « Manche à 0 » : aucun point de plis ramassé.
 - « Papayoo ramassé » : pourcentage calculé sur les seules manches où le détenteur du Papayoo a été saisi.
 - Paris réussis : sur les manches où le joueur a parié.
 - Victoires, place moyenne, score final moyen et places des 10 dernières parties : sur les parties terminées seulement (toutes les parties).
+
+## 7. Sauvegarde
+
+- Menu ⋮ de l'accueil : **Exporter dans un dossier** (sélecteur Android) ou **Partager une sauvegarde** (mail, messagerie, Drive…). Le fichier JSON contient tous les joueurs et toutes les parties, manches et début de manche en cours compris.
+- **Importer une sauvegarde** : le fichier est entièrement vérifié avant tout changement ; un fichier abîmé, d'une autre appli ou d'une version plus récente est refusé, rien n'est importé.
+  - Application vide : import direct.
+  - Données déjà présentes, au choix :
+    - **Fusionner** : les joueurs sont rapprochés par leur nom (sans tenir compte des majuscules), les autres sont créés ; une partie déjà présente (même date de création, mêmes joueurs aux mêmes places) est ignorée, même si le fichier en contient une version plus avancée ;
+    - **Remplacer** : les joueurs et parties actuels sont effacés, puis le fichier est importé. Les réglages (thème, dernières variantes) sont gardés.
+- **Rappel** (bandeau sur l'accueil) : 30 jours après le dernier export, ou après la première partie s'il n'y en a jamais eu, et seulement s'il y a du nouveau depuis. « Plus tard » le reporte de 7 jours. Partager compte comme un export.

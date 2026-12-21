@@ -113,6 +113,10 @@ class FakeGameRepository(
         return copy.id
     }
 
+    override suspend fun touchGame(gameId: Long) = update(gameId) { game ->
+        game.copy(lastActivityAt = (games.value.maxOfOrNull { it.lastActivityAt } ?: 0) + 1)
+    }
+
     override suspend fun deleteGame(gameId: Long) {
         games.value = games.value.filterNot { it.id == gameId }
     }

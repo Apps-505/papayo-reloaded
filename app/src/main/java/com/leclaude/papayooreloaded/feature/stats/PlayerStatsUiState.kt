@@ -2,6 +2,7 @@ package com.leclaude.papayooreloaded.feature.stats
 
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.rules.GameLifecycle
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import com.leclaude.papayooreloaded.domain.stats.PlayerStats
 import com.leclaude.papayooreloaded.feature.players.forStats
@@ -34,12 +35,12 @@ data class PlayerStatsUiState(val loading: Boolean = true, val player: PlayerSta
 
 object PlayerStatsUiMapper {
 
-    /** La partie en cours est la plus récente non terminée, comme sur l'accueil. */
+    /** La partie en cours est celle de l'accueil : la partie non terminée utilisée en dernier. */
     fun map(player: PlayerId, scope: StatsScope, games: List<SavedGame>, players: List<Player>): PlayerStatsUiState {
         val sorted = players.sortedBy { it.id.value }
         val index = sorted.indexOfFirst { it.id == player }
         if (index < 0) return PlayerStatsUiState(loading = false)
-        val current = games.firstOrNull { !it.isFinished }?.takeIf { player in it.setup.players }
+        val current = GameLifecycle.current(games)?.takeIf { player in it.setup.players }
         val effective = if (current == null) StatsScope.ALL_GAMES else scope
         val stats = if (effective == StatsScope.CURRENT_GAME && current != null) {
             PlayerStats.of(player, listOf(current.forStats()), includeInherited = true)

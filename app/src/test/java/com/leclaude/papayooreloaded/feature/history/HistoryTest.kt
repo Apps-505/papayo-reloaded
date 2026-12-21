@@ -85,6 +85,8 @@ class HistoryTest {
 
         viewModel.resume(cards.first { it.gameId == 3L })
         assertEquals(3L, viewModel.openGame.value)
+        // Reprise d'une partie en cours : elle devient la partie de l'accueil.
+        assertEquals(3L, repository.games.value.maxBy { it.lastActivityAt }.id)
         viewModel.onNavigated()
 
         viewModel.resume(cards.first { it.gameId == 1L })

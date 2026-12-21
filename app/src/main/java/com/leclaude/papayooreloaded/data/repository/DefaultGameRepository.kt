@@ -54,9 +54,11 @@ class DefaultGameRepository @Inject constructor(
                     variants = VariantsMapper.toColumns(variantChoice.variants),
                 ),
             )
+            val now = timeSource.now()
             gameDao.createGame(
                 GameEntity(
-                    createdAt = timeSource.now(),
+                    createdAt = now,
+                    lastActivityAt = now,
                     target = target,
                     finishedAt = null,
                     finishedManually = false,
@@ -75,6 +77,7 @@ class DefaultGameRepository @Inject constructor(
         require(!game.isFinished) { "La partie $gameId est terminée" }
         require(game.setup.players.containsAll(draft.bets.keys)) { "Pari d'un joueur absent de la partie" }
         gameDao.replaceDraft(gameId, draft.papayooSuit?.name, GameMapper.toDraftBets(gameId, draft))
+        gameDao.touch(gameId, timeSource.now())
     }
 
     override suspend fun lastVariantChoice(): VariantChoice = lastVariantsDao.get()
@@ -92,6 +95,7 @@ class DefaultGameRepository @Inject constructor(
         )
         gameDao.replaceDraft(gameId, suit = null, bets = emptyList())
         saveFinish(details.game.copy(draftPapayooSuit = null), game.copy(records = game.records + record))
+        gameDao.touch(gameId, timeSource.now())
     }
 
     override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = database.withTransaction {
@@ -108,6 +112,7 @@ class DefaultGameRepository @Inject constructor(
         )
         val records = game.records.mapIndexed { index, existing -> if (index == number - 1) record else existing }
         saveFinish(details.game, game.copy(records = records))
+        gameDao.touch(gameId, timeSource.now())
     }
 
     override suspend fun deleteLastRound(gameId: Long) = database.withTransaction {
@@ -116,6 +121,7 @@ class DefaultGameRepository @Inject constructor(
             requireNotNull(details.rounds.maxByOrNull { it.round.number }) { "La partie $gameId n'a aucune manche" }
         gameDao.deleteRound(last.round.id)
         saveFinish(details.game, game.copy(records = game.records.dropLast(1)))
+        gameDao.touch(gameId, timeSource.now())
     }
 
     override suspend fun finishGame(gameId: Long) = database.withTransaction {
@@ -129,6 +135,11 @@ class DefaultGameRepository @Inject constructor(
         require(game.isFinished) { "La partie $gameId est déjà en cours" }
         val target = GameLifecycle.targetForResume(game.progress, newTarget)
         gameDao.updateGame(details.game.copy(target = target, finishedAt = null, finishedManually = false))
+        gameDao.touch(gameId, timeSource.now())
+    }
+
+    override suspend fun touchGame(gameId: Long) {
+        gameDao.touch(gameId, timeSource.now())
     }
 
     override suspend fun duplicateGame(gameId: Long, newTarget: Int?): Long = database.withTransaction {
@@ -138,6 +149,7 @@ class DefaultGameRepository @Inject constructor(
             details.game.copy(
                 id = 0,
                 createdAt = timeSource.now(),
+                lastActivityAt = timeSource.now(),
                 target = target,
                 finishedAt = null,
                 finishedManually = false,

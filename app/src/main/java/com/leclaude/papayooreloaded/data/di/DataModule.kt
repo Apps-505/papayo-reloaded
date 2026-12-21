@@ -4,6 +4,10 @@ import android.content.Context
 import androidx.room.Room
 import com.leclaude.papayooreloaded.core.SystemTimeSource
 import com.leclaude.papayooreloaded.core.TimeSource
+import com.leclaude.papayooreloaded.data.backup.BackupFileStore
+import com.leclaude.papayooreloaded.data.backup.BackupFiles
+import com.leclaude.papayooreloaded.data.backup.BackupRepository
+import com.leclaude.papayooreloaded.data.backup.DefaultBackupRepository
 import com.leclaude.papayooreloaded.data.db.GameDao
 import com.leclaude.papayooreloaded.data.db.LastVariantsDao
 import com.leclaude.papayooreloaded.data.db.PapayooDatabase
@@ -60,6 +64,13 @@ abstract class RepositoryModule {
     @Binds
     @Singleton
     abstract fun bindSettingsRepository(repository: DefaultSettingsRepository): SettingsRepository
+
+    @Binds
+    @Singleton
+    abstract fun bindBackupRepository(repository: DefaultBackupRepository): BackupRepository
+
+    @Binds
+    abstract fun bindBackupFileStore(files: BackupFiles): BackupFileStore
 
     @Binds
     abstract fun bindTimeSource(timeSource: SystemTimeSource): TimeSource

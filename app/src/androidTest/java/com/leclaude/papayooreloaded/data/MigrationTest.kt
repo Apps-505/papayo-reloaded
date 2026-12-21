@@ -54,6 +54,39 @@ class MigrationTest {
         database.close()
     }
 
+    @Test
+    fun migrate2To3KeepsGamesAndSettings() = runTest {
+        helper.createDatabase(TEST_DB, 2).apply {
+            execSQL(
+                "INSERT INTO players (id, name, created_at) VALUES (1, 'Camille', 0), (2, 'Paul', 0), (3, 'Julie', 0)",
+            )
+            execSQL(
+                "INSERT INTO games (id, created_at, target, finished_at, finished_manually, source_game_id, " +
+                    "variant_grand_slam, variant_payoo_one_bonus, variant_bet_penalty, variant_bet_penalty_points, " +
+                    "variant_pass_rotation, variant_pass_no_pass_round, variant_exact_score) " +
+                    "VALUES (7, 1000, 300, NULL, 0, NULL, 0, 0, NULL, NULL, NULL, 0, 0)",
+            )
+            execSQL("INSERT INTO game_players (game_id, seat, player_id) VALUES (7, 0, 2), (7, 1, 1), (7, 2, 3)")
+            execSQL("INSERT INTO app_settings (id, theme_mode) VALUES (0, 'DARK')")
+            close()
+        }
+
+        helper.runMigrationsAndValidate(TEST_DB, 3, true).close()
+
+        val database = Room.databaseBuilder(
+            InstrumentationRegistry.getInstrumentation().targetContext,
+            PapayooDatabase::class.java,
+            TEST_DB,
+        ).build()
+        val game = GameMapper.toDomain(assertNotNull(database.gameDao().get(7)))
+        // Activité inconnue avant la version 3 : la date de création en tient lieu.
+        assertEquals(1000L, game.lastActivityAt)
+        val settings = assertNotNull(database.settingsDao().get())
+        assertEquals("DARK", settings.themeMode)
+        assertEquals(null, settings.lastExportAt)
+        database.close()
+    }
+
     private companion object {
         const val TEST_DB = "migration-test"
     }

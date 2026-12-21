@@ -1,6 +1,8 @@
 package com.leclaude.papayooreloaded.screenshots
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.leclaude.papayooreloaded.data.backup.BackupReminder
+import com.leclaude.papayooreloaded.feature.home.BackupUiState
 import com.leclaude.papayooreloaded.feature.home.CurrentGameUi
 import com.leclaude.papayooreloaded.feature.home.HomeScreen
 import com.leclaude.papayooreloaded.feature.home.HomeUiState
@@ -59,5 +61,15 @@ class HomeScreenshotTest : ScreenshotTest() {
     @Config(qualifiers = "+fr")
     fun withCurrentAndRecentGamesFrench() = capture("home_games_fr") {
         HomeScreen(withGames, onNewGame = {}, onThemeMode = {})
+    }
+
+    @Test
+    fun backupReminder() = capture("home_backup_reminder") {
+        HomeScreen(
+            withGames,
+            onNewGame = {},
+            onThemeMode = {},
+            backup = BackupUiState(reminder = BackupReminder.Reminder(daysSinceExport = 34)),
+        )
     }
 }

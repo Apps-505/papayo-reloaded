@@ -1,0 +1,139 @@
+package com.leclaude.papayooreloaded.data.backup
+
+import androidx.room.withTransaction
+import com.leclaude.papayooreloaded.core.TimeSource
+import com.leclaude.papayooreloaded.data.db.GameDao
+import com.leclaude.papayooreloaded.data.db.GameEntity
+import com.leclaude.papayooreloaded.data.db.GameMapper
+import com.leclaude.papayooreloaded.data.db.PapayooDatabase
+import com.leclaude.papayooreloaded.data.db.PlayerDao
+import com.leclaude.papayooreloaded.data.db.PlayerEntity
+import com.leclaude.papayooreloaded.data.db.VariantsMapper
+import com.leclaude.papayooreloaded.domain.model.Player
+import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.domain.model.RoundDraft
+import com.leclaude.papayooreloaded.domain.rules.SavedGame
+import javax.inject.Inject
+
+/** Fusionner : ajouter ce qui manque. Remplacer : effacer les données actuelles, puis importer. */
+enum class ImportMode { MERGE, REPLACE }
+
+/** Bilan d'un import : parties ajoutées, parties déjà présentes (ignorées), joueurs créés. */
+data class ImportResult(val gamesAdded: Int, val gamesSkipped: Int, val playersAdded: Int)
+
+/** Export et import de toutes les données (joueurs et parties). */
+interface BackupRepository {
+    /** Fichier JSON de toutes les données. */
+    suspend fun export(): String
+
+    /** Vrai si l'application contient au moins un joueur ou une partie. */
+    suspend fun hasData(): Boolean
+
+    /**
+     * Importe un contenu déjà vérifié ([BackupMapper.decode]), en une transaction.
+     *
+     * Les joueurs sont rapprochés par leur nom (sans tenir compte de la casse) ; les autres sont créés.
+     * En fusion, une partie déjà présente (même date de création, mêmes joueurs aux mêmes places) est ignorée.
+     */
+    suspend fun import(content: BackupContent, mode: ImportMode): ImportResult
+}
+
+class DefaultBackupRepository @Inject constructor(
+    private val database: PapayooDatabase,
+    private val playerDao: PlayerDao,
+    private val gameDao: GameDao,
+    private val timeSource: TimeSource,
+) : BackupRepository {
+
+    override suspend fun export(): String = database.withTransaction {
+        val players = playerDao.getAll().map { Player(PlayerId(it.id), it.name) }
+        val games = gameDao.getAll().map(GameMapper::toDomain)
+        BackupMapper.encode(players, games, timeSource.now())
+    }
+
+    override suspend fun hasData(): Boolean = playerDao.getAll().isNotEmpty() || gameDao.getAll().isNotEmpty()
+
+    override suspend fun import(content: BackupContent, mode: ImportMode): ImportResult = database.withTransaction {
+        if (mode == ImportMode.REPLACE) {
+            gameDao.deleteAll()
+            playerDao.deleteAll()
+        }
+        val now = timeSource.now()
+        var playersAdded = 0
+        val playerIds = content.players.associate { player ->
+            val existing = playerDao.findByName(player.name)
+            player.id to PlayerId(
+                existing?.id
+                    ?: playerDao.insert(PlayerEntity(name = player.name, createdAt = now)).also { playersAdded++ },
+            )
+        }
+        val existingKeys = gameDao.getAll().associate { details ->
+            GameKey(details.game.createdAt, details.players.sortedBy { it.seat }.map { it.playerId }) to details.game.id
+        }
+        val gameIds = mutableMapOf<Long, Long>()
+        var skipped = 0
+        content.games.sortedBy { it.createdAt }.forEach { game ->
+            val remapped = remap(game, playerIds)
+            val existingId = existingKeys[GameKey(remapped.createdAt, remapped.setup.players.map { it.value })]
+            if (existingId != null) {
+                gameIds[game.id] = existingId
+                skipped++
+            } else {
+                gameIds[game.id] = insert(remapped, sourceGameId = game.sourceGameId?.let(gameIds::get))
+            }
+        }
+        ImportResult(gamesAdded = content.games.size - skipped, gamesSkipped = skipped, playersAdded = playersAdded)
+    }
+
+    private suspend fun insert(game: SavedGame, sourceGameId: Long?): Long {
+        val (finishedAt, manual) = GameMapper.toFinishColumns(game.finish)
+        val gameId = gameDao.createGame(
+            GameEntity(
+                createdAt = game.createdAt,
+                lastActivityAt = game.lastActivityAt,
+                target = game.target,
+                finishedAt = finishedAt,
+                finishedManually = manual,
+                sourceGameId = sourceGameId,
+                variants = VariantsMapper.toColumns(game.setup.variants),
+                firstDealerId = game.setup.firstDealer.value,
+                dealerRotation = game.setup.dealerRotation.name,
+                draftPapayooSuit = game.draft.papayooSuit?.name,
+            ),
+            game.setup.players.map { it.value },
+        )
+        game.records.forEachIndexed { index, record ->
+            gameDao.insertRoundWithScores(
+                GameMapper.toRoundEntity(gameId, index + 1, record),
+                GameMapper.toScoreEntities(record.input),
+            )
+        }
+        gameDao.insertDraftBets(GameMapper.toDraftBets(gameId, game.draft))
+        return gameId
+    }
+
+    /** Remplace les identifiants de joueurs du fichier par ceux de la base. */
+    private fun remap(game: SavedGame, ids: Map<PlayerId, PlayerId>): SavedGame {
+        fun PlayerId.mapped(): PlayerId = ids.getValue(this)
+        return game.copy(
+            setup = game.setup.copy(
+                players = game.setup.players.map { it.mapped() },
+                firstDealer = game.setup.firstDealer.mapped(),
+            ),
+            records = game.records.map { record ->
+                val input = record.input
+                record.copy(
+                    input = input.copy(
+                        trickPoints = input.trickPoints.mapKeys { it.key.mapped() },
+                        papayooHolder = input.papayooHolder?.mapped(),
+                        payooOneHolder = input.payooOneHolder?.mapped(),
+                        bets = input.bets.mapKeys { it.key.mapped() },
+                    ),
+                )
+            },
+            draft = RoundDraft(game.draft.papayooSuit, game.draft.bets.mapKeys { it.key.mapped() }),
+        )
+    }
+
+    private data class GameKey(val createdAt: Long, val seats: List<Long>)
+}

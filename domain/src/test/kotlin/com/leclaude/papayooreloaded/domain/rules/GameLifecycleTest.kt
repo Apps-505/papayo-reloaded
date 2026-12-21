@@ -62,4 +62,24 @@ class GameLifecycleTest {
         assertTrue(game.progress.isTargetReached)
         assertFalse(game.copy(finish = null).isFinished)
     }
+
+    @Test
+    fun `the current game is the unfinished game used last`() {
+        fun game(id: Long, createdAt: Long, lastActivityAt: Long, finished: Boolean = false) = SavedGame(
+            id = id,
+            createdAt = createdAt,
+            setup = setup,
+            records = emptyList(),
+            target = 300,
+            finish = if (finished) FinishState(at = lastActivityAt, manual = true) else null,
+            lastActivityAt = lastActivityAt,
+        )
+        val older = game(1, createdAt = 10, lastActivityAt = 500)
+        val newer = game(2, createdAt = 20, lastActivityAt = 30)
+        val finished = game(3, createdAt = 30, lastActivityAt = 900, finished = true)
+        assertEquals(1L, GameLifecycle.current(listOf(finished, newer, older))?.id)
+        // Activité inconnue (0, parties d'avant la version 3 de la base) : la date de création compte.
+        assertEquals(2L, GameLifecycle.current(listOf(game(1, 10, 0), game(2, 20, 0)))?.id)
+        assertNull(GameLifecycle.current(listOf(finished)))
+    }
 }

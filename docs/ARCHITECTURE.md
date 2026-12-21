@@ -70,6 +70,17 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 |---|---|---|
 | 1 | Schéma initial | — |
 | 2 | Premier donneur et sens de rotation, saisie du début de manche (`draft_bets`, `games.draft_papayoo_suit`), réglages (`app_settings`) | Automatique (`AutoMigration`), testée par `MigrationTest` |
+| 3 | Dernière activité d'une partie (`games.last_activity_at`), date du dernier export et report du rappel (`app_settings`) | Automatique, testée par `MigrationTest` |
+
+### Sauvegarde (`data/backup`, voir [ADR 0010](adr/0010-sauvegarde-json.md))
+
+| Élément | Rôle |
+|---|---|
+| `BackupFile` | Format du fichier JSON (versionné) |
+| `BackupMapper` | Données ↔ fichier ; vérification complète à la lecture (règles du domaine) |
+| `BackupRepository` | Export, import en une transaction (fusion ou remplacement) |
+| `BackupFileStore` / `BackupFiles` | Lecture et écriture des documents choisis, copie partagée par `FileProvider` |
+| `BackupReminder` | Quand afficher le rappel de sauvegarde |
 
 ### Dépôts
 
@@ -79,7 +90,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 ## Faire évoluer l'application
 
 - **Nouvel écran** : `feature/<nom>/` avec `<Nom>Screen.kt` (Route + Screen sans état) et `<Nom>ViewModel.kt`.
-- **Schéma Room** : incrémenter `PapayooDatabase.version`, ajouter une migration et son test ; committer le nouveau schéma exporté dans `app/schemas/`.
+- **Schéma Room** : incrémenter `PapayooDatabase.version`, ajouter une migration et son test. Le nouveau schéma exporté (`app/schemas/`) est committé par le workflow « Screenshot references », qui refuse toute modification d'un schéma déjà publié.
 - **Synchronisation** (plus tard) : nouvelle implémentation des interfaces de dépôts, liée dans `data/di/DataModule.kt`.
 
 ## Interface (`app/feature`, `app/ui`)
@@ -123,4 +134,4 @@ Voir [ADR 0005](adr/0005-interface.md).
 
 ## À venir
 
-- Export/import JSON des données, rappel de sauvegarde.
+- Saisie par photo des plis (V2), synchronisation entre téléphones.

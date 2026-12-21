@@ -10,6 +10,8 @@ data class FinishState(val at: Long, val manual: Boolean)
  *
  * @property sourceGameId partie d'origine si celle-ci est une copie (partie dupliquée).
  * @property draft saisie du début de la manche en cours (couleur du Papayoo, paris).
+ * @property lastActivityAt dernière utilisation (création, reprise, début de manche, manche ajoutée,
+ *   corrigée ou supprimée) ; jamais avant [createdAt].
  */
 data class SavedGame(
     val id: Long,
@@ -20,6 +22,7 @@ data class SavedGame(
     val finish: FinishState?,
     val sourceGameId: Long? = null,
     val draft: RoundDraft = RoundDraft.EMPTY,
+    val lastActivityAt: Long = createdAt,
 ) {
     val progress: GameProgress by lazy { GameEngine.progress(setup, records, target) }
 
@@ -28,6 +31,14 @@ data class SavedGame(
 
 /** Règles de fin, de reprise et de duplication d'une partie. */
 object GameLifecycle {
+
+    /**
+     * Partie en cours affichée sur l'accueil et dans les statistiques : parmi les parties non terminées,
+     * celle utilisée en dernier ; à égalité, la plus récente.
+     */
+    fun current(games: List<SavedGame>): SavedGame? = games
+        .filter { !it.isFinished }
+        .maxWithOrNull(compareBy<SavedGame> { maxOf(it.lastActivityAt, it.createdAt) }.thenBy { it.createdAt })
 
     /**
      * État de fin après l'ajout, la correction ou la suppression d'une manche.

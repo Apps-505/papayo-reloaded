@@ -1,25 +1,54 @@
 package com.leclaude.papayooreloaded.data.settings
 
+import androidx.room.withTransaction
 import com.leclaude.papayooreloaded.data.db.AppSettingsEntity
+import com.leclaude.papayooreloaded.data.db.PapayooDatabase
 import com.leclaude.papayooreloaded.data.db.SettingsDao
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
+
+/** Suivi des sauvegardes : date du dernier export, rappel reporté jusqu'à une date. */
+data class BackupSettings(val lastExportAt: Long? = null, val snoozedUntil: Long? = null)
 
 /** Réglages de l'application. */
 interface SettingsRepository {
     fun observeThemeMode(): Flow<ThemeMode>
 
     suspend fun setThemeMode(mode: ThemeMode)
+
+    fun observeBackup(): Flow<BackupSettings>
+
+    /** Note un export réussi : le rappel de sauvegarde repart de cette date. */
+    suspend fun setLastExport(at: Long)
+
+    /** Reporte le rappel de sauvegarde jusqu'à [until]. */
+    suspend fun snoozeBackupReminder(until: Long)
 }
 
-class DefaultSettingsRepository @Inject constructor(private val settingsDao: SettingsDao) : SettingsRepository {
+class DefaultSettingsRepository @Inject constructor(
+    private val database: PapayooDatabase,
+    private val settingsDao: SettingsDao,
+) : SettingsRepository {
 
     override fun observeThemeMode(): Flow<ThemeMode> = settingsDao.observe().map { settings ->
         settings?.themeMode?.let { stored -> ThemeMode.entries.firstOrNull { it.name == stored } } ?: ThemeMode.SYSTEM
     }
 
-    override suspend fun setThemeMode(mode: ThemeMode) {
-        settingsDao.save(AppSettingsEntity(themeMode = mode.name))
+    override suspend fun setThemeMode(mode: ThemeMode) = update { it.copy(themeMode = mode.name) }
+
+    override fun observeBackup(): Flow<BackupSettings> = settingsDao.observe().map { settings ->
+        BackupSettings(lastExportAt = settings?.lastExportAt, snoozedUntil = settings?.backupSnoozedUntil)
+    }
+
+    override suspend fun setLastExport(at: Long) = update { it.copy(lastExportAt = at, backupSnoozedUntil = null) }
+
+    override suspend fun snoozeBackupReminder(until: Long) = update { it.copy(backupSnoozedUntil = until) }
+
+    /** Lit, modifie et enregistre la ligne de réglages, sans toucher aux autres colonnes. */
+    private suspend fun update(change: (AppSettingsEntity) -> AppSettingsEntity) {
+        database.withTransaction {
+            settingsDao.save(change(settingsDao.get() ?: AppSettingsEntity(themeMode = null)))
+        }
     }
 }

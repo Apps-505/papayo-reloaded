@@ -1,7 +1,10 @@
 package com.leclaude.papayooreloaded.feature.home
 
+import android.content.Intent
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -18,23 +21,21 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.DropdownMenu
-import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Scaffold
+import androidx.compose.material3.SnackbarHost
+import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -46,6 +47,7 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leclaude.papayooreloaded.R
+import com.leclaude.papayooreloaded.data.backup.BackupFiles
 import com.leclaude.papayooreloaded.data.settings.ThemeMode
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
@@ -61,14 +63,45 @@ fun HomeRoute(
     onOpenGame: (Long) -> Unit,
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
+    backupViewModel: BackupViewModel = hiltViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val backup by backupViewModel.uiState.collectAsStateWithLifecycle()
+    val context = LocalContext.current
+    val exportLauncher = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument(BackupFiles.MIME_TYPE),
+    ) { uri -> uri?.let { backupViewModel.exportTo(it.toString()) } }
+    val importLauncher = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+        uri?.let { backupViewModel.importFrom(it.toString()) }
+    }
+    val shareTitle = stringResource(R.string.backup_share)
+    LaunchedEffect(backup.shareUri) {
+        backup.shareUri?.let { uri ->
+            val send = Intent(Intent.ACTION_SEND)
+                .setType(BackupFiles.MIME_TYPE)
+                .putExtra(Intent.EXTRA_STREAM, Uri.parse(uri))
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            context.startActivity(Intent.createChooser(send, shareTitle))
+            backupViewModel.onShared()
+        }
+    }
     HomeScreen(
         state = state,
         onNewGame = onNewGame,
         onThemeMode = viewModel::setThemeMode,
         modifier = modifier,
         onOpenGame = onOpenGame,
+        backup = backup,
+        backupActions = BackupActions(
+            onExportToFolder = { exportLauncher.launch(backupViewModel.suggestedFileName()) },
+            onShare = backupViewModel::share,
+            // Certains gestionnaires de fichiers ne reconnaissent pas le type JSON : tous les fichiers sont proposés.
+            onImport = { importLauncher.launch(arrayOf(BackupFiles.MIME_TYPE, "*/*")) },
+            onSnooze = backupViewModel::snoozeReminder,
+            onConfirmImport = backupViewModel::confirmImport,
+            onDismissImport = backupViewModel::dismissImport,
+            onMessageShown = backupViewModel::messageShown,
+        ),
     )
 }
 
@@ -80,8 +113,18 @@ fun HomeScreen(
     onThemeMode: (ThemeMode) -> Unit,
     modifier: Modifier = Modifier,
     onOpenGame: (Long) -> Unit = {},
+    backup: BackupUiState = BackupUiState(),
+    backupActions: BackupActions = BackupActions(),
 ) {
-    Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
+    val snackbar = remember { SnackbarHostState() }
+    backup.message?.let { message ->
+        val text = backupMessageText(message)
+        LaunchedEffect(message) {
+            snackbar.showSnackbar(text)
+            backupActions.onMessageShown()
+        }
+    }
+    Scaffold(modifier = modifier.fillMaxSize(), snackbarHost = { SnackbarHost(snackbar) }) { innerPadding ->
         LazyColumn(
             contentPadding = PaddingValues(
                 start = 20.dp,
@@ -100,26 +143,21 @@ fun HomeScreen(
                             .weight(1f)
                             .semantics { heading() },
                     )
-                    ThemeMenu(current = state.themeMode, onSelect = onThemeMode)
+                    HomeMenu(
+                        theme = state.themeMode,
+                        onTheme = onThemeMode,
+                        busy = backup.busy,
+                        actions = backupActions,
+                    )
                 }
+            }
+            backup.reminder?.let { reminder ->
+                item(key = "backup") { BackupBanner(reminder, backup.busy, backupActions) }
             }
             state.currentGame?.let { game ->
                 item(key = "current") { CurrentGameCard(game, onOpen = { onOpenGame(game.gameId) }) }
             }
-            item(key = "new") {
-                Button(
-                    onClick = onNewGame,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-                ) {
-                    Icon(painterResource(R.drawable.ic_add), contentDescription = null)
-                    Spacer(Modifier.width(8.dp))
-                    Text(stringResource(R.string.home_new_game), style = MaterialTheme.typography.labelLarge)
-                }
-            }
+            item(key = "new") { NewGameButton(onNewGame) }
             item(key = "recentTitle") { SectionTitle(stringResource(R.string.home_recent_games)) }
             if (state.recentGames.isEmpty() && !state.loading) {
                 item(key = "empty") {
@@ -133,32 +171,22 @@ fun HomeScreen(
             items(state.recentGames, key = { it.gameId }) { RecentGameRow(it, onOpen = { onOpenGame(it.gameId) }) }
         }
     }
+    backup.importRequest?.let { ImportDialog(it, backupActions) }
 }
 
-/** Choix du thème : comme le téléphone, clair ou sombre. */
 @Composable
-private fun ThemeMenu(current: ThemeMode, onSelect: (ThemeMode) -> Unit) {
-    var expanded by remember { mutableStateOf(false) }
-    Box {
-        IconButton(onClick = { expanded = true }) {
-            Icon(painterResource(R.drawable.ic_theme), contentDescription = stringResource(R.string.theme_menu))
-        }
-        DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            listOf(
-                ThemeMode.SYSTEM to R.string.theme_system,
-                ThemeMode.LIGHT to R.string.theme_light,
-                ThemeMode.DARK to R.string.theme_dark,
-            ).forEach { (mode, label) ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(label)) },
-                    leadingIcon = { RadioButton(selected = mode == current, onClick = null) },
-                    onClick = {
-                        onSelect(mode)
-                        expanded = false
-                    },
-                )
-            }
-        }
+private fun NewGameButton(onNewGame: () -> Unit) {
+    Button(
+        onClick = onNewGame,
+        modifier = Modifier
+            .fillMaxWidth()
+            .heightIn(min = 56.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
+    ) {
+        Icon(painterResource(R.drawable.ic_add), contentDescription = null)
+        Spacer(Modifier.width(8.dp))
+        Text(stringResource(R.string.home_new_game), style = MaterialTheme.typography.labelLarge)
     }
 }
 

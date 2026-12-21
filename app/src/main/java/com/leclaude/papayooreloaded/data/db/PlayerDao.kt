@@ -11,6 +11,12 @@ interface PlayerDao {
     @Query("SELECT * FROM players ORDER BY name COLLATE NOCASE")
     fun observeAll(): Flow<List<PlayerEntity>>
 
+    @Query("SELECT * FROM players")
+    suspend fun getAll(): List<PlayerEntity>
+
+    @Query("DELETE FROM players")
+    suspend fun deleteAll()
+
     @Query("SELECT * FROM players WHERE name = :name COLLATE NOCASE LIMIT 1")
     suspend fun findByName(name: String): PlayerEntity?
 

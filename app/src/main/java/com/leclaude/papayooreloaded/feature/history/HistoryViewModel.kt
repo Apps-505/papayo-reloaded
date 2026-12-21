@@ -51,7 +51,7 @@ class HistoryViewModel @Inject constructor(
      */
     fun resume(game: HistoryGameUi) {
         when {
-            !game.finished -> _openGame.value = game.gameId
+            !game.finished -> run(game.gameId) { gameRepository.touchGame(game.gameId) }
             !game.targetReached -> run(game.gameId) { gameRepository.resumeGame(game.gameId) }
             else -> controls.update { it.copy(targetRequest = request(game, TargetAction.RESUME)) }
         }

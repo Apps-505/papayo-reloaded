@@ -19,11 +19,13 @@ import androidx.room.RoomDatabase
         DraftBetEntity::class,
         AppSettingsEntity::class,
     ],
-    version = 2,
+    version = 3,
     exportSchema = true,
     autoMigrations = [
         // 2 : premier donneur, sens de rotation, saisie du début de manche, réglages (colonnes et tables ajoutées).
         AutoMigration(from = 1, to = 2),
+        // 3 : dernière activité d'une partie, dernier export, report du rappel de sauvegarde (colonnes ajoutées).
+        AutoMigration(from = 2, to = 3),
     ],
 )
 abstract class PapayooDatabase : RoomDatabase() {

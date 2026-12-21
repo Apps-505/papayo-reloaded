@@ -1,7 +1,8 @@
 name: Screenshot references
 
-# Enregistre les captures de référence des tests d'écran (Roborazzi) et les committe sur la branche choisie.
-# À lancer à la main (onglet Actions › Run workflow) après une modification volontaire de l'interface.
+# Enregistre les captures de référence des tests d'écran (Roborazzi) et les committe sur la branche choisie,
+# avec le schéma Room d'une nouvelle version de la base s'il vient d'être généré.
+# À lancer à la main (onglet Actions › Run workflow) après une modification volontaire de l'interface ou du schéma.
 on:
   workflow_dispatch:
 
@@ -28,10 +29,16 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          git add app/src/test/snapshots
+          # Un schéma déjà publié ne doit jamais changer : seule une nouvelle version peut être ajoutée.
+          if [ -n "$(git diff --name-only app/schemas)" ]; then
+            echo "::error::Schéma Room existant modifié : incrémenter la version de la base au lieu de le changer"
+            git diff app/schemas
+            exit 1
+          fi
+          git add app/src/test/snapshots app/schemas
           if git diff --cached --quiet; then
-            echo "Captures inchangées."
+            echo "Captures et schémas inchangés."
           else
-            git commit -m "Update screenshot references"
+            git commit -m "Update screenshot references and Room schemas"
             git push
           fi

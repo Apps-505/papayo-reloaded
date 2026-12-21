@@ -42,6 +42,16 @@ abstract class GameDao {
     @Query("DELETE FROM rounds WHERE id = :roundId")
     abstract suspend fun deleteRound(roundId: Long)
 
+    @Transaction
+    @Query("SELECT * FROM games ORDER BY created_at, id")
+    abstract suspend fun getAll(): List<GameWithDetails>
+
+    @Query("DELETE FROM games")
+    abstract suspend fun deleteAll()
+
+    @Query("UPDATE games SET last_activity_at = :at WHERE id = :gameId")
+    abstract suspend fun touch(gameId: Long, at: Long)
+
     @Query("DELETE FROM games WHERE id = :gameId")
     abstract suspend fun deleteGame(gameId: Long)
 

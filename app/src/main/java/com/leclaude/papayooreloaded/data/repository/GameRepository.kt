@@ -58,6 +58,9 @@ interface GameRepository {
      */
     suspend fun resumeGame(gameId: Long, newTarget: Int? = null)
 
+    /** Note que la partie vient d'être ouverte pour être jouée : elle devient la partie en cours de l'accueil. */
+    suspend fun touchGame(gameId: Long)
+
     /**
      * Crée une copie en cours de la partie, avec toutes ses manches (marquées héritées)
      * et la même cible, ou [newTarget] (mêmes conditions que [resumeGame]). Renvoie l'id de la copie.

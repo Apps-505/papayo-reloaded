@@ -54,6 +54,8 @@ data class GameEntity(
     @ColumnInfo(name = "dealer_rotation") val dealerRotation: String? = null,
     /** Couleur du Papayoo saisie au début de la manche en cours. */
     @ColumnInfo(name = "draft_papayoo_suit") val draftPapayooSuit: String? = null,
+    /** Dernière utilisation (millisecondes) ; 0 (parties d'avant la version 3 du schéma) : inconnue. */
+    @ColumnInfo(name = "last_activity_at", defaultValue = "0") val lastActivityAt: Long = 0,
 )
 
 /** Place d'un joueur autour de la table : `seat` croît dans le sens des aiguilles d'une montre. */
@@ -192,6 +194,10 @@ data class AppSettingsEntity(
     @PrimaryKey val id: Int = SINGLE_ROW_ID,
     /** Thème choisi (`ThemeMode`) ; null : suivre le téléphone. */
     @ColumnInfo(name = "theme_mode") val themeMode: String?,
+    /** Date du dernier export des données ; null : jamais exporté. */
+    @ColumnInfo(name = "last_export_at") val lastExportAt: Long? = null,
+    /** Rappel de sauvegarde reporté jusqu'à cette date. */
+    @ColumnInfo(name = "backup_snoozed_until") val backupSnoozedUntil: Long? = null,
 ) {
     companion object {
         const val SINGLE_ROW_ID = 0

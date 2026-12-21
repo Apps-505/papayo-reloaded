@@ -27,6 +27,7 @@ object GameMapper {
                 papayooSuit = game.draftPapayooSuit?.let(Suit::valueOf),
                 bets = details.draftBets.associate { PlayerId(it.playerId) to it.bet },
             ),
+            lastActivityAt = maxOf(game.lastActivityAt, game.createdAt),
         )
     }
 
