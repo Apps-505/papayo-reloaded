@@ -35,7 +35,9 @@ kotlin {
     }
 }
 
-// Ressources dans src/commonMain/composeResources : la classe Res n'est générée que pour ce jeu de sources.
+// Ressources dans src/commonMain/composeResources. La classe Res n'est générée d'office que si la bibliothèque
+// de ressources est une dépendance de commonMain ; ici elle est dans wasmJsMain, d'où « always ».
 compose.resources {
     packageOfResClass = "com.leclaude.papayooreloaded.web.resources"
+    generateResClass = always
 }
