@@ -1,7 +1,6 @@
 package com.leclaude.papayooreloaded.feature.home
 
 import android.content.Intent
-import android.net.Uri
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.layout.Arrangement
@@ -44,6 +43,7 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.net.toUri
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leclaude.papayooreloaded.R
@@ -79,7 +79,7 @@ fun HomeRoute(
         backup.shareUri?.let { uri ->
             val send = Intent(Intent.ACTION_SEND)
                 .setType(BackupFiles.MIME_TYPE)
-                .putExtra(Intent.EXTRA_STREAM, Uri.parse(uri))
+                .putExtra(Intent.EXTRA_STREAM, uri.toUri())
                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             context.startActivity(Intent.createChooser(send, shareTitle))
             backupViewModel.onShared()

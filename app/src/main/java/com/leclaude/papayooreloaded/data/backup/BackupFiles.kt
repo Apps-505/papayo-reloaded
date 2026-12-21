@@ -1,8 +1,8 @@
 package com.leclaude.papayooreloaded.data.backup
 
 import android.content.Context
-import android.net.Uri
 import androidx.core.content.FileProvider
+import androidx.core.net.toUri
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
@@ -39,13 +39,13 @@ class BackupFiles @Inject constructor(@ApplicationContext private val context: C
 
     override suspend fun write(uri: String, text: String) = withContext(Dispatchers.IO) {
         val stream =
-            context.contentResolver.openOutputStream(Uri.parse(uri), "wt") ?: throw IOException("Fichier inaccessible")
+            context.contentResolver.openOutputStream(uri.toUri(), "wt") ?: throw IOException("Fichier inaccessible")
         stream.bufferedWriter().use { it.write(text) }
     }
 
     override suspend fun read(uri: String): String = withContext(Dispatchers.IO) {
         val stream =
-            context.contentResolver.openInputStream(Uri.parse(uri)) ?: throw IOException("Fichier inaccessible")
+            context.contentResolver.openInputStream(uri.toUri()) ?: throw IOException("Fichier inaccessible")
         stream.bufferedReader().use { it.readText() }
     }
 
