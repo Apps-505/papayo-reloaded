@@ -27,6 +27,10 @@ subprojects {
 
     extensions.configure<KtlintExtension> {
         version.set(ktlintVersion)
+        // Le code généré (Room, KSP) n'est pas vérifié.
+        filter {
+            exclude { it.file.path.contains("${File.separator}build${File.separator}") }
+        }
     }
 
     extensions.configure<DetektExtension> {
