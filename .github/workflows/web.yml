@@ -65,13 +65,24 @@ jobs:
           CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
         run: |
-          STATUS=$(curl -s -o /dev/null -w '%{http_code}' \
+          API=https://api.cloudflare.com/client/v4
+          STATUS=$(curl -s -o project.json -w '%{http_code}' \
             -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
-            "https://api.cloudflare.com/client/v4/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT")
+            "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/pages/projects/$PROJECT")
           case "$STATUS" in
             200) echo "exists=true" >> "$GITHUB_OUTPUT" ;;
             404) echo "exists=false" >> "$GITHUB_OUTPUT" ;;
-            *) echo "::error::Accès à Cloudflare refusé (HTTP $STATUS) : vérifier les secrets et la permission du jeton"; exit 1 ;;
+            *)
+              # Diagnostic sans afficher de secret : erreurs renvoyées par Cloudflare et validité du jeton.
+              echo "::error::Accès à Cloudflare refusé (HTTP $STATUS) : vérifier les secrets et la permission du jeton"
+              jq -c '.errors' project.json || true
+              echo "Jeton de compte :"
+              curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+                "$API/accounts/$CLOUDFLARE_ACCOUNT_ID/tokens/verify" | jq -c '{success, errors, status: .result.status}' || true
+              echo "Jeton utilisateur :"
+              curl -s -H "Authorization: Bearer $CLOUDFLARE_API_TOKEN" \
+                "$API/user/tokens/verify" | jq -c '{success, errors, status: .result.status}' || true
+              exit 1 ;;
           esac
 
       - name: Création du projet Cloudflare
