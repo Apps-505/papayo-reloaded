@@ -4,6 +4,7 @@
 
 Avant tout travail, lire en entier les règles communes des projets Apps-505 : [`RULES.md`](https://github.com/Apps-505/standards/blob/main/RULES.md) ([texte brut](https://raw.githubusercontent.com/Apps-505/standards/main/RULES.md)). Elles s'appliquent ici : façon de travailler avec le propriétaire, PR et fusion automatique, tests, données, documentation, pièges connus.
 
+- Dans Claude Code, le hook de démarrage `.claude/hooks/regles-communes.sh` charge `RULES.md` dans le contexte à chaque session, et avertit s'il est inaccessible.
 - **Si `RULES.md` est inaccessible**, commencer la réponse par un avertissement au propriétaire (« ⚠️ Règles communes inaccessibles : … ») et ne pas deviner leur contenu.
 - Ce fichier ne contient que ce qui est propre à papayo-reloaded. Si une règle d'ici contredit une règle commune, le signaler et demander au propriétaire laquelle suivre.
 
