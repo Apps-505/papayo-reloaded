@@ -15,6 +15,12 @@ import kotlinx.coroutines.flow.Flow
  * une opération refusée lève une [IllegalArgumentException].
  */
 interface GameRepository {
+    /**
+     * Identifiant de chaque partie qui vient de se terminer (cible atteinte ou arrêt manuel) pendant que
+     * l'application est ouverte : déclenche la sauvegarde de fin de partie.
+     */
+    val finishedGames: Flow<Long>
+
     /** Toutes les parties, de la plus récente à la plus ancienne. */
     fun observeGames(): Flow<List<SavedGame>>
 

@@ -25,6 +25,8 @@ import com.leclaude.papayooreloaded.domain.rules.RoundRules
 import com.leclaude.papayooreloaded.domain.rules.RoundScorer
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.asSharedFlow
 import kotlinx.coroutines.flow.map
 
 class DefaultGameRepository(
@@ -33,6 +35,10 @@ class DefaultGameRepository(
     private val lastVariantsDao: LastVariantsDao,
     private val timeSource: TimeSource,
 ) : GameRepository {
+
+    private val finished = MutableSharedFlow<Long>(extraBufferCapacity = FINISH_EVENTS_BUFFER)
+
+    override val finishedGames: Flow<Long> = finished.asSharedFlow()
 
     override fun observeGames(): Flow<List<SavedGame>> =
         gameDao.observeAll().map { games -> games.map(GameMapper::toDomain) }
@@ -152,6 +158,7 @@ class DefaultGameRepository(
         val (details, game) = load(gameId)
         require(!game.isFinished) { "La partie $gameId est déjà terminée" }
         gameDao.updateGame(details.game.copy(finishedAt = timeSource.now(), finishedManually = true))
+        finished.tryEmit(gameId)
     }
 
     override suspend fun resumeGame(gameId: Long, newTarget: Int?) = database.withWriteTransaction {
@@ -219,11 +226,16 @@ class DefaultGameRepository(
         if (finish != updated.finish) {
             val (finishedAt, manual) = GameMapper.toFinishColumns(finish)
             gameDao.updateGame(entity.copy(finishedAt = finishedAt, finishedManually = manual))
+            if (updated.finish == null && finish != null) finished.tryEmit(entity.id)
         }
     }
 
     private fun requireValid(input: RoundInput, rules: RoundRules) {
         val errors = RoundScorer.validate(input, rules.players, rules.variants)
         require(errors.isEmpty()) { "Saisie de manche invalide : $errors" }
+    }
+
+    private companion object {
+        const val FINISH_EVENTS_BUFFER = 8
     }
 }

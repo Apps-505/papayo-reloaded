@@ -10,7 +10,14 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Ajouté
 
-- Version web (lot 2) : module `web` (navigateur, WebAssembly) avec la même interface ; base SQLite dans le navigateur (Room 3, Web Worker SQLite WASM, stockage OPFS) ; boutons Précédent/Suivant et adresse (`#partie/12`) reliés à la navigation ; contenu centré et limité en largeur sur grand écran ; police de symboles pour ♠ ♥ ♦ ♣ et les flèches. Build web dans la CI, téléchargeable en artefact. Sauvegarde par fichier sur le web : lot 3.
+- Sauvegarde et version web complète (lot 3) :
+  - sauvegarde complète à chaque fin de partie : automatique (appli Android, Chrome, Edge) dans un fichier choisi à la première fin de partie et modifiable dans le menu ⋮, ou proposée à chaque fois (Safari, Firefox, case « Ne plus proposer ») ; le rappel de 30 jours disparaît tant que la sauvegarde automatique est active ;
+  - export, partage et import dans la version web ;
+  - proposition de restaurer une sauvegarde quand l'appli est vide (« Commencer sans » : plus de proposition) ;
+  - version web hors ligne (tout est mis en cache, icônes comprises), installable sur l'écran d'accueil (menu ⋮ → « Installer l'appli » ou instructions pour iPhone), bandeau « Nouvelle version disponible » ; demande de protection des données au navigateur, avec un message « Pensez à sauvegarder régulièrement » s'il refuse ;
+  - « À propos » (version, licences) dans le menu ⋮.
+  - Schéma de base version 6.
+- Version web (lot 2) : module `web` (navigateur, WebAssembly) avec la même interface ; base SQLite dans le navigateur (Room 3, Web Worker SQLite WASM, stockage OPFS) ; boutons Précédent/Suivant et adresse (`#partie/12`) reliés à la navigation ; contenu centré et limité en largeur sur grand écran ; police de symboles pour ♠ ♥ ♦ ♣ et les flèches. Build web dans la CI, téléchargeable en artefact.
 - Icônes des joueurs (Fluent Emoji : animaux, plantes, objets) : tirée au hasard à la création (sans doublon tant qu'il en reste), modifiable dans l'onglet Joueurs, les statistiques et la fenêtre « Nouveau joueur » ; sélecteur à onglets avec recherche. Schéma de base version 5 ; l'icône est dans les sauvegardes.
 - Graphe de progression : échelle sur le plus haut score atteint (+10 %), bouton « Voir la cible » (masqué à partir de 80 % de la cible).
 - Modifier une partie en cours (bouton ✎) : cible, variantes et cible (même pendant une manche commencée, sans effacer son début), joueurs (arrivée avec un score proposé à la moyenne, départ, retour, ordre), donneur et sens ; à partir de la prochaine manche, chaque manche garde ses règles ; trace dans le tableau des manches. Schéma de base version 4 et format de sauvegarde version 2 (les sauvegardes version 1 restent importables).

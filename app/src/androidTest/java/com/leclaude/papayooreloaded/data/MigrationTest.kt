@@ -8,9 +8,12 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.leclaude.papayooreloaded.data.db.GameMapper
 import com.leclaude.papayooreloaded.data.db.PapayooDatabase
+import com.leclaude.papayooreloaded.data.settings.BackupSettings
+import com.leclaude.papayooreloaded.data.settings.DefaultSettingsRepository
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
 import org.junit.Rule
@@ -141,6 +144,26 @@ class MigrationTest {
             .build()
         val player = assertNotNull(database.playerDao().findByName("Camille"))
         assertEquals(null, player.icon)
+        database.close()
+    }
+
+    @Test
+    fun migrate5To6KeepsSettingsAndDefaultsTheBackupOptions() = runTest {
+        helper.createDatabase(5).apply {
+            execSQL("INSERT INTO app_settings (id, theme_mode, last_export_at) VALUES (0, 'DARK', 100)")
+            close()
+        }
+
+        helper.runMigrationsAndValidate(6).close()
+
+        val database = Room.databaseBuilder<PapayooDatabase>(instrumentation.targetContext, file.absolutePath)
+            .setDriver(AndroidSQLiteDriver())
+            .build()
+        val settings = DefaultSettingsRepository(database, database.settingsDao())
+        assertEquals(
+            BackupSettings(lastExportAt = 100, snoozedUntil = null),
+            settings.observeBackup().first(),
+        )
         database.close()
     }
 

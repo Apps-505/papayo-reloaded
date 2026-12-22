@@ -48,7 +48,7 @@ jobs:
         uses: actions/upload-artifact@v7
         with:
           name: web-smoke-screenshot
-          path: web/smoke/smoke-screenshot.png
+          path: web/smoke/smoke-*.png
           if-no-files-found: ignore
 
       # Les versions des paquets npm de la version web sont figées dans le dépôt.

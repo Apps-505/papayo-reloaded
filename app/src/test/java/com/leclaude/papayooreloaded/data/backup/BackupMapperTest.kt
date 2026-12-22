@@ -80,5 +80,7 @@ class BackupMapperTest {
         assertEquals(BackupReminder.Reminder(35), assertNotNull(BackupReminder.check(40 * day, exported, games)))
         assertNull(BackupReminder.check(40 * day, exported.copy(snoozedUntil = 41 * day), games))
         assertNull(BackupReminder.check(400 * day, BackupSettings(), emptyList()))
+        // Sauvegarde automatique active : pas de rappel.
+        assertNull(BackupReminder.check(30 * day, BackupSettings(), games, autoBackupActive = true))
     }
 }

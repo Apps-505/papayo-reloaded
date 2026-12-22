@@ -2,7 +2,9 @@
 // Sert le site avec les en-têtes de _headers, l'ouvre dans Chrome sans écran et vérifie :
 // - aucune erreur JavaScript ni erreur dans la console ;
 // - la page est isolée (nécessaire à la base SQLite) ;
-// - la base papayoo.db est créée dans l'espace de fichiers privé du site (OPFS) et survit au rechargement.
+// - la base papayoo.db est créée dans l'espace de fichiers privé du site (OPFS) et survit au rechargement ;
+// - le pont papayoo-web.js est chargé, le service worker installé, tous les fichiers listés pour le hors ligne ;
+// - le site se recharge sans réseau (version hors ligne), base comprise.
 // Capture d'écran : smoke-screenshot.png.
 import { createServer } from 'node:http'
 import { readdir, readFile } from 'node:fs/promises'
@@ -21,6 +23,9 @@ const types = {
     '.ttf': 'font/ttf',
     '.xml': 'application/xml',
     '.cvr': 'application/octet-stream',
+    '.png': 'image/png',
+    '.svg': 'image/svg+xml',
+    '.webmanifest': 'application/manifest+json',
 }
 
 const server = createServer(async (req, res) => {
@@ -43,8 +48,10 @@ console.log(`Site : ${(await readdir(root)).join(', ')}`)
 await new Promise((resolve) => server.listen(port, resolve))
 
 const problems = []
+let offline = false
 const browser = await chromium.launch({ channel: 'chrome' })
-const page = await browser.newPage({ viewport: { width: 412, height: 915 } })
+const context = await browser.newContext({ viewport: { width: 412, height: 915 } })
+const page = await context.newPage()
 page.on('pageerror', (e) => problems.push(`Erreur JavaScript : ${e.message}`))
 page.on('console', (m) => {
     console.log(`[console.${m.type()}] ${m.text()}`)
@@ -54,7 +61,7 @@ page.on('console', (m) => {
 page.on('response', (r) => {
     if (r.status() >= 400) problems.push(`Ressource introuvable (${r.status()}) : ${r.url()}`)
 })
-page.on('requestfailed', (r) => problems.push(`Requête échouée : ${r.url()}`))
+page.on('requestfailed', (r) => problems.push(`Requête échouée${offline ? ' hors ligne' : ''} : ${r.url()}`))
 
 const opfsFiles = () => page.evaluate(async () => {
     const names = []
@@ -82,6 +89,34 @@ try {
     await page.waitForTimeout(5000)
     if (!(await waitForDatabase())) problems.push('Base papayoo.db perdue après rechargement')
     console.log(`Adresse après chargement : ${page.url()}`)
+
+    // Version hors ligne : service worker actif et fichiers en cache.
+    if (!(await page.evaluate(() => typeof window.papayooWeb === 'object'))) problems.push('Pont papayoo-web.js absent')
+    const files = JSON.parse(await readFile(join(root, 'offline-files.json'), 'utf8'))
+    if (!files.includes('index.html') || !files.some((f) => f.endsWith('.wasm')) || !files.some((f) => f.includes('icon_'))) {
+        problems.push(`Liste hors ligne incomplète (${files.length} fichiers)`)
+    }
+    if ((await readFile(join(root, 'sw.js'), 'utf8')).includes('__PAPAYOO_VERSION__')) problems.push('sw.js sans version')
+    const active = await page.evaluate(async () => {
+        const registration = await navigator.serviceWorker.ready
+        return registration.active?.state
+    })
+    console.log(`Service worker : ${active}`)
+    const cached = await page.evaluate(async () => {
+        const keys = await caches.keys()
+        const cache = await caches.open(keys.find((k) => k.startsWith('papayoo-')))
+        return (await cache.keys()).length
+    })
+    console.log(`Fichiers en cache : ${cached} / ${files.length}`)
+    if (cached < files.length) problems.push(`Cache incomplet : ${cached} / ${files.length}`)
+
+    offline = true
+    await context.setOffline(true)
+    await page.reload()
+    await page.waitForTimeout(5000)
+    if (!(await page.evaluate(() => crossOriginIsolated))) problems.push('Hors ligne : page non isolée')
+    if (!(await waitForDatabase())) problems.push('Hors ligne : base papayoo.db inaccessible')
+    await page.screenshot({ path: 'smoke-offline.png' })
 } finally {
     await browser.close()
     server.close()

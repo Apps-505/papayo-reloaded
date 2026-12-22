@@ -32,8 +32,12 @@ import com.leclaude.papayooreloaded.data.backup.BackupError
 import com.leclaude.papayooreloaded.data.backup.BackupReminder
 import com.leclaude.papayooreloaded.data.backup.ImportMode
 import com.leclaude.papayooreloaded.data.settings.ThemeMode
+import com.leclaude.papayooreloaded.platform.BackupMode
+import com.leclaude.papayooreloaded.platform.InstallOption
 import com.leclaude.papayooreloaded.resources.Res
+import com.leclaude.papayooreloaded.resources.about
 import com.leclaude.papayooreloaded.resources.action_cancel
+import com.leclaude.papayooreloaded.resources.backup_auto_file
 import com.leclaude.papayooreloaded.resources.backup_export
 import com.leclaude.papayooreloaded.resources.backup_export_failed
 import com.leclaude.papayooreloaded.resources.backup_export_folder
@@ -48,6 +52,7 @@ import com.leclaude.papayooreloaded.resources.backup_import_unreadable
 import com.leclaude.papayooreloaded.resources.backup_imported
 import com.leclaude.papayooreloaded.resources.backup_later
 import com.leclaude.papayooreloaded.resources.backup_merge
+import com.leclaude.papayooreloaded.resources.backup_propose_enable
 import com.leclaude.papayooreloaded.resources.backup_reminder_days
 import com.leclaude.papayooreloaded.resources.backup_reminder_never
 import com.leclaude.papayooreloaded.resources.backup_reminder_text
@@ -56,17 +61,28 @@ import com.leclaude.papayooreloaded.resources.backup_share
 import com.leclaude.papayooreloaded.resources.backup_skipped
 import com.leclaude.papayooreloaded.resources.home_menu
 import com.leclaude.papayooreloaded.resources.ic_more
+import com.leclaude.papayooreloaded.resources.install_app
 import com.leclaude.papayooreloaded.resources.theme_dark
 import com.leclaude.papayooreloaded.resources.theme_light
 import com.leclaude.papayooreloaded.resources.theme_menu
 import com.leclaude.papayooreloaded.resources.theme_system
+import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 
-/** Menu ⋮ de l'accueil : thème, export (dossier ou partage), import. */
+/**
+ * Menu ⋮ de l'accueil : thème, export (dossier ou partage), import, sauvegarde de fin de partie, installation,
+ * À propos. [onDialog] ouvre la fenêtre À propos ou les instructions d'installation sur iPhone.
+ */
 @Composable
-internal fun HomeMenu(theme: ThemeMode, onTheme: (ThemeMode) -> Unit, busy: Boolean, actions: BackupActions) {
+internal fun HomeMenu(
+    theme: ThemeMode,
+    onTheme: (ThemeMode) -> Unit,
+    backup: BackupUiState,
+    actions: BackupActions,
+    onDialog: (HomeDialog) -> Unit,
+) {
     var expanded by remember { mutableStateOf(false) }
     fun close(action: () -> Unit) {
         expanded = false
@@ -77,41 +93,57 @@ internal fun HomeMenu(theme: ThemeMode, onTheme: (ThemeMode) -> Unit, busy: Bool
             Icon(painterResource(Res.drawable.ic_more), contentDescription = stringResource(Res.string.home_menu))
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
-            Text(
-                text = stringResource(Res.string.theme_menu),
-                style = MaterialTheme.typography.labelMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
-            )
-            listOf(
-                ThemeMode.SYSTEM to Res.string.theme_system,
-                ThemeMode.LIGHT to Res.string.theme_light,
-                ThemeMode.DARK to Res.string.theme_dark,
-            ).forEach { (mode, label) ->
-                DropdownMenuItem(
-                    text = { Text(stringResource(label)) },
-                    leadingIcon = { RadioButton(selected = mode == theme, onClick = null) },
-                    onClick = { close { onTheme(mode) } },
-                )
+            ThemeItems(theme) { mode -> close { onTheme(mode) } }
+            HorizontalDivider()
+            val busy = backup.busy
+            MenuItem(Res.string.backup_export_folder, !busy) { close(actions.onExportToFolder) }
+            MenuItem(Res.string.backup_share, !busy) { close(actions.onShare) }
+            MenuItem(Res.string.backup_import, !busy) { close(actions.onImport) }
+            when {
+                backup.backupMode == BackupMode.AUTO ->
+                    MenuItem(Res.string.backup_auto_file, !busy) { close(actions.onChooseAutoFile) }
+
+                !backup.proposeBackup -> MenuItem(Res.string.backup_propose_enable) { close(actions.onEnablePropose) }
             }
             HorizontalDivider()
-            DropdownMenuItem(
-                text = { Text(stringResource(Res.string.backup_export_folder)) },
-                enabled = !busy,
-                onClick = { close(actions.onExportToFolder) },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(Res.string.backup_share)) },
-                enabled = !busy,
-                onClick = { close(actions.onShare) },
-            )
-            DropdownMenuItem(
-                text = { Text(stringResource(Res.string.backup_import)) },
-                enabled = !busy,
-                onClick = { close(actions.onImport) },
-            )
+            when (backup.installOption) {
+                InstallOption.PROMPT -> MenuItem(Res.string.install_app) { close(actions.onInstall) }
+
+                InstallOption.IOS_INSTRUCTIONS -> MenuItem(Res.string.install_app) {
+                    close { onDialog(HomeDialog.IOS_INSTALL) }
+                }
+
+                InstallOption.NONE -> Unit
+            }
+            MenuItem(Res.string.about) { close { onDialog(HomeDialog.ABOUT) } }
         }
     }
+}
+
+@Composable
+private fun ThemeItems(theme: ThemeMode, onTheme: (ThemeMode) -> Unit) {
+    Text(
+        text = stringResource(Res.string.theme_menu),
+        style = MaterialTheme.typography.labelMedium,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),
+    )
+    listOf(
+        ThemeMode.SYSTEM to Res.string.theme_system,
+        ThemeMode.LIGHT to Res.string.theme_light,
+        ThemeMode.DARK to Res.string.theme_dark,
+    ).forEach { (mode, label) ->
+        DropdownMenuItem(
+            text = { Text(stringResource(label)) },
+            leadingIcon = { RadioButton(selected = mode == theme, onClick = null) },
+            onClick = { onTheme(mode) },
+        )
+    }
+}
+
+@Composable
+private fun MenuItem(label: StringResource, enabled: Boolean = true, onClick: () -> Unit) {
+    DropdownMenuItem(text = { Text(stringResource(label)) }, enabled = enabled, onClick = onClick)
 }
 
 /** Bandeau de rappel : exporter maintenant, ou plus tard. */

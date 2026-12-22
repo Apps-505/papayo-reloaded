@@ -1,6 +1,7 @@
 package com.leclaude.papayooreloaded.di
 
 import com.leclaude.papayooreloaded.MainViewModel
+import com.leclaude.papayooreloaded.feature.backup.EndOfGameBackupViewModel
 import com.leclaude.papayooreloaded.feature.editgame.EditGameViewModel
 import com.leclaude.papayooreloaded.feature.game.GameViewModel
 import com.leclaude.papayooreloaded.feature.history.HistoryViewModel
@@ -30,4 +31,5 @@ val viewModelModule = module {
     viewModelOf(::PlayersViewModel)
     viewModelOf(::PlayerStatsViewModel)
     viewModelOf(::EditGameViewModel)
+    viewModelOf(::EndOfGameBackupViewModel)
 }

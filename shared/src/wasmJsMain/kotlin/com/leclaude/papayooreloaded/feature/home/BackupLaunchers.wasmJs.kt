@@ -1,10 +1,37 @@
+@file:OptIn(ExperimentalWasmJsInterop::class)
+
 package com.leclaude.papayooreloaded.feature.home
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import com.leclaude.papayooreloaded.platform.papayooWeb
+import kotlinx.coroutines.await
+import kotlinx.coroutines.launch
 
-/** Fichiers dans le navigateur : téléchargement, choix de fichier et partage arrivent au lot 3. */
+/** Fichiers dans le navigateur (voir papayoo-web.js) : choix ou téléchargement, choix d'un fichier, partage. */
 @Composable
 actual fun rememberBackupLaunchers(
     onExportTarget: (String) -> Unit,
     onImportSource: (String) -> Unit,
-): BackupLaunchers = BackupLaunchers(exportTo = {}, import = {}, share = { _, _ -> })
+    onAutoTarget: (String) -> Unit,
+): BackupLaunchers {
+    val scope = rememberCoroutineScope()
+    return remember(scope) {
+        BackupLaunchers(
+            exportTo = { name ->
+                scope.launch { papayooWeb.pickExport(name).await<JsString?>()?.let { onExportTarget(it.toString()) } }
+            },
+            import = {
+                scope.launch { papayooWeb.pickImport().await<JsString?>()?.let { onImportSource(it.toString()) } }
+            },
+            share = { uri, title -> scope.launch { papayooWeb.share(uri, title).await<JsAny?>() } },
+            chooseAutoTarget = { name ->
+                scope.launch { papayooWeb.pickAuto(name).await<JsString?>()?.let { onAutoTarget(it.toString()) } }
+            },
+            requestAutoPermission = { onResult ->
+                scope.launch { onResult(papayooWeb.requestAutoPermission().await<JsBoolean>().toBoolean()) }
+            },
+        )
+    }
+}

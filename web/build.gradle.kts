@@ -45,3 +45,30 @@ compose.resources {
     packageOfResClass = "com.leclaude.papayooreloaded.web.resources"
     generateResClass = always
 }
+
+// Version hors ligne : liste des fichiers du site à mettre en cache (offline-files.json) et empreinte de ces fichiers
+// dans sw.js. Une nouvelle empreinte fait installer la nouvelle version par le navigateur (voir sw.js).
+val siteDirectory = layout.buildDirectory.dir("dist/wasmJs/productionExecutable")
+tasks.named("wasmJsBrowserDistribution") {
+    doLast {
+        val site = siteDirectory.get().asFile
+        val excluded = setOf("sw.js", "offline-files.json", "_headers")
+        val files = site.walkTopDown()
+            .filter { it.isFile && it.name !in excluded }
+            .map { it.relativeTo(site).invariantSeparatorsPath }
+            .sorted()
+            .toList()
+        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        files.forEach { path ->
+            digest.update(path.toByteArray())
+            digest.update(site.resolve(path).readBytes())
+        }
+        val version = digest.digest().joinToString("") { "%02x".format(it) }.take(16)
+        site.resolve("offline-files.json").writeText(
+            files.joinToString(prefix = "[\n", separator = ",\n", postfix = "\n]\n") { "  \"$it\"" },
+        )
+        val worker = site.resolve("sw.js")
+        worker.writeText(worker.readText().replace("__PAPAYOO_VERSION__", version))
+        logger.lifecycle("Version hors ligne : ${files.size} fichiers, empreinte $version")
+    }
+}

@@ -4,3 +4,11 @@
   Cross-Origin-Embedder-Policy: require-corp
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
+
+# Le navigateur doit toujours vérifier ces fichiers pour détecter une nouvelle version.
+/sw.js
+  Cache-Control: no-cache
+/offline-files.json
+  Cache-Control: no-cache
+/index.html
+  Cache-Control: no-cache

@@ -7,7 +7,8 @@ import com.leclaude.papayooreloaded.domain.rules.SavedGame
  * Rappel de sauvegarde, affiché sur l'accueil quand :
  * - il y a des parties, et du nouveau depuis le dernier export (ou aucun export) ;
  * - [INTERVAL_DAYS] jours se sont écoulés depuis le dernier export (ou depuis la première partie) ;
- * - le rappel n'est pas reporté (« Plus tard » le reporte de [SNOOZE_DAYS] jours).
+ * - le rappel n'est pas reporté (« Plus tard » le reporte de [SNOOZE_DAYS] jours) ;
+ * - la sauvegarde automatique de fin de partie n'est pas active (fichier choisi, sur une plateforme qui la permet).
  */
 object BackupReminder {
     const val INTERVAL_DAYS = 30
@@ -15,7 +16,12 @@ object BackupReminder {
     const val DAY_MS = 86_400_000L
 
     /** Jours écoulés depuis le dernier export (null : jamais exporté) si le rappel doit s'afficher, sinon null. */
-    fun check(now: Long, settings: BackupSettings, games: List<SavedGame>): Reminder? {
+    fun check(
+        now: Long,
+        settings: BackupSettings,
+        games: List<SavedGame>,
+        autoBackupActive: Boolean = false,
+    ): Reminder? {
         val lastExport = settings.lastExportAt
         val snoozed = settings.snoozedUntil != null && now < settings.snoozedUntil
         val latestChange = games.maxOfOrNull { maxOf(it.lastActivityAt, it.finish?.at ?: 0L) }
@@ -23,7 +29,7 @@ object BackupReminder {
         val days = since?.let { ((now - it) / DAY_MS).toInt() } ?: 0
         val nothingNew = latestChange == null || (lastExport != null && latestChange <= lastExport)
         return when {
-            snoozed || nothingNew || days < INTERVAL_DAYS -> null
+            autoBackupActive || snoozed || nothingNew || days < INTERVAL_DAYS -> null
             else -> Reminder(daysSinceExport = lastExport?.let { days })
         }
     }

@@ -27,7 +27,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.heading
@@ -76,6 +78,7 @@ fun HomeRoute(
     val launchers = rememberBackupLaunchers(
         onExportTarget = backupViewModel::exportTo,
         onImportSource = backupViewModel::importFrom,
+        onAutoTarget = backupViewModel::setAutoTarget,
     )
     val shareTitle = stringResource(Res.string.backup_share)
     LaunchedEffect(backup.shareUri) {
@@ -99,6 +102,11 @@ fun HomeRoute(
             onConfirmImport = backupViewModel::confirmImport,
             onDismissImport = backupViewModel::dismissImport,
             onMessageShown = backupViewModel::messageShown,
+            onChooseAutoFile = { launchers.chooseAutoTarget(backupViewModel.suggestedFileName()) },
+            onEnablePropose = backupViewModel::enableProposeBackup,
+            onInstall = backupViewModel::install,
+            onStartWithout = backupViewModel::startWithoutRestore,
+            onStorageWarningSeen = backupViewModel::storageWarningSeen,
         ),
     )
 }
@@ -115,6 +123,7 @@ fun HomeScreen(
     backupActions: BackupActions = BackupActions(),
 ) {
     val snackbar = remember { SnackbarHostState() }
+    var dialog by remember { mutableStateOf<HomeDialog?>(null) }
     backup.message?.let { message ->
         val text = backupMessageText(message)
         LaunchedEffect(message) {
@@ -144,14 +153,13 @@ fun HomeScreen(
                     HomeMenu(
                         theme = state.themeMode,
                         onTheme = onThemeMode,
-                        busy = backup.busy,
+                        backup = backup,
                         actions = backupActions,
+                        onDialog = { dialog = it },
                     )
                 }
             }
-            backup.reminder?.let { reminder ->
-                item(key = "backup") { BackupBanner(reminder, backup.busy, backupActions) }
-            }
+            homeNotices(backup, backupActions)
             state.currentGame?.let { game ->
                 item(key = "current") { CurrentGameCard(game, onOpen = { onOpenGame(game.gameId) }) }
             }
@@ -170,6 +178,7 @@ fun HomeScreen(
         }
     }
     backup.importRequest?.let { ImportDialog(it, backupActions) }
+    HomeDialogs(dialog, onDismiss = { dialog = null })
 }
 
 @Composable

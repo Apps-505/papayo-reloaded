@@ -6,8 +6,8 @@ import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
 /**
- * Fichiers de sauvegarde : lecture et écriture des documents choisis par l'utilisateur (adresses `content://`
- * sous forme de texte), et copie à partager.
+ * Fichiers de sauvegarde : lecture et écriture des documents choisis par l'utilisateur (adresses propres
+ * à la plateforme, sous forme de texte : `content://` sur Android), et copie à partager.
  */
 interface BackupFileStore {
     // Chaque opération lève une BackupFileException si le fichier est inaccessible.
@@ -22,8 +22,15 @@ interface BackupFileStore {
     suspend fun shareable(text: String, name: String): String
 }
 
-/** Fichier de sauvegarde inaccessible (droits retirés, stockage plein…) : levée par [BackupFileStore]. */
-class BackupFileException(message: String, cause: Throwable? = null) : Exception(message, cause)
+/**
+ * Fichier de sauvegarde inaccessible (droits retirés, stockage plein…) : levée par [BackupFileStore].
+ * [permissionNeeded] : le navigateur demande d'abord l'autorisation d'écrire (un appui de l'utilisateur).
+ */
+class BackupFileException(message: String, cause: Throwable? = null, val permissionNeeded: Boolean = false) :
+    Exception(message, cause)
+
+/** Version web : adresse d'un téléchargement (`download:` suivi du nom du fichier), voir papayoo-web.js. */
+fun downloadUri(name: String): String = "download:$name"
 
 /** Type des fichiers de sauvegarde. */
 const val BACKUP_MIME_TYPE = "application/json"

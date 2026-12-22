@@ -8,22 +8,21 @@ import com.leclaude.papayooreloaded.data.backup.BackupMapper
 import com.leclaude.papayooreloaded.data.backup.BackupRepository
 import com.leclaude.papayooreloaded.data.backup.ImportMode
 import com.leclaude.papayooreloaded.data.backup.ImportResult
-import com.leclaude.papayooreloaded.data.settings.BackupSettings
-import com.leclaude.papayooreloaded.data.settings.SettingsRepository
-import com.leclaude.papayooreloaded.data.settings.ThemeMode
+import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import com.leclaude.papayooreloaded.testing.FakeGameRepository
+import com.leclaude.papayooreloaded.testing.FakePlatformFeatures
+import com.leclaude.papayooreloaded.testing.FakePlayerRepository
+import com.leclaude.papayooreloaded.testing.FakeSettingsRepository
 import com.leclaude.papayooreloaded.testing.MainDispatcherRule
 import com.leclaude.papayooreloaded.testing.SampleGames
 import com.leclaude.papayooreloaded.testing.SampleGames.round
-import kotlinx.coroutines.flow.Flow
-import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Rule
 import org.junit.Test
 import kotlin.test.assertEquals
+import kotlin.test.assertFalse
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
@@ -34,24 +33,6 @@ class BackupViewModelTest {
 
     private val game = SampleGames.game(listOf(round(50, 50, 50, 50, 50)))
     private val fileText = BackupMapper.encode(SampleGames.players, listOf(game), exportedAt = 1)
-
-    private class Settings : SettingsRepository {
-        val backup = MutableStateFlow(BackupSettings())
-
-        override fun observeThemeMode(): Flow<ThemeMode> = backup.map { ThemeMode.SYSTEM }
-
-        override suspend fun setThemeMode(mode: ThemeMode) = Unit
-
-        override fun observeBackup(): Flow<BackupSettings> = backup
-
-        override suspend fun setLastExport(at: Long) {
-            backup.value = backup.value.copy(lastExportAt = at, snoozedUntil = null)
-        }
-
-        override suspend fun snoozeBackupReminder(until: Long) {
-            backup.value = backup.value.copy(snoozedUntil = until)
-        }
-    }
 
     private class Backups(var data: Boolean) : BackupRepository {
         val imports = mutableListOf<Pair<BackupContent, ImportMode>>()
@@ -81,10 +62,16 @@ class BackupViewModelTest {
         override suspend fun shareable(text: String, name: String) = "content://share/$name"
     }
 
-    private val settings = Settings()
+    private val settings = FakeSettingsRepository()
 
-    private fun viewModel(backups: Backups, files: Files = Files(mapOf("file" to fileText, "bad" to "?"))) =
-        BackupViewModel(FakeGameRepository(initialGames = listOf(game)), backups, settings, files) { 42L }
+    private val platform = FakePlatformFeatures()
+
+    private fun viewModel(
+        backups: Backups,
+        files: Files = Files(mapOf("file" to fileText, "bad" to "?")),
+        games: List<SavedGame> = listOf(game),
+        players: FakePlayerRepository = FakePlayerRepository(SampleGames.players),
+    ) = BackupViewModel(FakeGameRepository(initialGames = games), players, backups, settings, files, platform) { 42L }
 
     @Test
     fun `exporting writes the file and records the date`() = runTest {
@@ -152,5 +139,56 @@ class BackupViewModelTest {
         val vm = viewModel(Backups(data = true))
         vm.snoozeReminder()
         assertEquals(42L + 7 * 86_400_000L, settings.backup.value.snoozedUntil)
+    }
+
+    @Test
+    fun `an empty app offers to restore until answered`() = runTest {
+        val vm = viewModel(Backups(data = false), games = emptyList(), players = FakePlayerRepository())
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+        assertTrue(vm.uiState.value.restoreOffer)
+        vm.startWithoutRestore()
+        assertFalse(vm.uiState.value.restoreOffer)
+        assertTrue(settings.backup.value.restoreOfferDone)
+    }
+
+    @Test
+    fun `no restore offer once there are players or games`() = runTest {
+        val withPlayers = viewModel(Backups(data = true), games = emptyList())
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { withPlayers.uiState.collect {} }
+        assertFalse(withPlayers.uiState.value.restoreOffer)
+        val withGames = viewModel(Backups(data = true), players = FakePlayerRepository())
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { withGames.uiState.collect {} }
+        assertFalse(withGames.uiState.value.restoreOffer)
+    }
+
+    @Test
+    fun `a successful import closes the restore offer`() = runTest {
+        val vm = viewModel(Backups(data = false), games = emptyList(), players = FakePlayerRepository())
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+        vm.importFrom("file")
+        assertTrue(settings.backup.value.restoreOfferDone)
+    }
+
+    @Test
+    fun `unprotected storage shows the warning once`() = runTest {
+        val vm = viewModel(Backups(data = true))
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+        assertFalse(vm.uiState.value.storageWarning)
+        platform.storageProtected.value = false
+        assertTrue(vm.uiState.value.storageWarning)
+        vm.storageWarningSeen()
+        assertFalse(vm.uiState.value.storageWarning)
+    }
+
+    @Test
+    fun `choosing the automatic file saves it and writes a backup at once`() = runTest {
+        val files = Files(emptyMap())
+        val vm = viewModel(Backups(data = true), files)
+        backgroundScope.launch(UnconfinedTestDispatcher(testScheduler)) { vm.uiState.collect {} }
+        vm.setAutoTarget("auto")
+        assertEquals("auto", settings.backup.value.autoBackupUri)
+        assertEquals("{export}", files.written["auto"])
+        assertTrue(vm.uiState.value.autoBackupSet)
+        assertEquals(BackupMessage.Exported, vm.uiState.value.message)
     }
 }

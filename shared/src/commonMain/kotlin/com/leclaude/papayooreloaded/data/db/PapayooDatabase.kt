@@ -23,7 +23,7 @@ import androidx.room3.RoomDatabaseConstructor
         SetupChangeEntity::class,
         SetupChangePlayerEntity::class,
     ],
-    version = 5,
+    version = 6,
     exportSchema = true,
     autoMigrations = [
         // 2 : premier donneur, sens de rotation, saisie du début de manche, réglages (colonnes et tables ajoutées).
@@ -34,6 +34,8 @@ import androidx.room3.RoomDatabaseConstructor
         AutoMigration(from = 3, to = 4),
         // 5 : icône des joueurs (colonne ajoutée ; les icônes sont tirées au démarrage suivant).
         AutoMigration(from = 4, to = 5),
+        // 6 : sauvegarde de fin de partie, restauration au démarrage, avertissement de stockage (réglages).
+        AutoMigration(from = 5, to = 6),
     ],
 )
 @ConstructedBy(PapayooDatabaseConstructor::class)

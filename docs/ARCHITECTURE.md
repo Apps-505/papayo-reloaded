@@ -73,6 +73,9 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | 1 | Schéma initial | — |
 | 2 | Premier donneur et sens de rotation, saisie du début de manche (`draft_bets`, `games.draft_papayoo_suit`), réglages (`app_settings`) | Automatique (`AutoMigration`), testée par `MigrationTest` |
 | 3 | Dernière activité d'une partie (`games.last_activity_at`), date du dernier export et report du rappel (`app_settings`) | Automatique, testée par `MigrationTest` |
+| 4 | Changements de paramètres en cours de partie (`setup_changes`, `setup_change_players`) | Automatique, testée par `MigrationTest` |
+| 5 | Icône des joueurs (`players.icon`) | Automatique, testée par `MigrationTest` |
+| 6 | Sauvegarde de fin de partie : fichier automatique, proposition, restauration répondue, message de stockage (`app_settings`) | Automatique, testée par `MigrationTest` |
 
 ### Sauvegarde (`shared/data/backup` ; fichiers Android dans `app`, voir [ADR 0010](adr/0010-sauvegarde-json.md))
 
@@ -82,7 +85,9 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | `BackupMapper` | Données ↔ fichier ; vérification complète à la lecture (règles du domaine) |
 | `BackupRepository` | Export, import en une transaction (fusion ou remplacement) |
 | `BackupFileStore` / `BackupFiles` | Lecture et écriture des documents choisis, copie partagée par `FileProvider` |
-| `BackupReminder` | Quand afficher le rappel de sauvegarde |
+| `BackupReminder` | Quand afficher le rappel de sauvegarde (jamais si la sauvegarde automatique est active) |
+| `EndOfGameBackupViewModel` | Sauvegarde à chaque fin de partie (`GameRepository.finishedGames`), fenêtres associées ([ADR 0014](adr/0014-sauvegarde-fin-de-partie-et-pwa.md)) |
+| `PlatformFeatures` | Mode de sauvegarde (automatique ou proposée), installation, protection du stockage, mise à jour (une implémentation par plateforme) |
 
 ### Dépôts
 
@@ -127,6 +132,8 @@ Voir [ADR 0005](adr/0005-interface.md).
 - Polices : le navigateur ne fournit aucune police de secours à Compose ; `web/src/commonMain/composeResources/font/symbols.ttf` (sous-ensemble de Noto Sans Math : ♠ ♥ ♦ ♣, flèches, ✓, ⋮, ≤ ≥) est préchargé comme police de secours. Un nouveau symbole dans les textes doit y être ajouté.
 - Build : `./gradlew :web:wasmJsBrowserDistribution` → `web/build/dist/wasmJs/productionExecutable/` ; essai local : `./gradlew :web:wasmJsBrowserDevelopmentRun`.
 - Mise en ligne (workflow `web.yml`, Cloudflare Pages, projet `papayoo-reloaded`) : étiquette `vX.Y.Z` → https://papayoo-reloaded.pages.dev ; `main` → https://main.papayoo-reloaded.pages.dev (version de test) ; PR → https://pr-N.papayoo-reloaded.pages.dev. Secrets `CLOUDFLARE_API_TOKEN` (Account › Cloudflare Pages › Edit) et `CLOUDFLARE_ACCOUNT_ID`.
+- Pont vers le navigateur : `web/src/wasmJsMain/resources/papayoo-web.js` (fichiers de sauvegarde, partage, installation, mise à jour, protection du stockage), déclaré en Kotlin dans `shared/src/wasmJsMain/.../platform/PapayooWebApi.kt` ; `WebBackupFiles` et `WebPlatformFeatures` s'appuient dessus ([ADR 0014](adr/0014-sauvegarde-fin-de-partie-et-pwa.md)).
+- Hors ligne et installation : `sw.js` (service worker), `manifest.webmanifest`, `icons/` ; `offline-files.json` et l'empreinte de version sont produits à la fin de `wasmJsBrowserDistribution`.
 - Dépendances npm figées par `kotlin-js-store/wasm/yarn.lock` (mis à jour par le workflow « Screenshot references », vérifié par la CI).
 
 ## Outillage

@@ -2,7 +2,7 @@
 
 Application Android pour **compter les points au Papayoo**, avec les variantes de la maison, des graphes de progression, des statistiques par joueur et l'historique des parties.
 
-> État actuel : toutes les fonctionnalités ci-dessous sont en place, sur Android et en version web (https://main.papayoo-reloaded.pages.dev, version de test). En cours : sauvegarde, hors ligne et installation de la version web (lot 3).
+> État actuel : toutes les fonctionnalités ci-dessous sont en place, sur Android et en version web (https://main.papayoo-reloaded.pages.dev, version de test). La version web fonctionne hors ligne et s'installe sur l'écran d'accueil (Android, iPhone).
 
 ## Fonctionnalités
 

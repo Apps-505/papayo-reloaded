@@ -14,7 +14,11 @@ import com.leclaude.papayooreloaded.data.backup.BackupRepository
 import com.leclaude.papayooreloaded.data.backup.ImportMode
 import com.leclaude.papayooreloaded.data.backup.ImportResult
 import com.leclaude.papayooreloaded.data.repository.GameRepository
+import com.leclaude.papayooreloaded.data.repository.PlayerRepository
 import com.leclaude.papayooreloaded.data.settings.SettingsRepository
+import com.leclaude.papayooreloaded.platform.BackupMode
+import com.leclaude.papayooreloaded.platform.InstallOption
+import com.leclaude.papayooreloaded.platform.PlatformFeatures
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -45,6 +49,10 @@ data class ImportRequest(val content: BackupContent) {
  * État de la sauvegarde sur l'accueil.
  *
  * @property shareUri copie prête à partager : l'écran ouvre la feuille de partage, puis appelle `onShared`.
+ * @property restoreOffer proposer de restaurer une sauvegarde (application vide, proposition jamais répondue).
+ * @property storageWarning le navigateur refuse de protéger les données : « Pensez à sauvegarder » (une fois).
+ * @property autoBackupSet fichier de la sauvegarde automatique choisi.
+ * @property proposeBackup sauvegarde proposée en fin de partie (mode [BackupMode.PROPOSE]).
  */
 data class BackupUiState(
     val reminder: BackupReminder.Reminder? = null,
@@ -52,22 +60,50 @@ data class BackupUiState(
     val importRequest: ImportRequest? = null,
     val message: BackupMessage? = null,
     val shareUri: String? = null,
+    val restoreOffer: Boolean = false,
+    val storageWarning: Boolean = false,
+    val backupMode: BackupMode = BackupMode.AUTO,
+    val autoBackupSet: Boolean = false,
+    val proposeBackup: Boolean = true,
+    val installOption: InstallOption = InstallOption.NONE,
 )
 
+@Suppress("LongParameterList", "TooManyFunctions") // Point d'entrée de toutes les actions de sauvegarde de l'accueil.
 class BackupViewModel(
     gameRepository: GameRepository,
+    playerRepository: PlayerRepository,
     private val backupRepository: BackupRepository,
     private val settingsRepository: SettingsRepository,
     private val files: BackupFileStore,
+    private val platform: PlatformFeatures,
     private val timeSource: TimeSource,
 ) : ViewModel() {
 
     private val local = MutableStateFlow(BackupUiState())
 
-    val uiState: StateFlow<BackupUiState> =
-        combine(settingsRepository.observeBackup(), gameRepository.observeGames(), local) { settings, games, state ->
-            state.copy(reminder = BackupReminder.check(timeSource.now(), settings, games))
-        }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), BackupUiState())
+    private val environment = combine(
+        platform.installOption,
+        platform.storageProtected,
+        playerRepository.observePlayers(),
+    ) { install, protected, players -> Triple(install, protected, players.isEmpty()) }
+
+    val uiState: StateFlow<BackupUiState> = combine(
+        settingsRepository.observeBackup(),
+        gameRepository.observeGames(),
+        environment,
+        local,
+    ) { settings, games, (install, protected, noPlayers), state ->
+        val autoActive = platform.backupMode == BackupMode.AUTO && settings.autoBackupUri != null
+        state.copy(
+            reminder = BackupReminder.check(timeSource.now(), settings, games, autoActive),
+            restoreOffer = !settings.restoreOfferDone && games.isEmpty() && noPlayers,
+            storageWarning = protected == false && !settings.storageWarningShown,
+            backupMode = platform.backupMode,
+            autoBackupSet = settings.autoBackupUri != null,
+            proposeBackup = settings.proposeBackup,
+            installOption = install,
+        )
+    }.stateIn(viewModelScope, SharingStarted.WhileSubscribed(STOP_TIMEOUT_MS), BackupUiState())
 
     /** Nom proposé au sélecteur de fichier. */
     fun suggestedFileName(): String = files.fileName(timeSource.now())
@@ -97,6 +133,36 @@ class BackupViewModel(
     }
 
     fun onShared() = local.update { it.copy(shareUri = null) }
+
+    /** Nouveau fichier de la sauvegarde automatique (menu ⋮) : enregistré, puis une sauvegarde y est écrite. */
+    @Suppress("SwallowedException")
+    fun setAutoTarget(uri: String) = work {
+        settingsRepository.setAutoBackupUri(uri)
+        val message = try {
+            files.write(uri, backupRepository.export())
+            settingsRepository.setLastExport(timeSource.now())
+            BackupMessage.Exported
+        } catch (e: BackupFileException) {
+            BackupMessage.ExportFailed
+        }
+        local.update { it.copy(message = message) }
+    }
+
+    /** « Commencer sans » : la proposition de restauration ne revient plus. */
+    fun startWithoutRestore() {
+        viewModelScope.launch { settingsRepository.setRestoreOfferDone() }
+    }
+
+    fun storageWarningSeen() {
+        viewModelScope.launch { settingsRepository.setStorageWarningShown() }
+    }
+
+    /** Réactive la proposition de sauvegarde en fin de partie (après « Ne plus proposer »). */
+    fun enableProposeBackup() {
+        viewModelScope.launch { settingsRepository.setProposeBackup(true) }
+    }
+
+    fun install() = platform.install()
 
     /** Lit et vérifie le fichier ; s'il y a déjà des données, demande s'il faut fusionner ou remplacer. */
     @Suppress("SwallowedException")
@@ -133,6 +199,7 @@ class BackupViewModel(
 
     private suspend fun runImport(content: BackupContent, mode: ImportMode) {
         val result = backupRepository.import(content, mode)
+        settingsRepository.setRestoreOfferDone()
         local.update { it.copy(message = BackupMessage.Imported(result)) }
     }
 

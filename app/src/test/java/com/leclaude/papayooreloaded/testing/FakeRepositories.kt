@@ -3,6 +3,9 @@ package com.leclaude.papayooreloaded.testing
 import com.leclaude.papayooreloaded.data.repository.GameRepository
 import com.leclaude.papayooreloaded.data.repository.PlayerNameError
 import com.leclaude.papayooreloaded.data.repository.PlayerRepository
+import com.leclaude.papayooreloaded.data.settings.BackupSettings
+import com.leclaude.papayooreloaded.data.settings.SettingsRepository
+import com.leclaude.papayooreloaded.data.settings.ThemeMode
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
@@ -15,6 +18,7 @@ import com.leclaude.papayooreloaded.domain.rules.GameLifecycle
 import com.leclaude.papayooreloaded.domain.rules.RoundRecord
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.map
 
@@ -51,6 +55,10 @@ class FakeGameRepository(
     private var lastChoice: VariantChoice = VariantChoice.DEFAULT,
     initialGames: List<SavedGame> = emptyList(),
 ) : GameRepository {
+    val finished = MutableSharedFlow<Long>(extraBufferCapacity = 8)
+
+    override val finishedGames: Flow<Long> = finished
+
     val games = MutableStateFlow(initialGames)
     val created = mutableListOf<CreatedGame>()
     val drafts = mutableMapOf<Long, RoundDraft>()
@@ -152,3 +160,38 @@ data class CreatedGame(
     val firstDealer: PlayerId,
     val dealerRotation: DealerRotation,
 )
+
+/** Réglages en mémoire. */
+class FakeSettingsRepository(initial: BackupSettings = BackupSettings()) : SettingsRepository {
+    val backup = MutableStateFlow(initial)
+
+    override fun observeThemeMode(): Flow<ThemeMode> = backup.map { ThemeMode.SYSTEM }
+
+    override suspend fun setThemeMode(mode: ThemeMode) = Unit
+
+    override fun observeBackup(): Flow<BackupSettings> = backup
+
+    override suspend fun setLastExport(at: Long) {
+        backup.value = backup.value.copy(lastExportAt = at, snoozedUntil = null)
+    }
+
+    override suspend fun snoozeBackupReminder(until: Long) {
+        backup.value = backup.value.copy(snoozedUntil = until)
+    }
+
+    override suspend fun setAutoBackupUri(uri: String?) {
+        backup.value = backup.value.copy(autoBackupUri = uri)
+    }
+
+    override suspend fun setProposeBackup(propose: Boolean) {
+        backup.value = backup.value.copy(proposeBackup = propose)
+    }
+
+    override suspend fun setRestoreOfferDone() {
+        backup.value = backup.value.copy(restoreOfferDone = true)
+    }
+
+    override suspend fun setStorageWarningShown() {
+        backup.value = backup.value.copy(storageWarningShown = true)
+    }
+}

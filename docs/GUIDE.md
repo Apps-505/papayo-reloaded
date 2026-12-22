@@ -2,6 +2,13 @@
 
 ## Installer l'application
 
+### Version web
+
+- Ouvrir https://papayoo-reloaded.pages.dev. Sur Android (Chrome) : menu ⋮ de l'accueil → **Installer l'appli**. Sur iPhone (Safari) : bouton Partager → **Sur l'écran d'accueil**.
+- Une fois chargée, elle fonctionne sans réseau. Quand une nouvelle version est en ligne, un bandeau propose de **Recharger** ; sinon elle s'applique à la prochaine ouverture.
+
+### Appli Android
+
 1. Sur GitHub, onglet **Actions** → dernier passage vert de « Android CI » → artefact `papayoo-reloaded-debug-apk`, ou la dernière **Release**.
 2. Ouvrir le fichier `.apk` sur le téléphone et autoriser l'installation depuis cette source.
 3. Une nouvelle version s'installe par-dessus l'ancienne, sans perdre les données.
@@ -38,7 +45,9 @@
 
 - Menu ⋮ de l'accueil → **Exporter dans un dossier…** (Téléchargements, Drive…) ou **Partager une sauvegarde** (mail, messagerie…).
 - Sur un autre téléphone (ou après réinstallation) : menu ⋮ → **Importer une sauvegarde…**, puis **Fusionner** (ajoute ce qui manque) ou **Remplacer** (repart du fichier).
-- Un bandeau rappelle de sauvegarder 30 jours après la dernière fois, s'il y a du nouveau ; « Plus tard » le reporte d'une semaine.
+- **À chaque fin de partie** : sur l'appli Android, Chrome et Edge, la sauvegarde est automatique dans un fichier choisi à la première fin de partie (à changer par menu ⋮ → **Fichier de sauvegarde automatique…**) ; dans le navigateur, il faut parfois toucher **Autoriser** une fois après un redémarrage. Sur Safari et Firefox, l'appli propose d'**Enregistrer** un fichier (case « Ne plus proposer » ; à réactiver dans le menu ⋮).
+- Sur une appli vide (nouveau téléphone, nouveau navigateur), l'accueil propose de **Restaurer** une sauvegarde.
+- Un bandeau rappelle de sauvegarder 30 jours après la dernière fois, s'il y a du nouveau et que la sauvegarde automatique n'est pas en place ; « Plus tard » le reporte d'une semaine.
 
 ## Règles prises en charge
 

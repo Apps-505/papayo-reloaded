@@ -80,3 +80,6 @@ object HomeUiMapper {
         )
     }
 }
+
+/** Fenêtres ouvertes depuis le menu ⋮. */
+internal enum class HomeDialog { ABOUT, IOS_INSTALL }

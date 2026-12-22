@@ -2,7 +2,7 @@ package com.leclaude.papayooreloaded.feature.home
 
 import com.leclaude.papayooreloaded.data.backup.ImportMode
 
-/** Actions de sauvegarde de l'accueil. */
+/** Actions de l'accueil liées à la sauvegarde, à la restauration et à l'installation. */
 data class BackupActions(
     val onExportToFolder: () -> Unit = {},
     val onShare: () -> Unit = {},
@@ -11,4 +11,9 @@ data class BackupActions(
     val onConfirmImport: (ImportMode) -> Unit = {},
     val onDismissImport: () -> Unit = {},
     val onMessageShown: () -> Unit = {},
+    val onChooseAutoFile: () -> Unit = {},
+    val onEnablePropose: () -> Unit = {},
+    val onInstall: () -> Unit = {},
+    val onStartWithout: () -> Unit = {},
+    val onStorageWarningSeen: () -> Unit = {},
 )
