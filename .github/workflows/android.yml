@@ -22,15 +22,15 @@ jobs:
           fetch-depth: 0 # tout l'historique : versionCode = nombre de commits
 
       # Étapes communes aux applis : repo Apps-505/standards, dossier .github/actions.
-      - uses: Apps-505/standards/.github/actions/preparer-gradle@ci/actions-partagees
+      - uses: Apps-505/standards/.github/actions/preparer-gradle@main
 
       # versionCode = nombre de commits (ADR 0018) : toujours croissant, puisque main n'est jamais réécrite.
-      - uses: Apps-505/standards/.github/actions/version-android@ci/actions-partagees
+      - uses: Apps-505/standards/.github/actions/version-android@main
 
       - name: Style (ktlint) et analyse statique (detekt)
         run: ./gradlew ktlintCheck detekt
 
-      - uses: Apps-505/standards/.github/actions/cle-signature-test@ci/actions-partagees
+      - uses: Apps-505/standards/.github/actions/cle-signature-test@main
         with:
           keystore-base64: ${{ secrets.DEBUG_KEYSTORE_BASE64 }}
           mot-de-passe: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
@@ -129,9 +129,9 @@ jobs:
     steps:
       - uses: actions/checkout@v7
 
-      - uses: Apps-505/standards/.github/actions/preparer-gradle@ci/actions-partagees
+      - uses: Apps-505/standards/.github/actions/preparer-gradle@main
 
-      - uses: Apps-505/standards/.github/actions/tests-emulateur@ci/actions-partagees
+      - uses: Apps-505/standards/.github/actions/tests-emulateur@main
         with:
           rapports: app/build/reports/androidTests/
           nom-artefact: instrumented-reports

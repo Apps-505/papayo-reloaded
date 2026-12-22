@@ -29,7 +29,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Relance la CI Android et la mise en ligne de la version de test web.
-      - uses: Apps-505/standards/.github/actions/dependabot-relancer-ci@ci/actions-partagees
+      - uses: Apps-505/standards/.github/actions/dependabot-relancer-ci@main
         with:
           token: ${{ secrets.GITHUB_TOKEN }}
           workflows: android.yml web.yml

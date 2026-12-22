@@ -32,7 +32,7 @@ jobs:
       - uses: actions/checkout@v7
 
       # Étapes communes aux applis : repo Apps-505/standards, dossier .github/actions.
-      - uses: Apps-505/standards/.github/actions/preparer-gradle@ci/actions-partagees
+      - uses: Apps-505/standards/.github/actions/preparer-gradle@main
 
       # Version affichée dans « À propos » : l'étiquette pour une release, sinon gradle.properties (ADR 0018).
       - name: Build web

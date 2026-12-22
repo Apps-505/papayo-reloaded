@@ -19,7 +19,7 @@ jobs:
       - uses: actions/checkout@v7
 
       # Étapes communes aux applis : repo Apps-505/standards, dossier .github/actions.
-      - uses: Apps-505/standards/.github/actions/preparer-gradle@ci/actions-partagees
+      - uses: Apps-505/standards/.github/actions/preparer-gradle@main
 
       - name: Enregistrer les captures
         run: ./gradlew :app:recordRoborazziDebug
