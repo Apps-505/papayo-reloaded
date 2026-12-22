@@ -92,7 +92,7 @@ class DefaultGameRepository(
         ?.let { VariantChoice(enabled = it.enabled, variants = VariantsMapper.toDomain(it.variants)) }
         ?: VariantChoice.DEFAULT
 
-    override suspend fun addRound(gameId: Long, input: RoundInput) = database.withWriteTransaction {
+    override suspend fun addRound(gameId: Long, input: RoundInput) = finishing(gameId) {
         val (details, game) = load(gameId)
         require(!game.isFinished) { "La partie $gameId est terminée" }
         val record = RoundRecord(input = input, target = game.target)
@@ -102,11 +102,11 @@ class DefaultGameRepository(
             GameMapper.toScoreEntities(input),
         )
         gameDao.replaceDraft(gameId, suit = null, bets = emptyList())
-        saveFinish(details.game.copy(draftPapayooSuit = null), game.copy(records = game.records + record))
         gameDao.touch(gameId, timeSource.now())
+        saveFinish(details.game.copy(draftPapayooSuit = null), game.copy(records = game.records + record))
     }
 
-    override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = database.withWriteTransaction {
+    override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = finishing(gameId) {
         val (details, game) = load(gameId)
         val old = requireNotNull(details.rounds.firstOrNull { it.round.number == number }) {
             "La partie $gameId n'a pas de manche $number"
@@ -120,11 +120,11 @@ class DefaultGameRepository(
             scores = GameMapper.toScoreEntities(input),
         )
         val records = game.records.mapIndexed { index, existing -> if (index == number - 1) record else existing }
-        saveFinish(details.game, game.copy(records = records))
         gameDao.touch(gameId, timeSource.now())
+        saveFinish(details.game, game.copy(records = records))
     }
 
-    override suspend fun deleteLastRound(gameId: Long) = database.withWriteTransaction {
+    override suspend fun deleteLastRound(gameId: Long) = finishing(gameId) {
         val (details, game) = load(gameId)
         val last =
             requireNotNull(details.rounds.maxByOrNull { it.round.number }) { "La partie $gameId n'a aucune manche" }
@@ -132,8 +132,8 @@ class DefaultGameRepository(
         // Un changement prévu après la manche supprimée ne précède plus aucune manche.
         gameDao.deleteChangesFrom(gameId, last.round.number + 1)
         val changes = game.changes.filter { it.beforeRound <= last.round.number }
-        saveFinish(details.game, game.copy(records = game.records.dropLast(1), changes = changes))
         gameDao.touch(gameId, timeSource.now())
+        saveFinish(details.game, game.copy(records = game.records.dropLast(1), changes = changes))
     }
 
     override suspend fun editGame(gameId: Long, edit: GameEdit) = database.withWriteTransaction {
@@ -154,11 +154,11 @@ class DefaultGameRepository(
         gameDao.touch(gameId, timeSource.now())
     }
 
-    override suspend fun finishGame(gameId: Long) = database.withWriteTransaction {
+    override suspend fun finishGame(gameId: Long) = finishing(gameId) {
         val (details, game) = load(gameId)
         require(!game.isFinished) { "La partie $gameId est déjà terminée" }
         gameDao.updateGame(details.game.copy(finishedAt = timeSource.now(), finishedManually = true))
-        finished.tryEmit(gameId)
+        true
     }
 
     override suspend fun resumeGame(gameId: Long, newTarget: Int?) = database.withWriteTransaction {
@@ -220,14 +220,25 @@ class DefaultGameRepository(
         return details to GameMapper.toDomain(details)
     }
 
-    /** Enregistre l'état de fin recalculé d'après les manches de [updated]. */
-    private suspend fun saveFinish(entity: GameEntity, updated: SavedGame) {
+    /**
+     * Enregistre l'état de fin recalculé d'après les manches de [updated].
+     * @return true si la partie vient de se terminer.
+     */
+    private suspend fun saveFinish(entity: GameEntity, updated: SavedGame): Boolean {
         val finish: FinishState? = GameLifecycle.finishAfterChange(updated.progress, updated.finish, timeSource.now())
         if (finish != updated.finish) {
             val (finishedAt, manual) = GameMapper.toFinishColumns(finish)
             gameDao.updateGame(entity.copy(finishedAt = finishedAt, finishedManually = manual))
-            if (updated.finish == null && finish != null) finished.tryEmit(entity.id)
         }
+        return updated.finish == null && finish != null
+    }
+
+    /**
+     * Exécute [block] dans une transaction ; s'il renvoie true (partie terminée), le signale sur [finishedGames]
+     * une fois la transaction validée, pour que la sauvegarde de fin de partie lise les données à jour.
+     */
+    private suspend fun finishing(gameId: Long, block: suspend () -> Boolean) {
+        if (database.withWriteTransaction { block() }) finished.tryEmit(gameId)
     }
 
     private fun requireValid(input: RoundInput, rules: RoundRules) {
