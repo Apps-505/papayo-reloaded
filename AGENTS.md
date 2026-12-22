@@ -17,19 +17,24 @@ Ces règles s'appliquent à toute évolution, petite ou grande.
 - Tests : unitaires pour toute règle nouvelle ou modifiée ; captures Roborazzi pour tout écran nouveau ou modifié ; tests instrumentés pour la base ; test de fumée pour la version web.
 - La CI (`Android CI`, `Web`) doit être verte avant de considérer une évolution terminée.
 
-## 3. Documentation tenue à jour, dans le même commit que le code
+## 3. Git et pull requests
+
+- `main` est protégée : toute modification passe par une PR dont la CI est verte, fusionnée en squash par le propriétaire (ADR 0016).
+- Titre de PR et messages de commit au format Conventional Commits, description en français : `type(portée)!: description`, types `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `build`, `chore`. Le titre de la PR devient le message du commit sur `main`.
+
+## 4. Documentation tenue à jour, dans le même commit que le code
 
 - `docs/REGLES.md` : règles fonctionnelles (référence ; en cas d'écart avec le code, ce fichier fait foi).
 - `docs/adr/` : décisions techniques (nouvel ADR pour toute décision structurante).
 - `docs/ARCHITECTURE.md`, `README.md`, `CHANGELOG.md`, `docs/GUIDE.md`.
 - Documentation, commentaires et textes de l'appli : en français (textes anglais aussi dans `values/strings.xml`).
 
-## 4. Compatibilité des données
+## 5. Compatibilité des données
 
 - Schéma de base : toute modification incrémente la version, avec une migration testée ; un schéma publié ne change jamais.
 - Sauvegardes : une sauvegarde faite par une version publiée doit **toujours** rester importable (fichiers de référence dans `app/src/test/resources/backups/`, voir ADR 0010).
 
-## 5. Procédures
+## 6. Procédures
 
 - Nouvelles captures de référence, nouveau schéma Room ou nouveau verrou npm : workflow « Screenshot references » (onglet Actions), puis **vérifier chaque image modifiée** avant de considérer le travail terminé.
 - Jamais de secret dans le dépôt ni dans les échanges : les clés vont dans les secrets GitHub.
