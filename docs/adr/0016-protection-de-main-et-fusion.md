@@ -1,6 +1,6 @@
 # 0016. Protection de `main`, fusion en squash et titre des PR
 
-- Statut : Acceptée
+- Statut : Acceptée ; fusion par le propriétaire et étiquette `v1` remplacées par l'ADR 0019
 - Date : 2026-12-22
 
 ## Contexte

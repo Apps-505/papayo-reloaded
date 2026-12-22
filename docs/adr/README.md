@@ -19,6 +19,7 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0013](0013-icones-des-joueurs.md) | Icônes des joueurs | Acceptée |
 | [0014](0014-sauvegarde-fin-de-partie-et-pwa.md) | Sauvegarde de fin de partie, version hors ligne et installable | Acceptée |
 | [0015](0015-cle-de-test-dans-les-secrets.md) | Clé de signature de test rangée dans les Secrets GitHub | Acceptée |
-| [0016](0016-protection-de-main-et-fusion.md) | Protection de `main`, fusion en squash et titre des PR | Acceptée |
+| [0016](0016-protection-de-main-et-fusion.md) | Protection de `main`, fusion en squash et titre des PR | Acceptée (fusion par le propriétaire et étiquette `v1` remplacées par 0019) |
 | [0017](0017-dependabot-fusion-automatique.md) | Dependabot : PR groupées et fusion automatique des mineures | Acceptée |
 | [0018](0018-numero-de-version.md) | Numéro de version calculé par la CI | Acceptée |
+| [0019](0019-fusion-automatique-des-pr-des-agents.md) | Fusion automatique des PR des agents | Acceptée |

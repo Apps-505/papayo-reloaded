@@ -27,7 +27,8 @@ Avant tout travail, lire les règles communes des projets Apps-505, en particuli
 
 ## 3. Git et pull requests
 
-- `main` est protégée : toute modification passe par une PR dont la CI est verte, fusionnée en squash par le propriétaire (ADR 0016).
+- `main` est protégée : toute modification passe par une PR dont la CI est verte, fusionnée en squash (ADR 0016).
+- **Fusion automatique** : l'agent active la fusion automatique de GitHub sur sa PR dès son ouverture, ou la fusionne lui-même si elle est déjà verte. CI rouge : il la corrige, sans contourner le ruleset. Il gère l'ordre des PR dépendantes (ADR 0019, `RULES.md` § 1).
 - Titre de PR et messages de commit au format Conventional Commits, description en français : `type(portée)!: description`, types `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `build`, `chore`. Le titre de la PR devient le message du commit sur `main`.
 
 ## 4. Documentation tenue à jour, dans le même commit que le code
