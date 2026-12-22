@@ -90,6 +90,7 @@ Après une modification volontaire de l'interface, mettre à jour les référenc
 - Les règles du jeu vivent uniquement dans `domain`, couvertes par des tests ; l'interface ne fait aucun calcul de score.
 - Toute modification du schéma Room incrémente la version de la base et fournit une migration testée ; les schémas sont exportés dans `shared/schemas/`.
 - Chaînes d'interface uniquement dans `res/values` (anglais, par défaut) et `res/values-fr` (français).
+- Toute modification de `main` passe par une PR dont la CI est verte, fusionnée en squash. Titre de la PR au format [Conventional Commits](https://www.conventionalcommits.org/fr/) : `type(portée)!: description`, types `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `build`, `chore` (ADR 0016).
 - Versions : [SemVer](https://semver.org/lang/fr/), historique dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Versions et Releases
@@ -116,5 +117,6 @@ La version release est signée seulement si ces Secrets GitHub existent : `RELEA
 
 - `android.yml`, à chaque push et pull request : ktlint, detekt, build debug (APK téléchargeable), tests unitaires et tests d'écran, couverture Kover, lint Android, build release ; tests instrumentés sur émulateur dans un second job.
 - `release.yml`, à chaque étiquette `v*` : Release GitHub.
+- `titre-pr.yml`, à chaque pull request : vérifie le format du titre (workflow partagé du repo `Apps-505/standards`).
 - `screenshots.yml`, à la demande : enregistre et committe les captures de référence des tests d'écran.
 - Dependabot propose chaque semaine les mises à jour Gradle et GitHub Actions ; `dependabot-automerge.yml` fusionne chaque PR de Dependabot dès que la CI est verte sur son dernier commit. Une PR rouge reste ouverte, à corriger à la main.
