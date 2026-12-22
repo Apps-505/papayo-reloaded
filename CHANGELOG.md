@@ -7,6 +7,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 ### Projet
 
 - `main` protégée (PR et CI verte obligatoires), fusion en squash uniquement, titre des PR vérifié au format Conventional Commits (ADR 0016).
+- Dependabot : une seule PR pour toutes les dépendances Gradle, une pour les actions GitHub, une par dossier npm ; fusion automatique seulement sans version majeure ; CI et version de test web relancées sur `main` après la fusion (ADR 0017).
 - Numéro de version calculé par la CI : `versionCode` = nombre de commits (les versions installées se mettent à jour par-dessus), `versionName` = étiquette de la release (ADR 0018).
 
 ### Sécurité
@@ -63,6 +64,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 - Identifiant de l'application : `com.leclaude.papayooreloaded`.
 - Outils : Android Gradle Plugin 9.5, Gradle 9.9, Kotlin 2.5, compilation contre l'API 37.1, ktlint 1.8 fixé.
 - Dépendances mises à jour (Dependabot).
+- `AGENTS.md` renvoie vers les règles communes des projets Apps-505 (`RULES.md` du repo `standards`).
 - `kotlinx-browser` 0.6.1 (version web) ; fuseau horaire lu par `TimeZoneContext.System.currentTimeZone()`, l'ancienne fonction de kotlinx-datetime étant obsolète.
 
 ## [0.1.0] - 2026-12-20

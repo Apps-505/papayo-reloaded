@@ -119,4 +119,4 @@ La version release est signée seulement si ces Secrets GitHub existent : `RELEA
 - `release.yml`, à chaque étiquette `v*` : Release GitHub.
 - `titre-pr.yml`, à chaque pull request : vérifie le format du titre (workflow partagé du repo `Apps-505/standards`).
 - `screenshots.yml`, à la demande : enregistre et committe les captures de référence des tests d'écran.
-- Dependabot propose chaque semaine les mises à jour Gradle et GitHub Actions ; `dependabot-automerge.yml` fusionne chaque PR de Dependabot dès que la CI est verte sur son dernier commit. Une PR rouge reste ouverte, à corriger à la main.
+- Dependabot propose chaque semaine une PR pour toutes les dépendances Gradle, une pour les actions GitHub et une par dossier npm (`web/worker`, `web/smoke`). `dependabot-automerge.yml` active la fusion automatique d'une PR sans version majeure (en `0.x`, 0.5 → 0.6 compte comme majeure) : GitHub la fusionne quand la CI est verte. Une PR avec une majeure, ou rouge, reste ouverte pour le propriétaire. `dependabot-apres-fusion.yml` relance ensuite la CI et la version de test web sur `main` (ADR 0017).

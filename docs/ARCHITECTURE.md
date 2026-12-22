@@ -143,7 +143,8 @@ Voir [ADR 0005](adr/0005-interface.md).
 | Langage, build | Kotlin, Gradle (catalogue `libs.versions.toml`), Kotlin intégré à AGP | [ADR 0001](adr/0001-android-natif.md) |
 | Injection | Koin | [ADR 0011](adr/0011-kotlin-multiplatform.md) |
 | Qualité, tests, CI | ktlint, detekt, Kover, lint, Roborazzi, tests instrumentés | [ADR 0007](adr/0007-qualite-et-tests.md) |
-| Dépendances, versions, signature | Dependabot (fusion auto si CI verte), SemVer, Releases | [ADR 0008](adr/0008-dependances-et-publication.md) |
+| Dépendances, versions, signature | SemVer, Releases | [ADR 0008](adr/0008-dependances-et-publication.md) |
+| Mises à jour des dépendances | Dependabot : PR groupées, fusion auto sans majeure si CI verte | [ADR 0017](adr/0017-dependabot-fusion-automatique.md) |
 
 ### Contournements en place
 
