@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- CI : étapes communes (préparation, version, clé de test, tests sur émulateur, Dependabot) reprises des actions partagées d'Apps-505/standards ; tests sur émulateur avec cache de l'émulateur ; nouvelles tentatives de téléchargement en cas d'erreur 429 de Maven Central ; « Android CI » annule une exécution dépassée et n'a plus que les permissions de lecture.
 - Hook de démarrage Claude Code : les règles communes (`RULES.md` du repo standards) sont chargées à chaque session, avec un avertissement si elles sont inaccessibles.
 - `AGENTS.md` réduit aux règles propres au projet ; les règles communes sont dans `RULES.md` du repo standards.
 - `main` protégée (PR et CI verte obligatoires), fusion en squash uniquement, titre des PR vérifié au format Conventional Commits (ADR 0016).
