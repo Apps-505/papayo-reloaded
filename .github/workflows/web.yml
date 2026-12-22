@@ -38,8 +38,13 @@ jobs:
 
       - uses: gradle/actions/setup-gradle@v6
 
+      # Version affichée dans « À propos » : l'étiquette pour une release, sinon gradle.properties (ADR 0018).
       - name: Build web
-        run: ./gradlew :web:wasmJsBrowserDistribution
+        run: |
+          case "$GITHUB_REF" in
+            refs/tags/v*) ./gradlew :web:wasmJsBrowserDistribution -Ppapayoo.version="${GITHUB_REF_NAME#v}" ;;
+            *) ./gradlew :web:wasmJsBrowserDistribution ;;
+          esac
 
       - name: Test de fumée web
         working-directory: web/smoke
