@@ -34,6 +34,9 @@ self.addEventListener('fetch', (event) => {
         const cache = await caches.open(CACHE)
         const cached = await cache.match(request, { ignoreSearch: true }) ||
             (request.mode === 'navigate' ? await cache.match('index.html') : undefined)
-        return cached || fetch(request)
+        if (!cached) return fetch(request)
+        // Réponse recopiée : sans adresse propre, elle garde celle de la requête. Indispensable pour les workers
+        // de SQLite, qui lisent leurs paramètres dans leur adresse (?vfs=opfs) alors que le cache l'ignore.
+        return new Response(cached.body, { status: cached.status, statusText: cached.statusText, headers: cached.headers })
     })())
 })
