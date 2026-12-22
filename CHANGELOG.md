@@ -10,6 +10,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 - PR des agents fusionnées automatiquement quand la CI est verte ; workflow partagé du titre appelé sur `main` du repo standards (ADR 0019).
 - Dependabot : une seule PR pour toutes les dépendances Gradle, une pour les actions GitHub, une par dossier npm ; fusion automatique seulement sans version majeure ; CI et version de test web relancées sur `main` après la fusion (ADR 0017).
 - Numéro de version calculé par la CI : `versionCode` = nombre de commits (les versions installées se mettent à jour par-dessus), `versionName` = étiquette de la release (ADR 0018).
+- Le workflow « Screenshot references » relance les checks exigés après son commit, pour que la PR reste fusionnable.
 
 ### Sécurité
 
