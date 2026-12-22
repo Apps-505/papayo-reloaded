@@ -61,7 +61,11 @@ page.on('console', (m) => {
 page.on('response', (r) => {
     if (r.status() >= 400) problems.push(`Ressource introuvable (${r.status()}) : ${r.url()}`)
 })
-page.on('requestfailed', (r) => problems.push(`Requête échouée${offline ? ' hors ligne' : ''} : ${r.url()}`))
+// Les requêtes interrompues par un rechargement (net::ERR_ABORTED) ne sont pas des erreurs.
+page.on('requestfailed', (r) => {
+    const error = r.failure()?.errorText ?? ''
+    if (!error.includes('ERR_ABORTED')) problems.push(`Requête échouée${offline ? ' hors ligne' : ''} (${error}) : ${r.url()}`)
+})
 
 const opfsFiles = () => page.evaluate(async () => {
     const names = []

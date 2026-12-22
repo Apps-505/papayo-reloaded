@@ -1,3 +1,5 @@
+import java.security.MessageDigest
+
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 
 // Version web (navigateur, WebAssembly) : point d'entrée, pilote SQLite du navigateur, page HTML.
@@ -58,7 +60,7 @@ tasks.named("wasmJsBrowserDistribution") {
             .map { it.relativeTo(site).invariantSeparatorsPath }
             .sorted()
             .toList()
-        val digest = java.security.MessageDigest.getInstance("SHA-256")
+        val digest = MessageDigest.getInstance("SHA-256")
         files.forEach { path ->
             digest.update(path.toByteArray())
             digest.update(site.resolve(path).readBytes())
