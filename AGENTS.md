@@ -1,49 +1,38 @@
 # Règles de travail des agents (Claude et autres assistants de code)
 
-Ce dépôt est développé par des agents, à la demande du propriétaire, qui ne modifie pas le code lui-même.
-Ces règles s'appliquent à toute évolution, petite ou grande.
-
 ## Règles communes : à lire en premier
 
-Avant tout travail, lire les règles communes des projets Apps-505, en particulier la section 1 (« Façon de travailler avec les agents ») : [`RULES.md`](https://github.com/Apps-505/standards/blob/main/RULES.md) ([texte brut](https://raw.githubusercontent.com/Apps-505/standards/main/RULES.md)).
+Avant tout travail, lire en entier les règles communes des projets Apps-505 : [`RULES.md`](https://github.com/Apps-505/standards/blob/main/RULES.md) ([texte brut](https://raw.githubusercontent.com/Apps-505/standards/main/RULES.md)). Elles s'appliquent ici : façon de travailler avec le propriétaire, PR et fusion automatique, tests, données, documentation, pièges connus.
 
-- Les sections ci-dessous précisent ces règles pour ce projet.
-- Si une règle d'ici contredit une règle commune, le signaler et demander au propriétaire laquelle suivre.
-- Si `RULES.md` est inaccessible, le dire au propriétaire au lieu de deviner son contenu.
+- **Si `RULES.md` est inaccessible**, commencer la réponse par un avertissement au propriétaire (« ⚠️ Règles communes inaccessibles : … ») et ne pas deviner leur contenu.
+- Ce fichier ne contient que ce qui est propre à papayo-reloaded. Si une règle d'ici contredit une règle commune, le signaler et demander au propriétaire laquelle suivre.
 
-## 1. Ne rien déduire : lever les ambiguïtés avant d'implémenter
+## Propre à papayo-reloaded
 
-- Avant d'écrire du code, **relire la demande et lister ses ambiguïtés** : tout ce qui peut se comprendre de deux façons, et tout cas limite que la demande ne règle pas (valeurs par défaut, arrondis, cas vides, interaction avec les fonctions existantes, données déjà enregistrées, versions web et Android…).
-- **Poser ces questions au propriétaire avant l'implémentation**, avec des options claires et, si utile, une option recommandée. Ne pas choisir à sa place une règle fonctionnelle, même « évidente ».
-- Si un point n'apparaît qu'en cours de route, s'arrêter et le demander. Si une décision a malgré tout dû être prise (choix purement technique, invisible pour l'utilisateur), **la signaler explicitement** dans le compte rendu pour validation.
-- Une réponse du propriétaire qui précise ou corrige une règle est reportée aussitôt dans `docs/REGLES.md`.
+### Règles du jeu
 
-## 2. Bonnes pratiques
+- `docs/REGLES.md` fait foi pour les règles fonctionnelles : en cas d'écart avec le code, c'est le code qui est faux. Une réponse du propriétaire qui précise ou corrige une règle y est reportée aussitôt.
+- Les règles du jeu restent dans le module `domain` (Kotlin pur, fonctions pures, testées) ; les écrans n'en contiennent pas.
+- Couverture Kover de `domain` : au moins 90 % (la CI échoue en dessous).
 
-- Suivre les bonnes pratiques du domaine (Kotlin, Android, Compose Multiplatform, web) et **proposer** celles qui pourraient être utiles, sans les imposer.
-- Les règles du jeu restent dans le module `domain` (fonctions pures, testées) ; les écrans n'en contiennent pas.
-- Tests : unitaires pour toute règle nouvelle ou modifiée ; captures Roborazzi pour tout écran nouveau ou modifié ; tests instrumentés pour la base ; test de fumée pour la version web.
-- La CI (`Android CI`, `Web`) doit être verte avant de considérer une évolution terminée.
+### Android et web
 
-## 3. Git et pull requests
+- L'appli existe en version Android et en version web (Kotlin Multiplatform, `wasmJs`, Cloudflare Pages) : tenir compte des deux.
+- Test de fumée (Playwright) pour la version web.
+- Textes de l'appli en français (`values-fr/`) et en anglais (`values/`).
+- Checks exigés sur `main` : `build`, `instrumented` (Android CI), `deploy` (Web), `PR / Titre de la PR`.
 
-- `main` est protégée : toute modification passe par une PR dont la CI est verte, fusionnée en squash (ADR 0016).
-- **Fusion automatique** : l'agent active la fusion automatique de GitHub sur sa PR dès son ouverture, ou la fusionne lui-même si elle est déjà verte. CI rouge : il la corrige, sans contourner le ruleset. Il gère l'ordre des PR dépendantes (ADR 0019, `RULES.md` § 1).
-- Titre de PR et messages de commit au format Conventional Commits, description en français : `type(portée)!: description`, types `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `build`, `chore`. Le titre de la PR devient le message du commit sur `main`.
+### Données
 
-## 4. Documentation tenue à jour, dans le même commit que le code
+- Sauvegardes : une sauvegarde faite par une version publiée doit **toujours** rester importable (fichiers de référence dans `app/src/test/resources/backups/`, ADR 0010).
 
-- `docs/REGLES.md` : règles fonctionnelles (référence ; en cas d'écart avec le code, ce fichier fait foi).
-- `docs/adr/` : décisions techniques (nouvel ADR pour toute décision structurante).
-- `docs/ARCHITECTURE.md`, `README.md`, `CHANGELOG.md`, `docs/GUIDE.md`.
-- Documentation, commentaires et textes de l'appli : en français (textes anglais aussi dans `values/strings.xml`).
+### Procédures
 
-## 5. Compatibilité des données
+- Nouvelles captures de référence, nouveau schéma Room ou nouveau verrou npm : workflow « Screenshot references » (onglet Actions) sur la branche de la PR, puis **vérifier chaque image modifiée**. Le workflow relance ensuite les checks exigés.
 
-- Schéma de base : toute modification incrémente la version, avec une migration testée ; un schéma publié ne change jamais.
-- Sauvegardes : une sauvegarde faite par une version publiée doit **toujours** rester importable (fichiers de référence dans `app/src/test/resources/backups/`, voir ADR 0010).
+### Où trouver quoi
 
-## 6. Procédures
-
-- Nouvelles captures de référence, nouveau schéma Room ou nouveau verrou npm : workflow « Screenshot references » (onglet Actions), puis **vérifier chaque image modifiée** avant de considérer le travail terminé.
-- Jamais de secret dans le dépôt ni dans les échanges : les clés vont dans les secrets GitHub.
+- Présentation, commandes et conventions : [README.md](README.md).
+- Architecture : [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+- Décisions techniques : [docs/adr/](docs/adr/README.md).
+- Guide utilisateur : [docs/GUIDE.md](docs/GUIDE.md).
