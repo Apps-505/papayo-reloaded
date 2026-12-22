@@ -54,6 +54,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 - Identifiant de l'application : `com.leclaude.papayooreloaded`.
 - Outils : Android Gradle Plugin 9.5, Gradle 9.9, Kotlin 2.5, compilation contre l'API 37.1, ktlint 1.8 fixé.
 - Dépendances mises à jour (Dependabot).
+- `kotlinx-browser` 0.6.1 (version web) ; fuseau horaire lu par `TimeZoneContext.System.currentTimeZone()`, l'ancienne fonction de kotlinx-datetime étant obsolète.
 
 ## [0.1.0] - 2026-12-20
 

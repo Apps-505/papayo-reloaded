@@ -124,11 +124,12 @@ dependencies {
     implementation(libs.koin.compose.viewmodel)
 
     implementation(libs.kotlinx.coroutines.android)
+    // Fuseau horaire : type utilisé par les fonctions communes appelées ici (nom du fichier de sauvegarde).
+    implementation(libs.kotlinx.datetime)
 
     testImplementation(libs.junit)
     testImplementation(libs.kotlin.test)
     testImplementation(libs.kotlinx.coroutines.test)
-    testImplementation(libs.kotlinx.datetime)
     testImplementation(libs.koin.test)
     // Lecture des ressources Compose (icônes) dans les tests.
     testImplementation(libs.compose.mp.resources)

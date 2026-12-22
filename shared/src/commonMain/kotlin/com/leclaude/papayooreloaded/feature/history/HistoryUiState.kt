@@ -9,6 +9,7 @@ import com.leclaude.papayooreloaded.feature.newgame.NewGameUiState
 import com.leclaude.papayooreloaded.ui.format.DateNames
 import com.leclaude.papayooreloaded.ui.format.Dates
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 
 /** Filtre de l'historique. */
 enum class HistoryFilter { ALL, IN_PROGRESS, FINISHED }
@@ -150,6 +151,6 @@ object TargetChoices {
 
 /** Date d'une partie telle qu'affichée et cherchée : « dim. 20 déc. 2026 ». */
 object HistoryDates {
-    fun format(millis: Long, names: DateNames, zone: TimeZone = TimeZone.currentSystemDefault()): String =
+    fun format(millis: Long, names: DateNames, zone: TimeZone = TimeZoneContext.System.currentTimeZone()): String =
         Dates.weekdayDayMonthYear(millis, names, zone)
 }

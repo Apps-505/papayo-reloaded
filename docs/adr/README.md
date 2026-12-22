@@ -17,3 +17,4 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0011](0011-kotlin-multiplatform.md) | Kotlin Multiplatform pour une version web | Acceptée |
 | [0012](0012-modifier-une-partie.md) | Modifier les paramètres d'une partie en cours | Acceptée |
 | [0013](0013-icones-des-joueurs.md) | Icônes des joueurs | Acceptée |
+| [0014](0014-sauvegarde-fin-de-partie-et-pwa.md) | Sauvegarde de fin de partie, version hors ligne et installable | Acceptée |

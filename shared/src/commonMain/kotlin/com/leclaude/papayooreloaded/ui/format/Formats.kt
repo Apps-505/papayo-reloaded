@@ -7,6 +7,7 @@ import com.leclaude.papayooreloaded.resources.months_short
 import com.leclaude.papayooreloaded.resources.weekdays_short
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import kotlinx.datetime.toLocalDateTime
 import org.jetbrains.compose.resources.getStringArray
 import org.jetbrains.compose.resources.stringArrayResource
@@ -37,18 +38,25 @@ fun rememberDateNames(): DateNames =
 /** Dates affichées : « 6 déc. », « 6 déc. 2025 », « sam. 6 déc. 2025 ». */
 object Dates {
     @OptIn(ExperimentalTime::class)
-    fun localDate(millis: Long, zone: TimeZone = TimeZone.currentSystemDefault()): LocalDate =
+    fun localDate(millis: Long, zone: TimeZone = TimeZoneContext.System.currentTimeZone()): LocalDate =
         Instant.fromEpochMilliseconds(millis).toLocalDateTime(zone).date
 
-    fun dayMonth(millis: Long, names: DateNames, zone: TimeZone = TimeZone.currentSystemDefault()): String {
+    fun dayMonth(millis: Long, names: DateNames, zone: TimeZone = TimeZoneContext.System.currentTimeZone()): String {
         val date = localDate(millis, zone)
         return "${date.day} ${names.monthsShort[date.month.ordinal]}"
     }
 
-    fun dayMonthYear(millis: Long, names: DateNames, zone: TimeZone = TimeZone.currentSystemDefault()): String =
-        "${dayMonth(millis, names, zone)} ${localDate(millis, zone).year}"
+    fun dayMonthYear(
+        millis: Long,
+        names: DateNames,
+        zone: TimeZone = TimeZoneContext.System.currentTimeZone(),
+    ): String = "${dayMonth(millis, names, zone)} ${localDate(millis, zone).year}"
 
-    fun weekdayDayMonthYear(millis: Long, names: DateNames, zone: TimeZone = TimeZone.currentSystemDefault()): String {
+    fun weekdayDayMonthYear(
+        millis: Long,
+        names: DateNames,
+        zone: TimeZone = TimeZoneContext.System.currentTimeZone(),
+    ): String {
         val date = localDate(millis, zone)
         return "${names.weekdaysShort[date.dayOfWeek.ordinal]} ${dayMonthYear(millis, names, zone)}"
     }
