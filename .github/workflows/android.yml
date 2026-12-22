@@ -13,6 +13,8 @@ jobs:
       DEBUG_KEYSTORE_PASSWORD: ${{ secrets.DEBUG_KEYSTORE_PASSWORD }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # tout l'historique : versionCode = nombre de commits
 
       - uses: actions/setup-java@v6
         with:
@@ -20,6 +22,10 @@ jobs:
           java-version: 17
 
       - uses: gradle/actions/setup-gradle@v6
+
+      # versionCode = nombre de commits (ADR 0018) : toujours croissant, puisque main n'est jamais réécrite.
+      - name: Version
+        run: echo "VERSION_CODE=$(git rev-list --count HEAD)" >> "$GITHUB_ENV"
 
       - name: Style (ktlint) et analyse statique (detekt)
         run: ./gradlew ktlintCheck detekt
@@ -41,7 +47,7 @@ jobs:
           fi
 
       - name: Build debug
-        run: ./gradlew assembleDebug
+        run: ./gradlew assembleDebug -Ppapayoo.versionCode="$VERSION_CODE"
 
       # Version web (WebAssembly) : site complet prêt à héberger.
       - name: Build web
@@ -113,7 +119,7 @@ jobs:
 
       # Vérifie que la version release (R8, réduction des ressources) compile.
       - name: Build release
-        run: ./gradlew assembleRelease
+        run: ./gradlew assembleRelease -Ppapayoo.versionCode="$VERSION_CODE"
 
       - name: Upload reports
         if: always()

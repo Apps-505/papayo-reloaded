@@ -16,6 +16,8 @@ jobs:
       HAS_RELEASE_KEY: ${{ secrets.RELEASE_KEYSTORE_BASE64 != '' }}
     steps:
       - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0 # tout l'historique : versionCode = nombre de commits
 
       - uses: actions/setup-java@v6
         with:
@@ -23,6 +25,12 @@ jobs:
           java-version: 17
 
       - uses: gradle/actions/setup-gradle@v6
+
+      # versionName = étiquette sans le « v » ; versionCode = nombre de commits (ADR 0018).
+      - name: Version
+        run: |
+          echo "VERSION_NAME=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+          echo "VERSION_CODE=$(git rev-list --count HEAD)" >> "$GITHUB_ENV"
 
       - name: Vérifications
         run: ./gradlew ktlintCheck detekt :domain:allTests :app:verifyRoborazziDebug lintDebug
@@ -59,7 +67,7 @@ jobs:
           RELEASE_KEYSTORE_PASSWORD: ${{ secrets.RELEASE_KEYSTORE_PASSWORD }}
           RELEASE_KEY_ALIAS: ${{ secrets.RELEASE_KEY_ALIAS }}
           RELEASE_KEY_PASSWORD: ${{ secrets.RELEASE_KEY_PASSWORD }}
-        run: ./gradlew assembleDebug assembleRelease
+        run: ./gradlew assembleDebug assembleRelease -Ppapayoo.version="$VERSION_NAME" -Ppapayoo.versionCode="$VERSION_CODE"
 
       - uses: softprops/action-gh-release@v2
         with:

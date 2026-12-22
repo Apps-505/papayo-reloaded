@@ -94,8 +94,13 @@ Après une modification volontaire de l'interface, mettre à jour les référenc
 
 ## Versions et Releases
 
-1. Mettre à jour `versionName` et `versionCode` dans `app/build.gradle.kts`, et le CHANGELOG.
-2. Pousser une étiquette `vX.Y.Z` : le workflow `release.yml` vérifie, compile et crée la Release GitHub avec les APK.
+- `versionCode` : nombre de commits, calculé par la CI ; toujours croissant, une nouvelle version s'installe par-dessus la précédente. En compilation locale : 1.
+- `versionName` : l'étiquette de la release ; entre deux releases, `papayoo.version` dans `gradle.properties`.
+
+1. Passer la section « Non publié » du CHANGELOG sous le numéro de la version, et mettre `papayoo.version` à ce numéro dans `gradle.properties`.
+2. Pousser une étiquette `vX.Y.Z` : le workflow `release.yml` vérifie, compile et crée la Release GitHub avec les APK (`versionName` = `X.Y.Z`).
+
+Voir l'[ADR 0018](docs/adr/0018-numero-de-version.md).
 
 ## Licences
 
