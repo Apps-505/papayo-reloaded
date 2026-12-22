@@ -1,6 +1,5 @@
-import java.security.MessageDigest
-
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
+import java.security.MessageDigest
 
 // Version web (navigateur, WebAssembly) : point d'entrée, pilote SQLite du navigateur, page HTML.
 // L'interface et la logique viennent du module shared.
