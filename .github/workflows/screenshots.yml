@@ -3,11 +3,14 @@ name: Screenshot references
 # Enregistre les captures de référence des tests d'écran (Roborazzi) et les committe sur la branche choisie,
 # avec le schéma Room d'une nouvelle version de la base s'il vient d'être généré et le verrou npm de la version web.
 # À lancer à la main (onglet Actions › Run workflow) après une modification volontaire de l'interface ou du schéma.
+# Un commit poussé avec le jeton intégré de GitHub ne déclenche aucun workflow : après son commit, ce workflow
+# relance lui-même les checks exigés par le ruleset de main sur la branche (Android CI, Web, Titre de la PR).
 on:
   workflow_dispatch:
 
 permissions:
   contents: write
+  actions: write
 
 jobs:
   record:
@@ -43,6 +46,18 @@ jobs:
           if git diff --cached --quiet; then
             echo "Captures et schémas inchangés."
           else
-            git commit -m "Update screenshot references, Room schemas and npm lock"
+            git commit -m "test: met à jour les captures de référence, schémas Room et verrou npm"
             git push
+            echo "POUSSE=true" >> "$GITHUB_ENV"
           fi
+
+      # Relance des checks sur le nouveau commit (workflow_dispatch, autorisé pour le jeton intégré).
+      - name: Relancer les checks
+        if: env.POUSSE == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          for workflow in android.yml web.yml titre-pr.yml; do
+            gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
+          done
+          echo "Checks relancés sur $GITHUB_REF_NAME : Android CI, Web, Titre de la PR." >> "$GITHUB_STEP_SUMMARY"

@@ -8,6 +8,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 - `main` protégée (PR et CI verte obligatoires), fusion en squash uniquement, titre des PR vérifié au format Conventional Commits (ADR 0016).
 - Dependabot : une seule PR pour toutes les dépendances Gradle, une pour les actions GitHub, une par dossier npm ; fusion automatique seulement sans version majeure ; CI et version de test web relancées sur `main` après la fusion (ADR 0017).
+- Le workflow « Screenshot references » relance les checks exigés après son commit, pour que la PR reste fusionnable.
 
 ### Sécurité
 
