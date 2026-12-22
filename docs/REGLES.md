@@ -141,3 +141,27 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
     - **Fusionner** : les joueurs sont rapprochés par leur nom (sans tenir compte des majuscules), les autres sont créés ; une partie déjà présente (même date de création, mêmes joueurs aux mêmes places) est ignorée, même si le fichier en contient une version plus avancée ;
     - **Remplacer** : les joueurs et parties actuels sont effacés, puis le fichier est importé. Les réglages (thème, dernières variantes) sont gardés.
 - **Rappel** (bandeau sur l'accueil) : 30 jours après le dernier export, ou après la première partie s'il n'y en a jamais eu, et seulement s'il y a du nouveau depuis. « Plus tard » le reporte de 7 jours. Partager compte comme un export.
+  - Supprimé tant que la sauvegarde automatique est active (fichier choisi, appli Android ou Chrome/Edge).
+
+### Sauvegarde en fin de partie (lot 3, validé le 22/12/2026)
+
+- À la fin d'une partie (cible atteinte ou arrêt manuel), une sauvegarde complète (même contenu que l'export) est faite ou proposée.
+- **Appli Android, Chrome et Edge** : sauvegarde **automatique** qui réécrit toujours le même fichier.
+  - Le fichier est choisi à la **première fin de partie** (fenêtre de choix), puis modifiable dans le menu ⋮.
+  - Sur le web, après chaque rechargement de la page, le navigateur redemande une fois l'autorisation d'écrire dans ce fichier (un appui).
+  - Si l'écriture échoue (fichier supprimé, autorisation retirée) : message « Sauvegarde impossible » avec un bouton pour choisir un autre fichier.
+- **Safari et Firefox** (pas de réécriture possible) : à chaque fin de partie, fenêtre « Enregistrer une sauvegarde ? » (Enregistrer / Plus tard) ; chaque enregistrement crée un nouveau fichier. Case « Ne plus proposer », réactivable dans le menu ⋮.
+- **Version web** : export (téléchargement ou fichier choisi), import (choix d'un fichier) et partage (menu de partage du téléphone, si le navigateur le permet) depuis le menu ⋮.
+
+### Restauration au démarrage
+
+- Web et Android : à l'ouverture, si l'application ne contient **aucune donnée** (ni joueur ni partie), elle propose de restaurer une sauvegarde (choix d'un fichier) ou de commencer sans.
+- « Commencer sans » : la proposition ne revient plus jamais ; l'import reste dans le menu ⋮.
+
+## 8. Version web : installation, hors ligne, versions
+
+- **Installation** sur l'écran d'accueil (Android et iPhone) : entrée « Installer l'appli » du menu ⋮ (sur iPhone : mode d'emploi « Partager › Sur l'écran d'accueil »), masquée une fois l'appli installée. Orientation libre.
+- **Hors ligne** : une fois chargé, le site fonctionne sans réseau, icônes des joueurs comprises (toutes téléchargées à la première visite).
+- **Protection des données** : le site demande au navigateur de ne pas effacer ses données ; s'il refuse, un message discret, une seule fois sur l'accueil : « Pensez à sauvegarder régulièrement ».
+- **À propos** (menu ⋮, web et Android) : version et licences.
+- **Nouvelle version** : bandeau « Nouvelle version disponible » avec un bouton Recharger, refermable ; la nouvelle version s'applique de toute façon à la prochaine ouverture.
