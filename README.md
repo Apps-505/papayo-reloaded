@@ -103,9 +103,9 @@ Polices Space Grotesk et Inter, et police de symboles Noto Sans Math (version we
 
 ## Signature
 
-Les versions de test sont signées avec une clé fixe, `app/debug.keystore`, enregistrée dans le dépôt : chaque nouvel APK s'installe par-dessus le précédent sans perdre les données. Cette clé ne doit pas servir à publier l'application.
+Les versions de test sont signées avec une clé fixe, rangée dans les *Secrets* GitHub (`DEBUG_KEYSTORE_BASE64` : fichier de clé encodé en base64, `DEBUG_KEYSTORE_PASSWORD`) et jamais dans le dépôt, qui est public : chaque nouvel APK produit par la CI s'installe par-dessus le précédent sans perdre les données. Sans ces secrets (PR de Dependabot, compilation locale), l'APK est signé avec une clé jetable et ne s'installe pas par-dessus. Cette clé ne doit pas servir à publier l'application. Voir l'[ADR 0015](docs/adr/0015-cle-de-test-dans-les-secrets.md).
 
-La version release est signée seulement si ces Secrets GitHub existent : `RELEASE_KEYSTORE_BASE64` (fichier de clé encodé en base64), `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`. Sinon, l'APK release n'est pas signé et seul l'APK de debug est installable. Si le dépôt devient public, il faudra aussi remplacer la clé de test.
+La version release est signée seulement si ces Secrets GitHub existent : `RELEASE_KEYSTORE_BASE64` (fichier de clé encodé en base64), `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`. Sinon, l'APK release n'est pas signé et seul l'APK de debug est installable.
 
 ## Intégration continue
 
