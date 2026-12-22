@@ -15,7 +15,7 @@ import org.robolectric.annotation.Config
 
 /** Lot 3 : restauration, stockage, sauvegarde de fin de partie, installation, mise à jour, À propos. */
 @RunWith(AndroidJUnit4::class)
-@Config(sdk = [35], qualifiers = "w411dp-h891dp-xxhdpi-fr")
+@Config(sdk = [35], qualifiers = "fr-w411dp-h891dp-xxhdpi")
 class BackupScreenshotTest : ScreenshotTest() {
 
     @Test
