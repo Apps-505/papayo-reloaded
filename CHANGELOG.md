@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- Hook de démarrage Claude Code : les règles communes (`RULES.md` du repo standards) sont chargées à chaque session, avec un avertissement si elles sont inaccessibles.
 - `AGENTS.md` réduit aux règles propres au projet ; les règles communes sont dans `RULES.md` du repo standards.
 - `main` protégée (PR et CI verte obligatoires), fusion en squash uniquement, titre des PR vérifié au format Conventional Commits (ADR 0016).
 - PR des agents fusionnées automatiquement quand la CI est verte ; workflow partagé du titre appelé sur `main` du repo standards (ADR 0019).
