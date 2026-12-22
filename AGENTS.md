@@ -3,6 +3,14 @@
 Ce dépôt est développé par des agents, à la demande du propriétaire, qui ne modifie pas le code lui-même.
 Ces règles s'appliquent à toute évolution, petite ou grande.
 
+## Règles communes : à lire en premier
+
+Avant tout travail, lire les règles communes des projets Apps-505, en particulier la section 1 (« Façon de travailler avec les agents ») : [`RULES.md`](https://github.com/Apps-505/standards/blob/main/RULES.md) ([texte brut](https://raw.githubusercontent.com/Apps-505/standards/main/RULES.md)).
+
+- Les sections ci-dessous précisent ces règles pour ce projet.
+- Si une règle d'ici contredit une règle commune, le signaler et demander au propriétaire laquelle suivre.
+- Si `RULES.md` est inaccessible, le dire au propriétaire au lieu de deviner son contenu.
+
 ## 1. Ne rien déduire : lever les ambiguïtés avant d'implémenter
 
 - Avant d'écrire du code, **relire la demande et lister ses ambiguïtés** : tout ce qui peut se comprendre de deux façons, et tout cas limite que la demande ne règle pas (valeurs par défaut, arrondis, cas vides, interaction avec les fonctions existantes, données déjà enregistrées, versions web et Android…).
