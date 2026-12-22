@@ -106,7 +106,7 @@ internal fun StorageWarningCard(onSeen: () -> Unit) {
 
 /** iPhone : l'installation se fait depuis le menu Partager de Safari. */
 @Composable
-private fun IosInstallDialog(onDismiss: () -> Unit) {
+fun IosInstallDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.install_ios_title)) },
@@ -117,7 +117,7 @@ private fun IosInstallDialog(onDismiss: () -> Unit) {
 
 /** À propos : version et licences des composants utilisés. */
 @Composable
-private fun AboutDialog(onDismiss: () -> Unit) {
+fun AboutDialog(onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.about)) },
