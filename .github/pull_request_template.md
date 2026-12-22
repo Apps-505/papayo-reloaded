@@ -1,3 +1,5 @@
+<!-- Titre de la PR : type(portée)!: description, types feat, fix, docs, refactor, test, ci, build, chore. Il devient le message du commit sur main. -->
+
 ## Objet
 
 <!-- Ce que change cette PR, et pourquoi. Lien vers l'issue : Closes #… -->

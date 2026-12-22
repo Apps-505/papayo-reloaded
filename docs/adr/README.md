@@ -19,3 +19,4 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0013](0013-icones-des-joueurs.md) | Icônes des joueurs | Acceptée |
 | [0014](0014-sauvegarde-fin-de-partie-et-pwa.md) | Sauvegarde de fin de partie, version hors ligne et installable | Acceptée |
 | [0015](0015-cle-de-test-dans-les-secrets.md) | Clé de signature de test rangée dans les Secrets GitHub | Acceptée |
+| [0016](0016-protection-de-main-et-fusion.md) | Protection de `main`, fusion en squash et titre des PR | Acceptée |

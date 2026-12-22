@@ -4,6 +4,10 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
+### Projet
+
+- `main` protégée (PR et CI verte obligatoires), fusion en squash uniquement, titre des PR vérifié au format Conventional Commits (ADR 0016).
+
 ### Sécurité
 
 - La clé de signature des versions de test n'est plus dans le dépôt, devenu public : elle est rangée dans les Secrets GitHub. **Désinstaller une fois l'appli avant d'installer cette version** (exporter une sauvegarde avant, puis l'importer) : Android refuse une mise à jour signée avec une autre clé.
