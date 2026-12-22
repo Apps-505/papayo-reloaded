@@ -4,6 +4,10 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
+### Projet
+
+- Dependabot : une seule PR pour toutes les dépendances Gradle, une pour les actions GitHub, une par dossier npm ; fusion automatique seulement sans version majeure ; CI et version de test web relancées sur `main` après la fusion (ADR 0017).
+
 ### Sécurité
 
 - La clé de signature des versions de test n'est plus dans le dépôt, devenu public : elle est rangée dans les Secrets GitHub. **Désinstaller une fois l'appli avant d'installer cette version** (exporter une sauvegarde avant, puis l'importer) : Android refuse une mise à jour signée avec une autre clé.
