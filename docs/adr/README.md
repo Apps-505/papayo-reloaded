@@ -11,7 +11,7 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0005](0005-interface.md) | Interface : thème, polices, navigation, tests d'écran | Acceptée |
 | [0006](0006-injection-hilt.md) | Injection de dépendances : Hilt | Remplacée par 0011 (Koin) |
 | [0007](0007-qualite-et-tests.md) | Qualité du code et stratégie de tests | Acceptée |
-| [0008](0008-dependances-et-publication.md) | Dépendances, versions et publication | Acceptée (signature des versions de test remplacée par 0015, Dependabot par 0017) |
+| [0008](0008-dependances-et-publication.md) | Dépendances, versions et publication | Acceptée (signature des versions de test remplacée par 0015, Dependabot par 0017, numérotation complétée par 0018) |
 | [0009](0009-saisie-en-cours-en-base.md) | Début de manche enregistré en base | Acceptée |
 | [0010](0010-sauvegarde-json.md) | Sauvegarde : export et import JSON | Acceptée |
 | [0011](0011-kotlin-multiplatform.md) | Kotlin Multiplatform pour une version web | Acceptée |
@@ -21,3 +21,4 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0015](0015-cle-de-test-dans-les-secrets.md) | Clé de signature de test rangée dans les Secrets GitHub | Acceptée |
 | [0016](0016-protection-de-main-et-fusion.md) | Protection de `main`, fusion en squash et titre des PR | Acceptée |
 | [0017](0017-dependabot-fusion-automatique.md) | Dependabot : PR groupées et fusion automatique des mineures | Acceptée |
+| [0018](0018-numero-de-version.md) | Numéro de version calculé par la CI | Acceptée |

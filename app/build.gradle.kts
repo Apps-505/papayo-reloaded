@@ -25,7 +25,9 @@ android {
         applicationId = "com.leclaude.papayooreloaded"
         minSdk = 31
         targetSdk = 37
-        versionCode = 1
+        // versionCode : nombre de commits, calculé par la CI (-Ppapayoo.versionCode) ; 1 en compilation locale. ADR 0018.
+        versionCode = providers.gradleProperty("papayoo.versionCode").map(String::toInt).getOrElse(1)
+        // versionName : étiquette vX.Y.Z à la release (-Ppapayoo.version), sinon la valeur de gradle.properties.
         versionName = providers.gradleProperty("papayoo.version").get()
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
