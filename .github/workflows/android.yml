@@ -81,7 +81,7 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
 
       # Le schéma Room exporté à la compilation doit être enregistré dans le dépôt (tests de migration).
-      - uses: Apps-505/standards/.github/actions/verifier-schema-room@ci/captures-reference
+      - uses: Apps-505/standards/.github/actions/verifier-schema-room@main
         with:
           dossier: shared/schemas
 
