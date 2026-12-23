@@ -1,59 +1,24 @@
-name: Screenshot references
+name: Captures de référence
 
-# Enregistre les captures de référence des tests d'écran (Roborazzi) et les committe sur la branche choisie,
-# avec le schéma Room d'une nouvelle version de la base s'il vient d'être généré et le verrou npm de la version web.
-# À lancer à la main (onglet Actions › Run workflow) après une modification volontaire de l'interface ou du schéma.
-# Un commit poussé avec le jeton intégré de GitHub ne déclenche aucun workflow : après son commit, ce workflow
-# relance lui-même les checks exigés par le ruleset de main sur la branche (Android CI, Web, Titre de la PR).
+# Enregistre les captures de référence des tests d'écran (Roborazzi), le schéma Room exporté
+# et le verrou npm de la version web (kotlin-js-store/),
+# et les committe sur la branche choisie, et commente la PR avec les images avant/après. Une fois les images
+# vérifiées, un agent pousse un commit (vide au besoin) : il lance la CI et débloque la PR.
+# À lancer à la main sur la branche de la PR (onglet Actions › Run workflow) après une modification volontaire
+# de l'interface ou du schéma. Workflow commun aux applis d'Apps-505 : captures-reference.yml du repo standards.
 on:
   workflow_dispatch:
 
 permissions:
   contents: write
-  actions: write
+  pull-requests: write
 
 jobs:
-  record:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-
-      # Étapes communes aux applis : repo Apps-505/standards, dossier .github/actions.
-      - uses: Apps-505/standards/.github/actions/preparer-gradle@main
-
-      - name: Enregistrer les captures
-        run: ./gradlew :app:recordRoborazziDebug
-
-      # Verrou des paquets npm de la version web (kotlin-js-store/), après un changement de dépendances.
-      - name: Mettre à jour le verrou npm
-        run: ./gradlew kotlinWasmUpgradeYarnLock
-
-      - name: Committer les captures
-        run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898333+github-actions[bot]@users.noreply.github.com"
-          # Un schéma déjà publié ne doit jamais changer : seule une nouvelle version peut être ajoutée.
-          if [ -n "$(git diff --name-only shared/schemas)" ]; then
-            echo "::error::Schéma Room existant modifié : incrémenter la version de la base au lieu de le changer"
-            git diff shared/schemas
-            exit 1
-          fi
-          git add app/src/test/snapshots shared/schemas kotlin-js-store
-          if git diff --cached --quiet; then
-            echo "Captures et schémas inchangés."
-          else
-            git commit -m "test: met à jour les captures de référence, schémas Room et verrou npm"
-            git push
-            echo "POUSSE=true" >> "$GITHUB_ENV"
-          fi
-
-      # Relance des checks sur le nouveau commit (workflow_dispatch, autorisé pour le jeton intégré).
-      - name: Relancer les checks
-        if: env.POUSSE == 'true'
-        env:
-          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: |
-          for workflow in android.yml web.yml titre-pr.yml; do
-            gh workflow run "$workflow" --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
-          done
-          echo "Checks relancés sur $GITHUB_REF_NAME : Android CI, Web, Titre de la PR." >> "$GITHUB_STEP_SUMMARY"
+  captures:
+    name: Captures
+    uses: Apps-505/standards/.github/workflows/captures-reference.yml@main
+    with:
+      taches: :app:recordRoborazziDebug kotlinWasmUpgradeYarnLock
+      captures: app/src/test/snapshots
+      schemas: shared/schemas
+      autres: kotlin-js-store

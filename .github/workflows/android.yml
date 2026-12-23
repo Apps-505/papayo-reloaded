@@ -68,7 +68,7 @@ jobs:
       - name: Dépendances npm enregistrées
         run: |
           if [ -n "$(git status --porcelain kotlin-js-store)" ]; then
-            echo "::error::kotlin-js-store/ modifié ou absent : lancer le workflow « Screenshot references » pour l'enregistrer"
+            echo "::error::kotlin-js-store/ modifié ou absent : lancer le workflow « Captures de référence » pour l'enregistrer"
             git status --porcelain kotlin-js-store
             exit 1
           fi
@@ -81,15 +81,9 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
 
       # Le schéma Room exporté à la compilation doit être enregistré dans le dépôt (tests de migration).
-      - name: Schéma Room enregistré
-        run: |
-          if [ -n "$(git status --porcelain shared/schemas)" ]; then
-            echo "::error::Schéma Room modifié ou absent du dépôt : committer shared/schemas/"
-            git status --porcelain shared/schemas
-            git diff shared/schemas
-            find shared/schemas -name '*.json' -exec cat {} \;
-            exit 1
-          fi
+      - uses: Apps-505/standards/.github/actions/verifier-schema-room@main
+        with:
+          dossier: shared/schemas
 
       # Tests unitaires ; les tests d'écran comparent chaque capture à sa référence (app/src/test/snapshots).
       - name: Unit and screenshot tests

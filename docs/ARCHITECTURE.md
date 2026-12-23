@@ -97,7 +97,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 ## Faire évoluer l'application
 
 - **Nouvel écran** : `feature/<nom>/` avec `<Nom>Screen.kt` (Route + Screen sans état) et `<Nom>ViewModel.kt`.
-- **Schéma Room** : incrémenter `PapayooDatabase.version`, ajouter une migration et son test. Le nouveau schéma exporté (`shared/schemas/`) est committé par le workflow « Screenshot references », qui refuse toute modification d'un schéma déjà publié.
+- **Schéma Room** : incrémenter `PapayooDatabase.version`, ajouter une migration et son test. Le nouveau schéma exporté (`shared/schemas/`) est committé par le workflow « Captures de référence », qui refuse toute modification d'un schéma déjà publié.
 - **Synchronisation** (plus tard) : nouvelle implémentation des interfaces de dépôts, liée dans `data/di/DataModule.kt`.
 
 ## Interface (`shared/feature`, `shared/ui`)
@@ -134,7 +134,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 - Mise en ligne (workflow `web.yml`, Cloudflare Pages, projet `papayoo-reloaded`) : étiquette `vX.Y.Z` → https://papayoo-reloaded.pages.dev ; `main` → https://main.papayoo-reloaded.pages.dev (version de test) ; PR → https://pr-N.papayoo-reloaded.pages.dev. Secrets `CLOUDFLARE_API_TOKEN` (Account › Cloudflare Pages › Edit) et `CLOUDFLARE_ACCOUNT_ID`.
 - Pont vers le navigateur : `web/src/wasmJsMain/resources/papayoo-web.js` (fichiers de sauvegarde, partage, installation, mise à jour, protection du stockage), déclaré en Kotlin dans `shared/src/wasmJsMain/.../platform/PapayooWebApi.kt` ; `WebBackupFiles` et `WebPlatformFeatures` s'appuient dessus ([ADR 0014](adr/0014-sauvegarde-fin-de-partie-et-pwa.md)).
 - Hors ligne et installation : `sw.js` (service worker), `manifest.webmanifest`, `icons/` ; `offline-files.json` et l'empreinte de version sont produits à la fin de `wasmJsBrowserDistribution`.
-- Dépendances npm figées par `kotlin-js-store/wasm/yarn.lock` (mis à jour par le workflow « Screenshot references », vérifié par la CI).
+- Dépendances npm figées par `kotlin-js-store/wasm/yarn.lock` (mis à jour par le workflow « Captures de référence », vérifié par la CI).
 
 ## Outillage
 
