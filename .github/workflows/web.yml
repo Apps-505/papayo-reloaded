@@ -45,11 +45,36 @@ jobs:
             *) ./gradlew :web:wasmJsBrowserDistribution ;;
           esac
 
+      # Les versions des paquets npm de la version web sont figées dans le dépôt.
+      - name: Dépendances npm enregistrées
+        run: |
+          if [ -n "$(git status --porcelain kotlin-js-store)" ]; then
+            echo "::error::kotlin-js-store/ modifié ou absent : lancer le workflow « Captures de référence » pour l'enregistrer"
+            git status --porcelain kotlin-js-store
+            exit 1
+          fi
+
+      # Site téléchargeable depuis la page du workflow ; à servir avec les en-têtes de _headers (voir docs/ARCHITECTURE.md).
+      - name: Upload web build
+        uses: actions/upload-artifact@v7
+        with:
+          name: papayoo-reloaded-web
+          path: web/build/dist/wasmJs/productionExecutable/
+
+      # Test de fumée dans Chrome : démarrage sans erreur, base SQLite créée dans le navigateur et gardée au rechargement.
       - name: Test de fumée web
         working-directory: web/smoke
         run: |
           npm ci --no-audit --no-fund
           npm run smoke
+
+      - name: Upload capture du test web
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: web-smoke-screenshot
+          path: web/smoke/smoke-*.png
+          if-no-files-found: ignore
 
       # Production pour une Release (son étiquette vX.Y.Z), sinon une branche d'aperçu.
       - name: Choix de la cible
