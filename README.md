@@ -41,6 +41,7 @@ En ligne de commande :
 ./gradlew ktlintCheck detekt                 # style et analyse statique
 ./gradlew ktlintFormat                       # corrige le style automatiquement
 ./gradlew lintDebug                          # lint Android
+CI=true ./gradlew assembleDebug              # comme la CI : les avertissements du compilateur sont bloquants
 ./gradlew connectedDebugAndroidTest          # tests instrumentés (appareil ou émulateur)
 ./gradlew :app:verifyRoborazziDebug          # tests d'écran (comparaison aux références)
 ./gradlew :app:recordRoborazziDebug          # tests d'écran (nouvelles références)

@@ -1,4 +1,5 @@
 import io.gitlab.arturbosch.detekt.extensions.DetektExtension
+import org.jetbrains.kotlin.gradle.tasks.KotlinCompilationTask
 import org.jlleitschuh.gradle.ktlint.KtlintExtension
 
 // Fichier de build racine : déclare les plugins sans les appliquer,
@@ -22,9 +23,16 @@ plugins {
 val detektKotlinVersion = libs.versions.detektKotlin.get()
 val ktlintVersion = libs.versions.ktlint.get()
 
+// En CI (variable CI=true), un avertissement du compilateur est une erreur ; pas en compilation locale.
+val compilerWarningsAsErrors = providers.environmentVariable("CI").map(String::toBoolean).orElse(false)
+
 subprojects {
     apply(plugin = "org.jlleitschuh.gradle.ktlint")
     apply(plugin = "io.gitlab.arturbosch.detekt")
+
+    tasks.withType<KotlinCompilationTask<*>>().configureEach {
+        compilerOptions.allWarningsAsErrors.set(compilerWarningsAsErrors)
+    }
 
     extensions.configure<KtlintExtension> {
         version.set(ktlintVersion)
