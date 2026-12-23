@@ -1,6 +1,7 @@
 package com.leclaude.papayooreloaded.data.backup
 
 import kotlinx.datetime.TimeZone
+import kotlinx.datetime.TimeZoneContext
 import org.junit.Test
 import kotlin.test.assertEquals
 
@@ -10,6 +11,7 @@ class BackupFileNameTest {
         // 21/12/2026 23:30 UTC : déjà le 22 à Paris.
         val now = 1_797_895_800_000L
         assertEquals("papayoo-reloaded-2026-12-21.json", backupFileName(now, TimeZone.UTC))
-        assertEquals("papayoo-reloaded-2026-12-22.json", backupFileName(now, TimeZone.of("Europe/Paris")))
+        val paris = TimeZoneContext.System.get("Europe/Paris")
+        assertEquals("papayoo-reloaded-2026-12-22.json", backupFileName(now, paris))
     }
 }

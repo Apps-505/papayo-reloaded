@@ -12,7 +12,7 @@ plugins {
 }
 
 /** Génère AppInfo.kt : la version (`papayoo.version` de gradle.properties), affichée dans « À propos ». */
-val generateAppInfo by tasks.registering {
+val generateAppInfo = tasks.register("generateAppInfo") {
     val version = providers.gradleProperty("papayoo.version")
     val output = layout.buildDirectory.dir("generated/appinfo/commonMain/kotlin")
     inputs.property("version", version)
@@ -36,6 +36,11 @@ val generateAppInfo by tasks.registering {
 
 kotlin {
     jvmToolchain(17)
+
+    compilerOptions {
+        // Classes expect/actual (constructeur de la base Room), encore en bêta dans Kotlin.
+        freeCompilerArgs.add("-Xexpect-actual-classes")
+    }
 
     android {
         namespace = "com.leclaude.papayooreloaded.shared"
