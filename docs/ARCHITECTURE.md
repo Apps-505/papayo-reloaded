@@ -169,6 +169,7 @@ Propres à ce projet ; les pièges communs aux applis sont dans `RULES.md` du re
 | Scripts `.kts` | `java.` s'y résout en extension Gradle | Importer la classe (`import java.security.MessageDigest`) |
 | Service worker | Les workers SQLite lisent `?vfs=opfs` dans leur adresse, que le cache ignore | Recopier la réponse du cache avec `new Response(...)` |
 | Test de fumée web | Un rechargement interrompt des requêtes (`net::ERR_ABORTED`) | Ne pas les compter comme des erreurs |
+| Ressources sur le web | Chargées en différé : `stringResource` renvoie d'abord un texte vide, `stringArrayResource` une liste vide. Les captures (JVM) ne le montrent pas | Ne jamais indexer directement la liste : `getOrNull` |
 | kotlinx-datetime | `TimeZone.currentSystemDefault()` est obsolète | `TimeZoneContext.System.currentTimeZone()` |
 
 ## À venir

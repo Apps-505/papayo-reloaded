@@ -17,7 +17,11 @@ import kotlin.math.roundToLong
 import kotlin.time.ExperimentalTime
 import kotlin.time.Instant
 
-/** Noms abrégés des mois (janvier en premier) et des jours (lundi en premier), dans la langue de l'appli. */
+/**
+ * Noms abrégés des mois (janvier en premier) et des jours (lundi en premier), dans la langue de l'appli.
+ *
+ * Sur le web, les ressources se chargent en différé : les listes sont vides au premier affichage d'un écran.
+ */
 data class DateNames(val monthsShort: List<String>, val weekdaysShort: List<String>)
 
 /** Fournit les noms des mois et des jours hors d'un écran (ViewModels) ; remplaçable dans les tests. */
@@ -35,7 +39,10 @@ class ResourceDateNames : DateNamesProvider {
 fun rememberDateNames(): DateNames =
     DateNames(stringArrayResource(Res.array.months_short), stringArrayResource(Res.array.weekdays_short))
 
-/** Dates affichées : « 6 déc. », « 6 déc. 2025 », « sam. 6 déc. 2025 ». */
+/**
+ * Dates affichées : « 6 déc. », « 6 déc. 2025 », « sam. 6 déc. 2025 ».
+ * Un nom pas encore chargé (voir [DateNames]) est omis, le temps que l'écran se redessine.
+ */
 object Dates {
     @OptIn(ExperimentalTime::class)
     fun localDate(millis: Long, zone: TimeZone = TimeZoneContext.System.currentTimeZone()): LocalDate =
@@ -43,7 +50,7 @@ object Dates {
 
     fun dayMonth(millis: Long, names: DateNames, zone: TimeZone = TimeZoneContext.System.currentTimeZone()): String {
         val date = localDate(millis, zone)
-        return "${date.day} ${names.monthsShort[date.month.ordinal]}"
+        return joined(date.day.toString(), names.monthsShort.getOrNull(date.month.ordinal))
     }
 
     fun dayMonthYear(
@@ -58,8 +65,10 @@ object Dates {
         zone: TimeZone = TimeZoneContext.System.currentTimeZone(),
     ): String {
         val date = localDate(millis, zone)
-        return "${names.weekdaysShort[date.dayOfWeek.ordinal]} ${dayMonthYear(millis, names, zone)}"
+        return joined(names.weekdaysShort.getOrNull(date.dayOfWeek.ordinal), dayMonthYear(millis, names, zone))
     }
+
+    private fun joined(vararg parts: String?): String = parts.filterNotNull().joinToString(" ")
 }
 
 /** Nombre à une décimale, avec le séparateur de la langue : « 31,4 » ou « 31.4 ». */
