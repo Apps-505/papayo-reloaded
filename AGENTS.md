@@ -20,7 +20,6 @@ Avant tout travail, lire les règles communes des projets Apps-505 : le sommaire
 
 - L'appli existe en version Android et en version web (Kotlin Multiplatform, `wasmJs`, Cloudflare Pages) : tenir compte des deux.
 - Test de fumée (Playwright) pour la version web.
-- Textes de l'appli en français (`values-fr/`) et en anglais (`values/`).
 - Checks exigés sur `main` : `build`, `instrumented` (Android CI), `deploy` (Web), `PR / Titre de la PR`.
 
 ### Données
