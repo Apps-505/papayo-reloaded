@@ -1,6 +1,6 @@
 # 0022. CI allégée sur les PR
 
-- Statut : Acceptée
+- Statut : Acceptée (script remplacé par une action partagée : ADR 0023)
 - Date : 2026-12-23
 
 ## Contexte
