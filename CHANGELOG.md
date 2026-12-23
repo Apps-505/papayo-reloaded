@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- Hook de démarrage et `AGENTS.md` adaptés aux règles communes découpées par sujet (`regles/` du repo standards).
 - Dispatcher des accès aux fichiers de sauvegarde (Android) injecté par Koin, au lieu d'être écrit en dur (règle commune). Aucun changement visible.
 - CI plus rapide sur les PR : ni compilation ni test pour de la documentation seule, tests sur émulateur seulement si la base peut être touchée ; tout reste vérifié sur `main` (ADR 0022).
 - CI : la version web n'est plus compilée et testée deux fois ; « Web » s'en charge seul, avec le site téléchargeable, les captures du test de fumée et le contrôle du verrou npm, repris de « Android CI ».
