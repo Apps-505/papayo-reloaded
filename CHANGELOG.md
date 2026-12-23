@@ -26,6 +26,10 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 - La clé de signature des versions de test n'est plus dans le dépôt, devenu public : elle est rangée dans les Secrets GitHub. **Désinstaller une fois l'appli avant d'installer cette version** (exporter une sauvegarde avant, puis l'importer) : Android refuse une mise à jour signée avec une autre clé.
 
+### Corrigé
+
+- Version web : l'écran restait blanc à l'ouverture d'une partie, ou à l'accueil s'il y avait une partie terminée. Les noms des mois, chargés en différé par le navigateur, étaient lus trop tôt.
+
 ### Modifié
 
 - Socle multiplateforme (lot 1 de la version web) : règles en Kotlin Multiplatform, testées sur JVM et WebAssembly ; Room 3 ; Koin à la place de Hilt ; données, écrans et textes dans un module commun Android + web (Compose Multiplatform). Aucun changement visible dans l'appli.
