@@ -23,7 +23,7 @@ class HomeScreenshotTest : ScreenshotTest() {
             roundsPlayed = 6,
             target = 350,
             ranking = listOf(
-                RankingRowUi("Léa (test)", 96, 1, 96 / 350f, 4),
+                RankingRowUi("Léa", 96, 1, 96 / 350f, 4),
                 RankingRowUi("Camille", 118, 2, 118 / 350f, 0),
                 RankingRowUi("Paul", 164, 3, 164 / 350f, 1),
                 RankingRowUi("Julie", 201, 4, 201 / 350f, 2),
