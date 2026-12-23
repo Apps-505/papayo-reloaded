@@ -3,13 +3,13 @@ package com.leclaude.papayooreloaded.data.backup
 import android.content.Context
 import androidx.core.content.FileProvider
 import androidx.core.net.toUri
-import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.CoroutineDispatcher
 import kotlinx.coroutines.withContext
 import java.io.File
 import java.io.IOException
 
 /** Fichiers de sauvegarde sur Android : documents choisis par l'utilisateur, copie partagée par le FileProvider. */
-class BackupFiles(private val context: Context) : BackupFileStore {
+class BackupFiles(private val context: Context, private val ioDispatcher: CoroutineDispatcher) : BackupFileStore {
 
     override fun fileName(now: Long): String = backupFileName(now)
 
@@ -32,7 +32,7 @@ class BackupFiles(private val context: Context) : BackupFileStore {
     }
 
     /** Exécute un accès fichier hors du fil principal ; ses erreurs deviennent des [BackupFileException]. */
-    private suspend fun <T> io(block: () -> T): T = withContext(Dispatchers.IO) {
+    private suspend fun <T> io(block: () -> T): T = withContext(ioDispatcher) {
         try {
             block()
         } catch (e: IOException) {
