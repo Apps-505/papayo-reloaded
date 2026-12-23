@@ -15,9 +15,9 @@ permissions:
 
 jobs:
   apk:
-    uses: Apps-505/standards/.github/workflows/release-android.yml@ci/release-commune
+    uses: Apps-505/standards/.github/workflows/release-android.yml@main
     with:
-      appli: papayo-reloaded
+      appli: papayoo-reloaded
       verifications: ktlintCheck detekt :domain:allTests :app:verifyRoborazziDebug lintDebug
       propriete-version-name: papayoo.version
       propriete-version-code: papayoo.versionCode
