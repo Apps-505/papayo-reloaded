@@ -174,3 +174,5 @@ Propres à ce projet ; les pièges communs aux applis sont dans `RULES.md` du re
 ## À venir
 
 - Saisie par photo des plis (V2), synchronisation entre téléphones.
+- Première version publiée : pas encore, décision du propriétaire du 2026-12-23. Le numéro reste à choisir ; la clé de publication est à créer avant (`RULES.md` du repo standards, § 10).
+- Essais sur téléphone, Android (appli et Chrome) et iPhone (Safari) : à simuler lors des modifications majeures. Restent à faire sur un vrai téléphone : installation sur l'écran d'accueil, fluidité, conservation des données après plusieurs semaines.
