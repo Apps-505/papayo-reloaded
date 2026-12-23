@@ -6,7 +6,11 @@
 # Voir l'ADR 0022. Essai : .github/scripts/portee-ci-test.sh
 set -euo pipefail
 
-DOCUMENTATION='^([^/]+\.md|docs/.*|\.github/(ISSUE_TEMPLATE/.*|pull_request_template\.md)|tools/[^/]+/README\.md)$'
+DOCUMENTATION='^([^/]+\.md|docs/.*|\.github/ISSUE_TEMPLATE/bug_report\.yml|tools/[^/]+/README\.md)$'
+
+# Fichiers copiés du repo standards : ils ne se compilent pas, mais le job « build » vérifie qu'ils sont identiques à
+# leur référence. Une PR qui les modifie doit donc le lancer, sans l'émulateur.
+COPIES='^(\.claude/.*|\.github/(ISSUE_TEMPLATE/(config|feature_request)\.yml|pull_request_template\.md)|docs/adr/template\.md)$'
 
 # Attention : ui/icons (tirage des icônes) et domain (règles) servent à la base, ils ne sont pas dans la liste.
 KOTLIN='shared/src/[^/]+/kotlin/com/leclaude/papayooreloaded'
@@ -18,11 +22,10 @@ fichiers=$(cat)
 code=true
 base=true
 if [ -n "$fichiers" ]; then
-  code_modifie=$(grep -vE "$DOCUMENTATION" <<< "$fichiers" || true)
-  if [ -z "$code_modifie" ]; then
-    code=false
-    base=false
-  elif ! grep -qvE "$SANS_BASE" <<< "$code_modifie"; then
+  copies=$(grep -E "$COPIES" <<< "$fichiers" || true)
+  code_modifie=$(grep -vE "$COPIES" <<< "$fichiers" | grep -vE "$DOCUMENTATION" || true)
+  [ -n "$code_modifie$copies" ] || code=false
+  if [ -z "$code_modifie" ] || ! grep -qvE "$SANS_BASE" <<< "$code_modifie"; then
     base=false
   fi
 fi

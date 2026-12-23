@@ -29,7 +29,9 @@ Avant tout travail, lire les règles communes des projets Apps-505 : le sommaire
 
 ### Procédures
 
-- Nouvelles captures de référence, nouveau schéma Room ou nouveau verrou npm : workflow « Captures de référence » (onglet Actions) sur la branche de la PR, puis **vérifier chaque image modifiée** (commentaire avant/après dans la PR) et pousser un commit (`git commit --allow-empty` au besoin) : il lance la CI et débloque la PR.
+- Procédures à suivre quand une demande s'en approche (`regles/travail.md`, § 1) : `.claude/skills/`, copiées du repo standards : ne pas les modifier ici.
+- Nouvelles captures de référence, nouveau schéma Room ou nouveau verrou npm : procédure `captures-reference`.
+- Règle de jeu modifiée : le document qui fait foi, cité dans le modèle de PR, est `docs/REGLES.md`.
 
 ### Où trouver quoi
 

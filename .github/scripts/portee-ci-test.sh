@@ -18,7 +18,10 @@ verifie() {
 }
 
 verifie true true ''
-verifie false false README.md docs/REGLES.md docs/adr/0001-android-natif.md .github/pull_request_template.md
+verifie false false README.md docs/REGLES.md docs/adr/0001-android-natif.md .github/ISSUE_TEMPLATE/bug_report.yml
+verifie true false docs/adr/template.md
+verifie true false docs/GUIDE.md .github/pull_request_template.md .claude/skills/migration-room/SKILL.md
+verifie true true .claude/settings.json "$K/data/db/Entities.kt"
 verifie true false docs/REGLES.md "$K/feature/game/GameScreen.kt"
 verifie true false web/worker/worker.js web/smoke/package.json kotlin-js-store/wasm/yarn.lock
 verifie true false "$K/ui/theme/Theme.kt" app/src/test/snapshots/a.png
