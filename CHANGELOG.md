@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- CI : le tri des vérifications utiles sur une PR passe dans une action partagée d'Apps-505/standards, sans changement de comportement (ADR 0023).
 - Fichiers communs aux applis d'Apps-505, copiés du repo standards et comparés par la CI : hook de démarrage, procédures pour les agents (`.claude/skills/`), modèle de PR, formulaire d'évolution, modèle d'ADR. Formulaire de bug aligné entre les applis.
 - Outils de test AndroidX alignés sur click2play : `core` et `runner` 1.7.0, `ext:junit` 1.3.0. Aucun effet sur l'application.
 - Hook de démarrage et `AGENTS.md` adaptés aux règles communes découpées par sujet (`regles/` du repo standards).

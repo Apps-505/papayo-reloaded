@@ -25,6 +25,7 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0019](0019-fusion-automatique-des-pr-des-agents.md) | Fusion automatique des PR des agents | Acceptée |
 | [0020](0020-publication-par-une-release-github.md) | Publication par une Release GitHub | Acceptée |
 | [0021](0021-types-de-commit-style-et-perf.md) | Types de commit `style` et `perf` | Acceptée |
-| [0022](0022-ci-allegee-sur-les-pr.md) | CI allégée sur les PR | Acceptée |
+| [0022](0022-ci-allegee-sur-les-pr.md) | CI allégée sur les PR | Acceptée (complétée par 0023) |
+| [0023](0023-tri-de-la-ci-partage.md) | Tri des vérifications de la CI partagé entre les applis | Acceptée |
 
 Modèle d'une nouvelle fiche : [template.md](template.md).
