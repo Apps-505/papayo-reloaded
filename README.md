@@ -73,10 +73,10 @@ Les règles de travail des agents (dont : lever les ambiguïtés avant d'implém
 
 | Type | Emplacement | Couvre |
 |---|---|---|
-| Unitaires (JVM) | `domain/src/test` | Table de distribution, rotation de l'écart, validation et score d'une manche (Grand Chelem, Payoo 1, paris), saisie détaillée, cumul et Score exact, cible relevée, manches héritées, classement avec ex æquo, fin et reprise de partie, choix de variantes, statistiques |
+| Unitaires (JVM et navigateur) | `domain/src/commonTest` | Table de distribution, rotation de l'écart, validation et score d'une manche (Grand Chelem, Payoo 1, paris), saisie détaillée, cumul et Score exact, cible relevée, manches héritées, classement avec ex æquo, fin et reprise de partie, choix de variantes, statistiques |
 | Unitaires (JVM) | `app/src/test` | Conversions base ↔ domaine, état de l'accueil et de la partie, début de manche (écart, donneur, brouillon), saisie (rapide, détaillée, correction), ViewModels |
 | Tests d'écran (Roborazzi) | `app/src/test/.../screenshots` | Accueil, nouvelle partie, partie (en cours, graphe sélectionné, terminée), début de manche, saisie (rapide, incomplète, détaillée) ; références dans `app/src/test/snapshots/` |
-| Instrumentés | `app/src/androidTest` | Dépôts sur une vraie base Room : joueurs, création de partie (donneur, variantes mémorisées), saisie du début de manche, manches et paris, fin à la cible, correction, fin anticipée, reprise, duplication, thème ; migration du schéma 1 → 2 |
+| Instrumentés | `app/src/androidTest` | Dépôts sur une vraie base Room : joueurs, création de partie (donneur, variantes mémorisées), saisie du début de manche, manches et paris, fin à la cible, correction, fin anticipée, reprise, duplication, thème ; migrations du schéma, de la version 1 à la version 6 |
 
 La couverture du module `domain` doit rester d'au moins 90 % (vérifiée par la CI). Les tests instrumentés tournent sur un émulateur Android 12 dans la CI.
 
@@ -90,7 +90,7 @@ Après une modification volontaire de l'interface, mettre à jour les référenc
 - Les règles du jeu vivent uniquement dans `domain`, couvertes par des tests ; l'interface ne fait aucun calcul de score.
 - Toute modification du schéma Room incrémente la version de la base et fournit une migration testée ; les schémas sont exportés dans `shared/schemas/`.
 - Chaînes d'interface uniquement dans `res/values` (anglais, par défaut) et `res/values-fr` (français).
-- Toute modification de `main` passe par une PR dont la CI est verte, fusionnée en squash, automatiquement pour les PR des agents (ADR 0019). Titre de la PR au format [Conventional Commits](https://www.conventionalcommits.org/fr/) : `type(portée)!: description`, types `feat`, `fix`, `docs`, `refactor`, `test`, `ci`, `build`, `chore` (ADR 0016).
+- Toute modification de `main` passe par une PR dont la CI est verte, fusionnée en squash, automatiquement pour les PR des agents (ADR 0019). Titre de la PR au format [Conventional Commits](https://www.conventionalcommits.org/fr/) : `type(portée)!: description`, types `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `ci`, `build`, `chore` (ADR 0016 et 0021).
 - Versions : [SemVer](https://semver.org/lang/fr/), historique dans [CHANGELOG.md](CHANGELOG.md).
 
 ## Versions et Releases

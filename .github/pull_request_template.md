@@ -1,4 +1,4 @@
-<!-- Titre de la PR : type(portée)!: description, types feat, fix, docs, refactor, test, ci, build, chore. Il devient le message du commit sur main. -->
+<!-- Titre de la PR : type(portée)!: description, types feat, fix, docs, style, refactor, perf, test, ci, build, chore. Il devient le message du commit sur main. -->
 
 ## Objet
 

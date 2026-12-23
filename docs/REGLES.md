@@ -2,7 +2,7 @@
 
 Référence vivante des règles appliquées par l'application. Toute évolution de règle met à jour ce fichier dans le même commit que le code, et le [CHANGELOG](../CHANGELOG.md). Les décisions d'origine et leur justification sont dans les [ADR](adr/README.md) (notamment [0003](adr/0003-regles-du-jeu.md)) ; en cas d'écart, ce fichier fait foi.
 
-Le code qui applique ces règles est dans le module `domain` (`rules/`), couvert par les tests de `domain/src/test`.
+Le code qui applique ces règles est dans le module `domain` (`rules/`), couvert par les tests de `domain/src/commonTest`.
 
 ## 1. Joueurs et distribution
 
@@ -147,10 +147,12 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
 
 - À la fin d'une partie (cible atteinte ou arrêt manuel), une sauvegarde complète (même contenu que l'export) est faite ou proposée.
 - **Appli Android, Chrome et Edge** : sauvegarde **automatique** qui réécrit toujours le même fichier.
-  - Le fichier est choisi à la **première fin de partie** (fenêtre de choix), puis modifiable dans le menu ⋮.
+  - Le fichier est choisi à la **première fin de partie** (fenêtre de choix), puis modifiable dans le menu ⋮. Le choisir dans le menu ⋮ écrit une sauvegarde tout de suite.
+  - « Plus tard » sur le choix du fichier : la question revient à la fin de partie suivante.
   - Sur le web, après chaque rechargement de la page, le navigateur redemande une fois l'autorisation d'écrire dans ce fichier (un appui).
   - Si l'écriture échoue (fichier supprimé, autorisation retirée) : message « Sauvegarde impossible » avec un bouton pour choisir un autre fichier.
-- **Safari et Firefox** (pas de réécriture possible) : à chaque fin de partie, fenêtre « Enregistrer une sauvegarde ? » (Enregistrer / Plus tard) ; chaque enregistrement crée un nouveau fichier. Case « Ne plus proposer », réactivable dans le menu ⋮.
+- **Safari et Firefox** (pas de réécriture possible) : à chaque fin de partie, fenêtre « Enregistrer une sauvegarde ? » (Enregistrer / Plus tard) ; chaque enregistrement télécharge un nouveau fichier. Case « Ne plus proposer », réactivable dans le menu ⋮.
+- Après chaque sauvegarde de fin de partie, un message bref le confirme : « Sauvegarde enregistrée ».
 - **Version web** : export (téléchargement ou fichier choisi), import (choix d'un fichier) et partage (menu de partage du téléphone, si le navigateur le permet) depuis le menu ⋮.
 
 ### Restauration au démarrage
@@ -162,6 +164,6 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
 
 - **Installation** sur l'écran d'accueil (Android et iPhone) : entrée « Installer l'appli » du menu ⋮ (sur iPhone : mode d'emploi « Partager › Sur l'écran d'accueil »), masquée une fois l'appli installée. Orientation libre.
 - **Hors ligne** : une fois chargé, le site fonctionne sans réseau, icônes des joueurs comprises (toutes téléchargées à la première visite).
-- **Protection des données** : le site demande au navigateur de ne pas effacer ses données ; s'il refuse, un message discret, une seule fois sur l'accueil : « Pensez à sauvegarder régulièrement ».
+- **Protection des données** : le site demande au navigateur de ne pas effacer ses données ; s'il refuse, un message discret, une seule fois sur l'accueil : « Pensez à sauvegarder régulièrement ». Il reste affiché jusqu'à l'appui sur OK, puis ne revient plus.
 - **À propos** (menu ⋮, web et Android) : version et licences.
 - **Nouvelle version** : bandeau « Nouvelle version disponible » avec un bouton Recharger, refermable ; la nouvelle version s'applique de toute façon à la prochaine ouverture.

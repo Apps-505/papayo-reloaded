@@ -131,7 +131,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 - Grand écran : contenu limité à 640 dp et centré (aussi sur tablette Android).
 - Polices : le navigateur ne fournit aucune police de secours à Compose ; `web/src/commonMain/composeResources/font/symbols.ttf` (sous-ensemble de Noto Sans Math : ♠ ♥ ♦ ♣, flèches, ✓, ⋮, ≤ ≥) est préchargé comme police de secours. Un nouveau symbole dans les textes doit y être ajouté.
 - Build : `./gradlew :web:wasmJsBrowserDistribution` → `web/build/dist/wasmJs/productionExecutable/` ; essai local : `./gradlew :web:wasmJsBrowserDevelopmentRun`.
-- Mise en ligne (workflow `web.yml`, Cloudflare Pages, projet `papayoo-reloaded`) : étiquette `vX.Y.Z` → https://papayoo-reloaded.pages.dev ; `main` → https://main.papayoo-reloaded.pages.dev (version de test) ; PR → https://pr-N.papayoo-reloaded.pages.dev. Secrets `CLOUDFLARE_API_TOKEN` (Account › Cloudflare Pages › Edit) et `CLOUDFLARE_ACCOUNT_ID`.
+- Mise en ligne (workflow `web.yml`, Cloudflare Pages, projet `papayoo-reloaded`) : publication d'une Release GitHub `vX.Y.Z`, hors pré-version ([ADR 0020](adr/0020-publication-par-une-release-github.md)) → https://papayoo-reloaded.pages.dev ; `main` → https://main.papayoo-reloaded.pages.dev (version de test) ; PR → https://pr-N.papayoo-reloaded.pages.dev. Secrets `CLOUDFLARE_API_TOKEN` (Account › Cloudflare Pages › Edit) et `CLOUDFLARE_ACCOUNT_ID`.
 - Pont vers le navigateur : `web/src/wasmJsMain/resources/papayoo-web.js` (fichiers de sauvegarde, partage, installation, mise à jour, protection du stockage), déclaré en Kotlin dans `shared/src/wasmJsMain/.../platform/PapayooWebApi.kt` ; `WebBackupFiles` et `WebPlatformFeatures` s'appuient dessus ([ADR 0014](adr/0014-sauvegarde-fin-de-partie-et-pwa.md)).
 - Hors ligne et installation : `sw.js` (service worker), `manifest.webmanifest`, `icons/` ; `offline-files.json` et l'empreinte de version sont produits à la fin de `wasmJsBrowserDistribution`.
 - Dépendances npm figées par `kotlin-js-store/wasm/yarn.lock` (mis à jour par le workflow « Captures de référence », vérifié par la CI).
@@ -143,7 +143,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 | Langage, build | Kotlin, Gradle (catalogue `libs.versions.toml`), Kotlin intégré à AGP | [ADR 0001](adr/0001-android-natif.md) |
 | Injection | Koin | [ADR 0011](adr/0011-kotlin-multiplatform.md) |
 | Qualité, tests, CI | ktlint, detekt, Kover, lint, Roborazzi, tests instrumentés | [ADR 0007](adr/0007-qualite-et-tests.md) |
-| Dépendances, versions, signature | SemVer, Releases | [ADR 0008](adr/0008-dependances-et-publication.md) |
+| Dépendances, versions, signature | SemVer, Releases | [ADR 0008](adr/0008-dependances-et-publication.md), [0015](adr/0015-cle-de-test-dans-les-secrets.md), [0018](adr/0018-numero-de-version.md), [0020](adr/0020-publication-par-une-release-github.md) |
 | Mises à jour des dépendances | Dependabot : PR groupées, fusion auto sans majeure si CI verte | [ADR 0017](adr/0017-dependabot-fusion-automatique.md) |
 
 ### Contournements en place
@@ -155,6 +155,21 @@ Voir [ADR 0005](adr/0005-interface.md).
 | Dépôts Node.js, Yarn, Binaryen déclarés, mode `PREFER_SETTINGS` | `settings.gradle.kts` | Le plugin Kotlin les ajoute dans le projet, ce que le mode strict interdit | Le plugin Kotlin permet de les déclarer autrement |
 | Kotlin de detekt forcé (`detektKotlin`) | `build.gradle.kts` racine | detekt 1.x est compilé avec Kotlin 2.0.21 | passage à detekt 2 |
 | `compileSdk` 37 révision mineure 1 | `app/build.gradle.kts` | exigé par les bibliothèques Compose de décembre 2026 | — (réglage normal) |
+
+### Pièges connus
+
+Propres à ce projet ; les pièges communs aux applis sont dans `RULES.md` du repo standards, § 12.
+
+| Sujet | Piège | À faire |
+|---|---|---|
+| Captures (Robolectric) | Qualificatifs refusés si la langue n'est pas en premier | `fr-w411dp-h891dp-xxhdpi` |
+| Schéma Room | Le test de migration échoue tant que le nouveau schéma n'est pas enregistré | Lancer d'abord le workflow « Captures de référence » |
+| Fin de partie | Signalée pendant la transaction, la sauvegarde lirait des données périmées | Émettre `finishedGames` après la validation de la transaction |
+| Ressources du module `web` | Classe `Res` non générée d'office (bibliothèque absente de `commonMain`) | `web/src/commonMain/composeResources` et `generateResClass = always` |
+| Scripts `.kts` | `java.` s'y résout en extension Gradle | Importer la classe (`import java.security.MessageDigest`) |
+| Service worker | Les workers SQLite lisent `?vfs=opfs` dans leur adresse, que le cache ignore | Recopier la réponse du cache avec `new Response(...)` |
+| Test de fumée web | Un rechargement interrompt des requêtes (`net::ERR_ABORTED`) | Ne pas les compter comme des erreurs |
+| kotlinx-datetime | `TimeZone.currentSystemDefault()` est obsolète | `TimeZoneContext.System.currentTimeZone()` |
 
 ## À venir
 
