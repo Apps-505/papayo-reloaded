@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- Outils de test AndroidX alignés sur click2play : `core` et `runner` 1.7.0, `ext:junit` 1.3.0. Aucun effet sur l'application.
 - Hook de démarrage et `AGENTS.md` adaptés aux règles communes découpées par sujet (`regles/` du repo standards).
 - Dispatcher des accès aux fichiers de sauvegarde (Android) injecté par Koin, au lieu d'être écrit en dur (règle commune). Aucun changement visible.
 - CI plus rapide sur les PR : ni compilation ni test pour de la documentation seule, tests sur émulateur seulement si la base peut être touchée ; tout reste vérifié sur `main` (ADR 0022).
