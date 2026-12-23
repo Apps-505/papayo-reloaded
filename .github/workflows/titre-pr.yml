@@ -3,7 +3,7 @@ name: Titre de la PR
 # Vérifie que le titre de la PR suit Conventional Commits : il devient le message du commit de squash.
 # Workflow partagé par les repos d'Apps-505 (repo standards, branche main). Voir les ADR 0016 et 0019.
 #
-# workflow_dispatch : relance par « Screenshot references » après son commit, qui ne déclenche
+# workflow_dispatch : relance par « Captures de référence » après son commit, qui ne déclenche
 # aucun workflow (jeton intégré de GitHub). Le titre est alors lu dans la PR ouverte de la branche.
 on:
   pull_request:

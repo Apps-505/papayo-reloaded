@@ -29,7 +29,7 @@ Avant tout travail, lire en entier les règles communes des projets Apps-505 : [
 
 ### Procédures
 
-- Nouvelles captures de référence, nouveau schéma Room ou nouveau verrou npm : workflow « Screenshot references » (onglet Actions) sur la branche de la PR, puis **vérifier chaque image modifiée**. Le workflow relance ensuite les checks exigés.
+- Nouvelles captures de référence, nouveau schéma Room ou nouveau verrou npm : workflow « Captures de référence » (onglet Actions) sur la branche de la PR, puis **vérifier chaque image modifiée** (commentaire avant/après dans la PR). Le workflow relance ensuite les checks exigés.
 
 ### Où trouver quoi
 
