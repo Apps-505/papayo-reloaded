@@ -158,7 +158,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 
 ### Pièges connus
 
-Propres à ce projet ; les pièges communs aux applis sont dans `RULES.md` du repo standards, § 12.
+Propres à ce projet ; les pièges communs aux applis sont dans le dossier `regles/` du repo standards.
 
 | Sujet | Piège | À faire |
 |---|---|---|
@@ -174,5 +174,5 @@ Propres à ce projet ; les pièges communs aux applis sont dans `RULES.md` du re
 ## À venir
 
 - Saisie par photo des plis (V2), synchronisation entre téléphones.
-- Première version publiée : pas encore, décision du propriétaire du 2026-12-23. Le numéro reste à choisir ; la clé de publication est à créer avant (`RULES.md` du repo standards, § 10).
+- Première version publiée : pas encore, décision du propriétaire du 2026-12-23. Le numéro reste à choisir ; la clé de publication est à créer avant (`regles/publication.md` du repo standards).
 - Essais sur téléphone, Android (appli et Chrome) et iPhone (Safari) : à simuler lors des modifications majeures. Restent à faire sur un vrai téléphone : installation sur l'écran d'accueil, fluidité, conservation des données après plusieurs semaines.
