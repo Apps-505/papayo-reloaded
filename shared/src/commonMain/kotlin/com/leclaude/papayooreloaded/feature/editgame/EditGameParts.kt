@@ -112,7 +112,6 @@ internal fun LazyListScope.seatItems(
     }
 }
 
-@Suppress("LongParameterList")
 @Composable
 private fun SeatRow(
     seat: EditSeatUi,

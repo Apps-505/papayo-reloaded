@@ -1,3 +1,5 @@
+# Fichier commun aux applis d'Apps-505. Référence : configs/.editorconfig du repo standards.
+# Ne pas le modifier ici : la CI le compare à la référence (RULES.md, § 5).
 root = true
 
 [*]
@@ -23,6 +25,6 @@ indent_size = 4
 trim_trailing_whitespace = false
 
 # Schémas générés par Room : laissés tels quels.
-[app/schemas/**.json]
+[**/schemas/**.json]
 insert_final_newline = false
 indent_size = 2

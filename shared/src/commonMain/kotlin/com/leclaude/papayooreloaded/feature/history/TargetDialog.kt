@@ -84,7 +84,6 @@ fun TargetDialog(request: TargetRequest, onConfirm: (Int) -> Unit, onDismiss: ()
     )
 }
 
-@Suppress("LongParameterList")
 @Composable
 private fun TargetChoicesContent(
     request: TargetRequest,
