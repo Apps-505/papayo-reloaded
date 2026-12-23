@@ -23,3 +23,4 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0017](0017-dependabot-fusion-automatique.md) | Dependabot : PR groupées et fusion automatique des mineures | Acceptée |
 | [0018](0018-numero-de-version.md) | Numéro de version calculé par la CI | Acceptée |
 | [0019](0019-fusion-automatique-des-pr-des-agents.md) | Fusion automatique des PR des agents | Acceptée |
+| [0020](0020-publication-par-une-release-github.md) | Publication par une Release GitHub | Acceptée |

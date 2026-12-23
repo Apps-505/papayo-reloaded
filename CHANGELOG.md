@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- Publication par une Release GitHub, faisable depuis un téléphone (ADR 0020) : workflow commun d'Apps-505/standards, contrôle de l'étiquette et du CHANGELOG, APK `papayoo-reloaded-X.Y.Z.apk` (et `-release` si la clé de publication existe), avertissement dans la Release en cas d'échec ; la version web passe en production à la publication, pas pour une pré-version.
 - CI : étapes communes (préparation, version, clé de test, tests sur émulateur, Dependabot) reprises des actions partagées d'Apps-505/standards ; tests sur émulateur avec cache de l'émulateur ; nouvelles tentatives de téléchargement en cas d'erreur 429 de Maven Central ; « Android CI » annule une exécution dépassée et n'a plus que les permissions de lecture.
 - Hook de démarrage Claude Code : les règles communes (`RULES.md` du repo standards) sont chargées à chaque session, avec un avertissement si elles sont inaccessibles.
 - `AGENTS.md` réduit aux règles propres au projet ; les règles communes sont dans `RULES.md` du repo standards.

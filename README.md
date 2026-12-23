@@ -98,10 +98,10 @@ Après une modification volontaire de l'interface, mettre à jour les référenc
 - `versionCode` : nombre de commits, calculé par la CI ; toujours croissant, une nouvelle version s'installe par-dessus la précédente. En compilation locale : 1.
 - `versionName` : l'étiquette de la release ; entre deux releases, `papayoo.version` dans `gradle.properties`.
 
-1. Passer la section « Non publié » du CHANGELOG sous le numéro de la version, et mettre `papayoo.version` à ce numéro dans `gradle.properties`.
-2. Pousser une étiquette `vX.Y.Z` : le workflow `release.yml` vérifie, compile et crée la Release GitHub avec les APK (`versionName` = `X.Y.Z`).
+1. Un agent prépare la version : section « Non publié » du CHANGELOG passée sous le numéro de la version, `papayoo.version` mis à ce numéro dans `gradle.properties`.
+2. Sur GitHub, *Releases* → *Draft a new release* : créer l'étiquette `vX.Y.Z`, *Generate release notes*, puis *Publish release*. Le workflow `release.yml` vérifie, compile et joint les APK à la Release (`papayoo-reloaded-X.Y.Z.apk`, plus `-release` si la clé de publication existe) ; `web.yml` met la version web en production. Une pré-version (*Set as a pre-release*) reçoit les APK mais n'est pas mise en ligne.
 
-Voir l'[ADR 0018](docs/adr/0018-numero-de-version.md).
+Procédure détaillée : [README du repo standards](https://github.com/Apps-505/standards#publier-une-version-depuis-un-téléphone). Voir les ADR [0018](docs/adr/0018-numero-de-version.md) et [0020](docs/adr/0020-publication-par-une-release-github.md).
 
 ## Licences
 
@@ -111,12 +111,12 @@ Polices Space Grotesk et Inter, et police de symboles Noto Sans Math (version we
 
 Les versions de test sont signées avec une clé fixe, rangée dans les *Secrets* GitHub (`DEBUG_KEYSTORE_BASE64` : fichier de clé encodé en base64, `DEBUG_KEYSTORE_PASSWORD`) et jamais dans le dépôt, qui est public : chaque nouvel APK produit par la CI s'installe par-dessus le précédent sans perdre les données. Sans ces secrets (PR de Dependabot, compilation locale), l'APK est signé avec une clé jetable et ne s'installe pas par-dessus. Cette clé ne doit pas servir à publier l'application. Voir l'[ADR 0015](docs/adr/0015-cle-de-test-dans-les-secrets.md).
 
-La version release est signée seulement si ces Secrets GitHub existent : `RELEASE_KEYSTORE_BASE64` (fichier de clé encodé en base64), `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`. Sinon, l'APK release n'est pas signé et seul l'APK de debug est installable.
+La version release est signée seulement si ces Secrets GitHub existent : `RELEASE_KEYSTORE_BASE64` (fichier de clé encodé en base64), `RELEASE_KEYSTORE_PASSWORD`, `RELEASE_KEY_ALIAS`, `RELEASE_KEY_PASSWORD`. Sinon, l'APK release n'est pas compilé à la release (non signé, il ne s'installerait pas) et seul l'APK de debug est joint.
 
 ## Intégration continue
 
 - `android.yml`, à chaque push et pull request : ktlint, detekt, build debug (APK téléchargeable), tests unitaires et tests d'écran, couverture Kover, lint Android, build release ; tests instrumentés sur émulateur dans un second job.
-- `release.yml`, à chaque étiquette `v*` : Release GitHub.
+- `release.yml`, à la publication d'une Release GitHub : vérifications et APK joints à la Release (workflow commun `release-android.yml` du repo `Apps-505/standards`) ; à la main ou par une PR qui le modifie : essai à blanc, APK dans les artefacts.
 - `titre-pr.yml`, à chaque pull request : vérifie le format du titre (workflow partagé du repo `Apps-505/standards`).
 - `screenshots.yml`, à la demande : enregistre et committe les captures de référence des tests d'écran, puis relance les checks exigés sur la branche (Android CI, Web, titre de la PR) : un commit poussé par un workflow ne les déclenche pas de lui-même. La relance de Web met en ligne un aperçu au nom de la branche.
 - Dependabot propose chaque semaine une PR pour toutes les dépendances Gradle, une pour les actions GitHub et une par dossier npm (`web/worker`, `web/smoke`). `dependabot-automerge.yml` active la fusion automatique d'une PR sans version majeure (en `0.x`, 0.5 → 0.6 compte comme majeure) : GitHub la fusionne quand la CI est verte. Une PR avec une majeure, ou rouge, reste ouverte pour le propriétaire. `dependabot-apres-fusion.yml` relance ensuite la CI et la version de test web sur `main` (ADR 0017).
