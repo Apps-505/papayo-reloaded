@@ -26,7 +26,7 @@ androidxTestRunner = "1.6.2"
 androidxTestExtJunit = "1.2.1"
 ktlintGradle = "15.0.1"
 # Version du moteur ktlint utilisé par le plugin (fixée pour des résultats reproductibles).
-ktlint = "1.8.0"
+ktlint = "2.0.0"
 detekt = "1.23.8"
 # Version de Kotlin avec laquelle detekt a été compilé (voir build.gradle.kts racine).
 detektKotlin = "2.0.21"

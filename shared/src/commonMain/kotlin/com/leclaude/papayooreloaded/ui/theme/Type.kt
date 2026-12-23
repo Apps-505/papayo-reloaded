@@ -42,7 +42,9 @@ fun papayooTypography(): Typography {
     val base = Typography()
     val display = SpaceGrotesk
     val text = Inter
+
     fun TextStyle.display(weight: FontWeight = FontWeight.Bold) = copy(fontFamily = display, fontWeight = weight)
+
     fun TextStyle.text(weight: FontWeight? = null) = copy(fontFamily = text, fontWeight = weight ?: fontWeight)
     return Typography(
         displayLarge = base.displayLarge.display(),
