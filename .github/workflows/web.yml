@@ -1,7 +1,8 @@
 name: Web
 
 # Met en ligne la version web sur Cloudflare Pages (projet papayoo-reloaded) :
-# - étiquette vX.Y.Z → production : https://papayoo-reloaded.pages.dev
+# - publication d'une Release vX.Y.Z → production : https://papayoo-reloaded.pages.dev
+#   (pré-version : construite et testée, pas mise en ligne)
 # - push sur main   → version de test : https://main.papayoo-reloaded.pages.dev
 # - pull request    → aperçu : https://pr-<numéro>.papayoo-reloaded.pages.dev
 # Secrets nécessaires : CLOUDFLARE_API_TOKEN (permission Account › Cloudflare Pages › Edit), CLOUDFLARE_ACCOUNT_ID.
@@ -9,7 +10,8 @@ name: Web
 on:
   push:
     branches: [main]
-    tags: ['v*']
+  release:
+    types: [published]
   pull_request:
   workflow_dispatch:
 
@@ -27,7 +29,8 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     env:
-      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' }}
+      # Une pré-version n'est pas mise en ligne : la production reste sur la dernière version normale.
+      HAS_CLOUDFLARE: ${{ secrets.CLOUDFLARE_API_TOKEN != '' && secrets.CLOUDFLARE_ACCOUNT_ID != '' && !github.event.release.prerelease }}
     steps:
       - uses: actions/checkout@v7
 
@@ -48,7 +51,7 @@ jobs:
           npm ci --no-audit --no-fund
           npm run smoke
 
-      # Production pour une étiquette de version, sinon une branche d'aperçu.
+      # Production pour une Release (son étiquette vX.Y.Z), sinon une branche d'aperçu.
       - name: Choix de la cible
         id: target
         run: |
