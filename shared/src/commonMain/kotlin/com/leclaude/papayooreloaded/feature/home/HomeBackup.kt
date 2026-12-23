@@ -84,6 +84,7 @@ internal fun HomeMenu(
     onDialog: (HomeDialog) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
+
     fun close(action: () -> Unit) {
         expanded = false
         action()
