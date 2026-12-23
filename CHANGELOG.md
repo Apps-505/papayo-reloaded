@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- CI : la version web n'est plus compilée et testée deux fois ; « Web » s'en charge seul, avec le site téléchargeable, les captures du test de fumée et le contrôle du verrou npm, repris de « Android CI ».
 - Documentation alignée sur le code et les règles communes : sauvegarde de fin de partie et message de stockage précisés dans `docs/REGLES.md`, « Pièges connus » dans `docs/ARCHITECTURE.md`, types de commit `style` et `perf` (ADR 0021).
 - `.editorconfig` et `detekt.yml` communs aux applis d'Apps-505, comparés à la référence par la CI ; les écrans Compose sont exemptés des limites de longueur, de complexité et de paramètres.
 - Publication par une Release GitHub, faisable depuis un téléphone (ADR 0020) : workflow commun d'Apps-505/standards, contrôle de l'étiquette et du CHANGELOG, APK `papayoo-reloaded-X.Y.Z.apk` (et `-release` si la clé de publication existe), avertissement dans la Release en cas d'échec ; la version web passe en production à la publication, pas pour une pré-version.
