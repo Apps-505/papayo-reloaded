@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- Documentation alignée sur le code et les règles communes : sauvegarde de fin de partie et message de stockage précisés dans `docs/REGLES.md`, « Pièges connus » dans `docs/ARCHITECTURE.md`, types de commit `style` et `perf` (ADR 0021).
 - `.editorconfig` et `detekt.yml` communs aux applis d'Apps-505, comparés à la référence par la CI ; les écrans Compose sont exemptés des limites de longueur, de complexité et de paramètres.
 - Publication par une Release GitHub, faisable depuis un téléphone (ADR 0020) : workflow commun d'Apps-505/standards, contrôle de l'étiquette et du CHANGELOG, APK `papayoo-reloaded-X.Y.Z.apk` (et `-release` si la clé de publication existe), avertissement dans la Release en cas d'échec ; la version web passe en production à la publication, pas pour une pré-version.
 - CI : étapes communes (préparation, version, clé de test, tests sur émulateur, Dependabot) reprises des actions partagées d'Apps-505/standards ; tests sur émulateur avec cache de l'émulateur ; nouvelles tentatives de téléchargement en cas d'erreur 429 de Maven Central ; « Android CI » annule une exécution dépassée et n'a plus que les permissions de lecture.
@@ -39,7 +40,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 - Icônes des joueurs (Fluent Emoji : animaux, plantes, objets) : tirée au hasard à la création (sans doublon tant qu'il en reste), modifiable dans l'onglet Joueurs, les statistiques et la fenêtre « Nouveau joueur » ; sélecteur à onglets avec recherche. Schéma de base version 5 ; l'icône est dans les sauvegardes.
 - Graphe de progression : échelle sur le plus haut score atteint (+10 %), bouton « Voir la cible » (masqué à partir de 80 % de la cible).
 - Modifier une partie en cours (bouton ✎) : cible, variantes et cible (même pendant une manche commencée, sans effacer son début), joueurs (arrivée avec un score proposé à la moyenne, départ, retour, ordre), donneur et sens ; à partir de la prochaine manche, chaque manche garde ses règles ; trace dans le tableau des manches. Schéma de base version 4 et format de sauvegarde version 2 (les sauvegardes version 1 restent importables).
-- Mise en ligne de la version web sur Cloudflare Pages : production à chaque étiquette de version, version de test à chaque push sur `main`, aperçu par PR.
+- Mise en ligne de la version web sur Cloudflare Pages : production à chaque version publiée, version de test à chaque push sur `main`, aperçu par PR.
 - Sauvegardes : les anciennes sauvegardes restent importables après une évolution du format (fichier de référence par version, vérifié par un test).
 - Sauvegarde : export JSON dans un dossier ou par partage, import avec fusion ou remplacement, rappel sur l'accueil (30 jours, report d'une semaine) ; menu ⋮ de l'accueil (thème, sauvegarde).
 - La partie en cours de l'accueil et des statistiques est celle utilisée en dernier (schéma de base version 3, migration automatique).
@@ -75,7 +76,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 - `AGENTS.md` renvoie vers les règles communes des projets Apps-505 (`RULES.md` du repo `standards`).
 - `kotlinx-browser` 0.6.1 (version web) ; fuseau horaire lu par `TimeZoneContext.System.currentTimeZone()`, l'ancienne fonction de kotlinx-datetime étant obsolète.
 
-## [0.1.0] - 2026-12-20
+## 0.1.0 - 2026-12-20 (étape interne, jamais publiée)
 
 ### Ajouté
 
@@ -86,5 +87,4 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 - Dependabot, modèles d'issues et de pull request.
 - Documentation : README, architecture, ADR, guide d'utilisation.
 
-[Non publié]: https://github.com/aurelien-moret/papayo-reloaded/compare/v0.1.0...HEAD
-[0.1.0]: https://github.com/aurelien-moret/papayo-reloaded/releases/tag/v0.1.0
+[Non publié]: https://github.com/Apps-505/papayo-reloaded/commits/main

@@ -1,7 +1,7 @@
 # 0008 — Dépendances, versions et publication
 
 - Date : 2026-12-21
-- Statut : acceptée ; signature des versions de test remplacée par l'ADR 0015, Dependabot par l'ADR 0017, numérotation complétée par l'ADR 0018
+- Statut : acceptée ; signature des versions de test remplacée par l'ADR 0015, Dependabot par l'ADR 0017, numérotation complétée par l'ADR 0018, publication remplacée par l'ADR 0020
 
 ## Décisions
 

@@ -1,6 +1,6 @@
 # 0018. Numéro de version calculé par la CI
 
-- Statut : Acceptée
+- Statut : Acceptée ; complétée par l'ADR 0020
 - Date : 2026-12-22
 
 ## Contexte
