@@ -1,5 +1,5 @@
-name: Idée ou évolution
-description: Proposer une fonctionnalité ou une variante de règle
+name: Proposer une évolution
+description: Une nouvelle fonctionnalité ou une amélioration
 labels: [enhancement]
 body:
   - type: textarea
@@ -13,10 +13,13 @@ body:
     id: proposal
     attributes:
       label: Proposition
-    validations:
-      required: true
+      description: Comment l'application devrait se comporter.
   - type: textarea
     id: rules
     attributes:
-      label: Règles de jeu concernées
-      description: Cas limites, exemples chiffrés.
+      label: Règles et cas limites
+      description: Règles concernées, cas particuliers, exemples chiffrés.
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Autres pistes envisagées

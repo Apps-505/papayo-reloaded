@@ -6,10 +6,15 @@
 
 ## Vérifications
 
-- [ ] La CI est verte (ktlint, detekt, tests, couverture, lint, build release)
-- [ ] Tests ajoutés ou mis à jour pour les règles modifiées
-- [ ] Règle de jeu modifiée : `docs/REGLES.md` mis à jour
-- [ ] Schéma Room modifié : version incrémentée et migration testée
-- [ ] Textes d'interface en anglais (`values`) et en français (`values-fr`)
-- [ ] CHANGELOG mis à jour (section « Non publié »)
-- [ ] Décision d'architecture notable : ADR ajouté dans `docs/adr/`
+- [ ] La CI est verte
+- [ ] Tests ajoutés ou mis à jour pour la logique modifiée
+- [ ] Documentation technique à jour : passages concernés cherchés partout, corrigés ou retirés
+- [ ] `CHANGELOG.md` complété (section « Non publié »)
+
+<!-- Cases suivantes : si le point n'est pas concerné, cocher et ajouter « sans objet ». -->
+
+- [ ] Si une règle fonctionnelle change : document qui fait foi mis à jour (voir `AGENTS.md`)
+- [ ] Si l'affichage change : captures de référence mises à jour et vérifiées une par une
+- [ ] Si des textes changent : français et anglais
+- [ ] Si le schéma Room change : version incrémentée, migration testée, schéma enregistré
+- [ ] Si une décision structurante est prise : ADR ajouté dans `docs/adr/`

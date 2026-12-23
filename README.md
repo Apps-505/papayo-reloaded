@@ -84,7 +84,7 @@ Après une modification volontaire de l'interface, mettre à jour les référenc
 
 ## Conventions
 
-- Kotlin, style officiel, règles dans `.editorconfig` ; ktlint (style `android_studio`) et detekt (`config/detekt/detekt.yml`) bloquent la CI. `.editorconfig` et `detekt.yml` sont des copies de la [référence commune](https://github.com/Apps-505/standards#configurations-communes), vérifiées par la CI.
+- Kotlin, style officiel, règles dans `.editorconfig` ; ktlint (style `android_studio`) et detekt (`config/detekt/detekt.yml`) bloquent la CI. `.editorconfig` et `detekt.yml` sont des copies de la [référence commune](https://github.com/Apps-505/standards#fichiers-communs), vérifiées par la CI.
 - Identifiants et noms de fichiers en anglais ; documentation (KDoc, docs) en français.
 - Une classe publique principale par fichier, nommée comme le fichier (les petites classes très liées sont regroupées).
 - Les règles du jeu vivent uniquement dans `domain`, couvertes par des tests ; l'interface ne fait aucun calcul de score.
