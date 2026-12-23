@@ -10,7 +10,7 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0004](0004-room-2-8.md) | Base de données : Room 2.8 | Remplacée par 0011 (Room 3) |
 | [0005](0005-interface.md) | Interface : thème, polices, navigation, tests d'écran | Acceptée |
 | [0006](0006-injection-hilt.md) | Injection de dépendances : Hilt | Remplacée par 0011 (Koin) |
-| [0007](0007-qualite-et-tests.md) | Qualité du code et stratégie de tests | Acceptée |
+| [0007](0007-qualite-et-tests.md) | Qualité du code et stratégie de tests | Acceptée (étapes lancées sur une PR précisées par 0022) |
 | [0008](0008-dependances-et-publication.md) | Dépendances, versions et publication | Acceptée (signature des versions de test remplacée par 0015, Dependabot par 0017, numérotation complétée par 0018, publication remplacée par 0020) |
 | [0009](0009-saisie-en-cours-en-base.md) | Début de manche enregistré en base | Acceptée |
 | [0010](0010-sauvegarde-json.md) | Sauvegarde : export et import JSON | Acceptée |
@@ -25,3 +25,4 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0019](0019-fusion-automatique-des-pr-des-agents.md) | Fusion automatique des PR des agents | Acceptée |
 | [0020](0020-publication-par-une-release-github.md) | Publication par une Release GitHub | Acceptée |
 | [0021](0021-types-de-commit-style-et-perf.md) | Types de commit `style` et `perf` | Acceptée |
+| [0022](0022-ci-allegee-sur-les-pr.md) | CI allégée sur les PR | Acceptée |

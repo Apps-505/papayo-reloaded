@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- CI plus rapide sur les PR : ni compilation ni test pour de la documentation seule, tests sur émulateur seulement si la base peut être touchée ; tout reste vérifié sur `main` (ADR 0022).
 - CI : la version web n'est plus compilée et testée deux fois ; « Web » s'en charge seul, avec le site téléchargeable, les captures du test de fumée et le contrôle du verrou npm, repris de « Android CI ».
 - Documentation alignée sur le code et les règles communes : sauvegarde de fin de partie et message de stockage précisés dans `docs/REGLES.md`, « Pièges connus » dans `docs/ARCHITECTURE.md`, types de commit `style` et `perf` (ADR 0021).
 - `.editorconfig` et `detekt.yml` communs aux applis d'Apps-505, comparés à la référence par la CI ; les écrans Compose sont exemptés des limites de longueur, de complexité et de paramètres.

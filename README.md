@@ -116,6 +116,7 @@ La version release est signée seulement si ces Secrets GitHub existent : `RELEA
 ## Intégration continue
 
 - `android.yml`, à chaque push et pull request : ktlint, detekt, build debug (APK téléchargeable), tests unitaires et tests d'écran, couverture Kover, lint Android, build release ; tests instrumentés sur émulateur dans un second job.
+- Sur une PR, `android.yml` et `web.yml` ne lancent que l'utile : rien à compiler pour de la documentation seule, pas d'émulateur si rien ne touche la base (`.github/scripts/portee-ci.sh`, [ADR 0022](docs/adr/0022-ci-allegee-sur-les-pr.md)). Sur `main`, tout est vérifié.
 - `web.yml`, à chaque push sur `main`, pull request et publication d'une Release : compile la version web (site téléchargeable), vérifie le verrou npm, lance le test de fumée dans Chrome, puis met en ligne sur Cloudflare Pages. Seul workflow à compiler le site : `android.yml` ne le fait pas.
 - `release.yml`, à la publication d'une Release GitHub : vérifications et APK joints à la Release (workflow commun `release-android.yml` du repo `Apps-505/standards`) ; à la main ou par une PR qui le modifie : essai à blanc, APK dans les artefacts.
 - `titre-pr.yml`, à chaque pull request : vérifie le format du titre (workflow partagé du repo `Apps-505/standards`).

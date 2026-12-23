@@ -15,7 +15,34 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  # Sur une PR, évite le travail inutile selon les fichiers modifiés (ADR 0022) ; sur main, tout est vérifié.
+  portee:
+    name: Portée Android
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      code: ${{ steps.portee.outputs.code }}
+      base: ${{ steps.portee.outputs.base }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2 # commit de fusion de la PR et son premier parent, main
+
+      - name: Fichiers modifiés
+        id: portee
+        run: |
+          .github/scripts/portee-ci-test.sh
+          if [ "$GITHUB_EVENT_NAME" = pull_request ]; then
+            git -c core.quotePath=false diff --name-only --no-renames HEAD^1 HEAD > "$RUNNER_TEMP/fichiers.txt"
+          else
+            : > "$RUNNER_TEMP/fichiers.txt" # hors PR : tout vérifier
+          fi
+          .github/scripts/portee-ci.sh < "$RUNNER_TEMP/fichiers.txt" | tee -a "$GITHUB_OUTPUT" "$GITHUB_STEP_SUMMARY"
+
   build:
+    needs: portee
+    # Sauté, un job exigé compte comme réussi : on ne saute que sur un « false » explicite, jamais si « portee » échoue.
+    if: ${{ !cancelled() && needs.portee.outputs.code != 'false' }}
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -87,6 +114,9 @@ jobs:
 
   # Tests instrumentés (base Room) sur un émulateur Android 12.
   instrumented:
+    needs: portee
+    # Sauté, un job exigé compte comme réussi : on ne saute que sur un « false » explicite, jamais si « portee » échoue.
+    if: ${{ !cancelled() && needs.portee.outputs.base != 'false' }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
