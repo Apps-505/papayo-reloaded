@@ -1,7 +1,7 @@
 # 0007 — Qualité du code et stratégie de tests
 
 - Date : 2026-12-21
-- Statut : acceptée
+- Statut : acceptée ; étapes lancées sur une PR précisées par l'ADR 0022
 
 ## Contexte
 
