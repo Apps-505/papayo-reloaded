@@ -28,11 +28,13 @@ actual fun rememberBackupLaunchers(
     }
     val autoLauncher = rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument(BACKUP_MIME_TYPE)) {
         it?.let { uri ->
-            runCatching {
+            try {
                 context.contentResolver.takePersistableUriPermission(
                     uri,
                     Intent.FLAG_GRANT_READ_URI_PERMISSION or Intent.FLAG_GRANT_WRITE_URI_PERMISSION,
                 )
+            } catch (ignored: SecurityException) {
+                // Autorisation non persistante : le fichier reste utilisable jusqu'au redémarrage.
             }
             onAutoTarget(uri.toString())
         }

@@ -47,7 +47,7 @@ class PlayerStatsTest {
         val stats = PlayerStats.of(CAMILLE, listOf(finishedGame, duplicatedGame))
         // Manches comptées : 0 (pari réussi), 0 (Grand Chelem), puis 40 + 20 (pari raté).
         assertEquals(listOf(0, 0, 60).average(), stats.roundScores!!.mean, 0.0)
-        assertEquals(3, stats.roundScores!!.count)
+        assertEquals(3, stats.roundScores.count)
         assertEquals(1, stats.roundsWithoutPoints)
         assertEquals(1, stats.papayooTaken)
         assertEquals(2, stats.betsPlaced)
