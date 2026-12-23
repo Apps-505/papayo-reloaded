@@ -7,6 +7,7 @@ import com.leclaude.papayooreloaded.testing.MainDispatcherRule
 import com.leclaude.papayooreloaded.testing.SampleGames
 import com.leclaude.papayooreloaded.testing.SampleGames.round
 import com.leclaude.papayooreloaded.testing.TestDateNames
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
@@ -17,6 +18,7 @@ import kotlin.test.assertNotNull
 import kotlin.test.assertNull
 import kotlin.test.assertTrue
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class HistoryTest {
 
     @get:Rule

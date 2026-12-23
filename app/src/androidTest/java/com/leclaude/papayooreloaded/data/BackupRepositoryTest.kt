@@ -60,7 +60,7 @@ class BackupRepositoryTest {
         seed(source, listOf("Camille", "Paul", "Julie"))
         val text = repositories(source).third.export()
         val (players, games, backup) = repositories(target)
-        players.addPlayer("paul").getOrThrow()
+        assertTrue(players.addPlayer("paul").isSuccess)
 
         val first = backup.import(BackupMapper.decode(text), ImportMode.MERGE)
         assertEquals(ImportResult(gamesAdded = 2, gamesSkipped = 0, playersAdded = 2), first)
