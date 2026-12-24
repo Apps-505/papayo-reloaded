@@ -34,6 +34,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Corrigé
 
+- Version web : avec un réseau ou un téléphone lent, l'appli pouvait s'ouvrir sans sa base de données et ne rien enregistrer, sans le dire. Elle attend maintenant la base jusqu'à une minute, au lieu de 4 secondes.
 - Version web : l'écran restait blanc à l'ouverture d'une partie, ou à l'accueil s'il y avait une partie terminée. Les noms des mois, chargés en différé par le navigateur, étaient lus trop tôt.
 
 ### Modifié

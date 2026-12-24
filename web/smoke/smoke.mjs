@@ -2,7 +2,8 @@
 // Sert le site avec les en-têtes de _headers, l'ouvre dans Chrome sans écran et vérifie :
 // - aucune erreur JavaScript ni erreur dans la console ;
 // - la page est isolée (nécessaire à la base SQLite) ;
-// - la base papayoo.db est créée dans l'espace de fichiers privé du site (OPFS) et survit au rechargement ;
+// - la base papayoo.db est créée dans l'espace de fichiers privé du site (OPFS), même si le fichier auxiliaire de SQLite
+//   arrive lentement (visite à part, réseau lent simulé), et survit au rechargement ;
 // - le pont papayoo-web.js est chargé, le service worker installé, tous les fichiers listés pour le hors ligne ;
 // - le site se recharge sans réseau (version hors ligne), base comprise.
 // Capture d'écran : smoke-screenshot.png.
@@ -28,7 +29,14 @@ const types = {
     '.webmanifest': 'application/manifest+json',
 }
 
+// SQLite n'attend que 4 s son fichier auxiliaire : worker.js doit allonger ce délai.
+let slow = false
+let slowRequests = 0
 const server = createServer(async (req, res) => {
+    if (slow && req.url.includes('vfs=opfs')) {
+        slowRequests++
+        await new Promise((resolve) => setTimeout(resolve, 6000))
+    }
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
     const file = join(root, normalize(path === '/' ? '/index.html' : path))
     try {
@@ -67,21 +75,34 @@ page.on('requestfailed', (r) => {
     if (!error.includes('ERR_ABORTED')) problems.push(`Requête échouée${offline ? ' hors ligne' : ''} (${error}) : ${r.url()}`)
 })
 
-const opfsFiles = () => page.evaluate(async () => {
+const opfsFiles = (target = page) => target.evaluate(async () => {
     const names = []
     for await (const name of (await navigator.storage.getDirectory()).keys()) names.push(name)
     return names
 })
 
-async function waitForDatabase() {
+async function waitForDatabase(target = page) {
     for (let i = 0; i < 60; i++) {
-        if ((await opfsFiles()).some((n) => n.startsWith('papayoo.db'))) return true
-        await page.waitForTimeout(500)
+        if ((await opfsFiles(target)).some((n) => n.startsWith('papayoo.db'))) return true
+        await target.waitForTimeout(500)
     }
     return false
 }
 
+// Réseau lent, dans un navigateur neuf ; sans service worker, qui fournirait le fichier depuis son cache.
+async function checkSlowNetwork() {
+    slow = true
+    const slowContext = await browser.newContext({ serviceWorkers: 'block' })
+    const slowPage = await slowContext.newPage()
+    await slowPage.goto(`http://localhost:${port}/`)
+    if (!(await waitForDatabase(slowPage))) problems.push('Réseau lent : base papayoo.db absente')
+    if (slowRequests === 0) problems.push('Réseau lent non simulé : fichier auxiliaire de SQLite jamais demandé')
+    await slowContext.close()
+    slow = false
+}
+
 try {
+    await checkSlowNetwork()
     await page.goto(`http://localhost:${port}/`)
     if (!(await page.evaluate(() => crossOriginIsolated))) problems.push('Page non isolée (en-têtes COOP/COEP)')
     if (!(await waitForDatabase())) problems.push('Base papayoo.db absente de l\'OPFS')
