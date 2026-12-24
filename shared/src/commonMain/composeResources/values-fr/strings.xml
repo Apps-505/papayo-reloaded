@@ -331,6 +331,7 @@
     <string name="about_version">Version %1$s</string>
     <string name="about_licenses_title">Licences</string>
     <string name="about_licenses">Polices Inter, Space Grotesk et Noto Sans Math : licence SIL Open Font 1.1\nIcônes Fluent Emoji (Microsoft) et emojibase : licence MIT\nSQLite : domaine public\nKotlin, Compose Multiplatform, AndroidX, Koin et Reorderable : licence Apache 2.0</string>
+    <string name="about_privacy">Confidentialité</string>
     <string name="restore_title">Restaurer une sauvegarde ?</string>
     <string name="restore_text">Aucune donnée sur cet appareil pour l’instant. Si vous avez un fichier de sauvegarde, vous pouvez l’importer maintenant.</string>
     <string name="restore_action">Restaurer</string>
