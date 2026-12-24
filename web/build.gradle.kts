@@ -1,3 +1,4 @@
+import groovy.json.JsonOutput
 import org.jetbrains.kotlin.gradle.ExperimentalWasmDsl
 import java.security.MessageDigest
 
@@ -53,7 +54,7 @@ val siteDirectory = layout.buildDirectory.dir("dist/wasmJs/productionExecutable"
 tasks.named("wasmJsBrowserDistribution") {
     doLast {
         val site = siteDirectory.get().asFile
-        val excluded = setOf("sw.js", "offline-files.json", "_headers")
+        val excluded = setOf("sw.js", "offline-files.json", "offline-icons.json", "_headers")
         val files = site.walkTopDown()
             .filter { it.isFile && it.name !in excluded }
             .map { it.relativeTo(site).invariantSeparatorsPath }
@@ -67,6 +68,11 @@ tasks.named("wasmJsBrowserDistribution") {
         val version = digest.digest().joinToString("") { "%02x".format(it) }.take(16)
         site.resolve("offline-files.json").writeText(
             files.joinToString(prefix = "[\n", separator = ",\n", postfix = "\n]\n") { "  \"$it\"" },
+        )
+        // Les centaines de petites images tiennent dans un seul fichier : une requête au lieu d'une par image.
+        val icons = files.filter { "/drawable/" in it && it.endsWith(".xml") }
+        site.resolve("offline-icons.json").writeText(
+            JsonOutput.toJson(icons.associateWith { site.resolve(it).readText() }),
         )
         val worker = site.resolve("sw.js")
         worker.writeText(worker.readText().replace("__PAPAYOO_VERSION__", version))
