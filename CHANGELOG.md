@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- Hook de rappel : l'agent reçoit les règles communes au moment où son action en relève. Aucun effet sur l'application.
 - Essais sur téléphones simulés, à la demande : une partie complète jouée dans Safari sur iPhone, dans Chrome et dans l'appli sur Android (ADR 0024).
 - Essais sur téléphones simulés lancés par l'agent avant de fusionner une PR à risque (base, sauvegardes, version web, dépendance majeure) et avant chaque publication (`AGENTS.md`).
 - CI : le tri des vérifications utiles sur une PR passe dans une action partagée d'Apps-505/standards, sans changement de comportement (ADR 0023).
