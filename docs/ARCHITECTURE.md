@@ -159,20 +159,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 
 ### Pièges connus
 
-Propres à ce projet ; les pièges communs aux applis sont dans le dossier `regles/` du repo standards.
-
-| Sujet | Piège | À faire |
-|---|---|---|
-| Captures (Robolectric) | Qualificatifs refusés si la langue n'est pas en premier | `fr-w411dp-h891dp-xxhdpi` |
-| Schéma Room | Le test de migration échoue tant que le nouveau schéma n'est pas enregistré | Lancer d'abord le workflow « Captures de référence » |
-| Fin de partie | Signalée pendant la transaction, la sauvegarde lirait des données périmées | Émettre `finishedGames` après la validation de la transaction |
-| Ressources du module `web` | Classe `Res` non générée d'office (bibliothèque absente de `commonMain`) | `web/src/commonMain/composeResources` et `generateResClass = always` |
-| Scripts `.kts` | `java.` s'y résout en extension Gradle | Importer la classe (`import java.security.MessageDigest`) |
-| SQLite sur le web | Abandonne l'OPFS si son fichier auxiliaire n'a pas répondu en 4 s : `OpfsDb is not a constructor`, appli sans base | `worker.js` allonge le délai ; le test de fumée simule un réseau lent |
-| Service worker | Les workers SQLite lisent `?vfs=opfs` dans leur adresse, que le cache ignore | Recopier la réponse du cache avec `new Response(...)` |
-| Test de fumée web | Un rechargement interrompt des requêtes (`net::ERR_ABORTED`) | Ne pas les compter comme des erreurs |
-| Ressources sur le web | Chargées en différé : `stringResource` renvoie d'abord un texte vide, `stringArrayResource` une liste vide. Les captures (JVM) ne le montrent pas | Ne jamais indexer directement la liste : `getOrNull` |
-| kotlinx-datetime | `TimeZone.currentSystemDefault()` est obsolète | `TimeZoneContext.System.currentTimeZone()` |
+Dans les sections « Pièges » du dossier [`regles/`](https://github.com/Apps-505/standards/tree/main/regles) du repo standards, surtout [`code.md`](https://github.com/Apps-505/standards/blob/main/regles/code.md) ; un nouveau piège s'y ajoute (règles communes, § 11).
 
 ## À venir
 
