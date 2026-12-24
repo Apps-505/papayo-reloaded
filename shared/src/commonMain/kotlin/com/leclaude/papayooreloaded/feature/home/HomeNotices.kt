@@ -20,12 +20,14 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.unit.dp
 import com.leclaude.papayooreloaded.AppInfo
 import com.leclaude.papayooreloaded.resources.Res
 import com.leclaude.papayooreloaded.resources.about
 import com.leclaude.papayooreloaded.resources.about_licenses
 import com.leclaude.papayooreloaded.resources.about_licenses_title
+import com.leclaude.papayooreloaded.resources.about_privacy
 import com.leclaude.papayooreloaded.resources.about_version
 import com.leclaude.papayooreloaded.resources.action_ok
 import com.leclaude.papayooreloaded.resources.app_name
@@ -115,9 +117,13 @@ fun IosInstallDialog(onDismiss: () -> Unit) {
     )
 }
 
-/** À propos : version et licences des composants utilisés. */
+/** Page publique, exigée par le Play Store : ne pas déplacer `PRIVACY.md` sans changer cette adresse. */
+private const val PRIVACY_URL = "https://github.com/Apps-505/papayo-reloaded/blob/main/PRIVACY.md"
+
+/** À propos : version, licences des composants utilisés et politique de confidentialité. */
 @Composable
 fun AboutDialog(onDismiss: () -> Unit) {
+    val uriHandler = LocalUriHandler.current
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(stringResource(Res.string.about)) },
@@ -133,5 +139,16 @@ fun AboutDialog(onDismiss: () -> Unit) {
             }
         },
         confirmButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_ok)) } },
+        dismissButton = {
+            TextButton(
+                onClick = {
+                    try {
+                        uriHandler.openUri(PRIVACY_URL)
+                    } catch (_: IllegalArgumentException) {
+                        // Aucune application du téléphone n'ouvre les adresses web : la fenêtre reste affichée.
+                    }
+                },
+            ) { Text(stringResource(Res.string.about_privacy)) }
+        },
     )
 }

@@ -15,7 +15,7 @@
 
 ## Jouer une partie
 
-1. **Accueil** → « Nouvelle partie ». Le menu ⋮ en haut à droite choisit le thème (comme le téléphone, clair ou sombre) et gère les sauvegardes.
+1. **Accueil** → « Nouvelle partie ». Le menu ⋮ en haut à droite choisit le thème (comme le téléphone, clair ou sombre) et gère les sauvegardes ; **À propos** y donne la version, les licences et la politique de confidentialité.
 2. **Nouvelle partie** :
    - touchez les joueurs connus pour les placer, ou « Nouveau joueur » ;
    - placez-les dans le sens des aiguilles d'une montre (glisser la poignée ≡) ;
