@@ -12,7 +12,7 @@ Avant tout travail, lire les règles communes des projets Apps-505 : le sommaire
 
 ### Règles du jeu
 
-- `docs/REGLES.md` fait foi pour les règles fonctionnelles : en cas d'écart avec le code, c'est le code qui est faux. Une réponse du propriétaire qui précise ou corrige une règle y est reportée aussitôt.
+- Règles du jeu : [docs/REGLES.md](docs/REGLES.md), qui fait foi (règles communes, § 11).
 - Les règles du jeu restent dans le module `domain` (Kotlin pur, fonctions pures, testées) ; les écrans n'en contiennent pas.
 - Couverture Kover de `domain` : au moins 90 % (la CI échoue en dessous).
 
@@ -33,7 +33,6 @@ Avant tout travail, lire les règles communes des projets Apps-505 : le sommaire
 
 - Procédures à suivre quand une demande s'en approche (`regles/travail.md`, § 1) : `.claude/skills/`, copiées du repo standards : ne pas les modifier ici.
 - Nouvelles captures de référence, nouveau schéma Room ou nouveau verrou npm : procédure `captures-reference`.
-- Règle de jeu modifiée : le document qui fait foi, cité dans le modèle de PR, est `docs/REGLES.md`.
 
 ### Où trouver quoi
 
