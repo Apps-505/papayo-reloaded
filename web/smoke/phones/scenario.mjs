@@ -21,11 +21,20 @@ export const READ_SCREEN = `
             walk(e)
         }
     }
-    walk(document.body)
+    if (document.body) walk(document.body)
     return { elements: found, height: innerHeight, width: innerWidth }`
 
 export async function play(phone, server) {
-    const readScreen = () => phone.readScreen()
+    // Pendant un chargement, la page peut disparaître en pleine lecture : on relit.
+    const readScreen = async (attempts = 5) => {
+        try {
+            return await phone.readScreen()
+        } catch (error) {
+            if (attempts <= 1) throw error
+            await sleep(1000)
+            return readScreen(attempts - 1)
+        }
+    }
     const step = async (name, action) => {
         const startedAt = Date.now()
         try {
