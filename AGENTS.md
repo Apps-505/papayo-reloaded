@@ -5,6 +5,7 @@
 Avant tout travail, lire les règles communes des projets Apps-505 : le sommaire [`RULES.md`](https://github.com/Apps-505/standards/blob/main/RULES.md) ([texte brut](https://raw.githubusercontent.com/Apps-505/standards/main/RULES.md)), puis les fichiers de `regles/` qu'il indique selon le travail. Elles s'appliquent ici : façon de travailler avec le propriétaire, PR et fusion automatique, tests, données, documentation, pièges connus.
 
 - Dans Claude Code, le hook de démarrage `.claude/hooks/regles-communes.sh` charge `RULES.md` et `regles/travail.md` dans le contexte à chaque session, copie les autres fichiers en local, et avertit s'ils sont inaccessibles. `.claude/hooks/rappel-regles.sh` suspend une fois l'action qui relève de l'un d'eux et en donne le texte : l'appliquer, puis relancer l'action.
+- Dans une session cloud, le hook `.claude/hooks/maven-central.sh` fait passer Gradle par un miroir de Maven Central (`regles/ci.md` § 9). S'il n'a pas tourné, le lancer avant de compiler.
 - **Si `RULES.md` est inaccessible**, commencer la réponse par un avertissement au propriétaire (« ⚠️ Règles communes inaccessibles : … ») et ne pas deviner leur contenu.
 - Ce fichier ne contient que ce qui est propre à papayo-reloaded. Si une règle d'ici contredit une règle commune, le signaler et demander au propriétaire laquelle suivre.
 
