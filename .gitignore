@@ -16,6 +16,7 @@ build/
 # Test de fumée de la version web
 web/smoke/node_modules/
 web/smoke/smoke-*.png
+web/smoke/phones/*.png
 
 # Générateur des icônes de joueurs
 tools/player-icons/node_modules/
