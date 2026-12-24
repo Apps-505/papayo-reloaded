@@ -177,4 +177,4 @@ Propres à ce projet ; les pièges communs aux applis sont dans le dossier `regl
 
 - Saisie par photo des plis (V2), synchronisation entre téléphones.
 - Première version publiée : pas encore, décision du propriétaire du 2026-12-23. Le numéro reste à choisir ; la clé de publication est à créer avant (`regles/publication.md` du repo standards).
-- Essais sur téléphone, Android (appli et Chrome) et iPhone (Safari) : à simuler lors des modifications majeures. Restent à faire sur un vrai téléphone : installation sur l'écran d'accueil, fluidité, conservation des données après plusieurs semaines.
+- Essais sur un vrai téléphone, que les téléphones simulés ([ADR 0024](adr/0024-essais-sur-telephones-simules.md)) ne remplacent pas : installation sur l'écran d'accueil, fluidité, conservation des données après plusieurs semaines.

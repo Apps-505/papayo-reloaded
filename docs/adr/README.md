@@ -27,5 +27,6 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0021](0021-types-de-commit-style-et-perf.md) | Types de commit `style` et `perf` | Acceptée |
 | [0022](0022-ci-allegee-sur-les-pr.md) | CI allégée sur les PR | Acceptée (complétée par 0023) |
 | [0023](0023-tri-de-la-ci-partage.md) | Tri des vérifications de la CI partagé entre les applis | Acceptée |
+| [0024](0024-essais-sur-telephones-simules.md) | Essais sur téléphones simulés | Acceptée |
 
 Modèle d'une nouvelle fiche : [template.md](template.md).
