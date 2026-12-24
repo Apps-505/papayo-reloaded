@@ -2,9 +2,12 @@
 
 ## Installer l'application
 
+Une fois installée, l'appli apparaît sous le nom **Papayoo +** sur l'écran d'accueil du téléphone.
+
 ### Version web
 
 - Ouvrir https://papayoo-reloaded.pages.dev. Sur Android (Chrome) : menu ⋮ de l'accueil → **Installer l'appli**. Sur iPhone (Safari) : bouton Partager → **Sur l'écran d'accueil**.
+- Ancienne icône ou ancien nom après une mise à jour : Android les remplace de lui-même, parfois après plusieurs jours. Sur iPhone, il faut supprimer l'appli puis la réinstaller : **exporter une sauvegarde avant**, car les parties peuvent être effacées.
 - Une fois chargée, elle fonctionne sans réseau. Quand une nouvelle version est en ligne, un bandeau propose de **Recharger** ; sinon elle s'applique à la prochaine ouverture.
 
 ### Appli Android

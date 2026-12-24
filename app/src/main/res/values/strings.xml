@@ -1,4 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">Papayoo Reloaded</string>
+    <!-- Nom affiché sous l'icône : le nom complet y serait coupé. -->
+    <string name="launcher_name" translatable="false">Papayoo +</string>
 </resources>
