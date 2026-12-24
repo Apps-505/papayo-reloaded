@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- Sessions cloud : bibliothèques téléchargées par un miroir de Maven Central, qui refuse par moments les requêtes (hook commun). Aucun effet sur l'application.
 - Modèle de PR : cases pour la documentation fonctionnelle et pour les pièges trouvés en travaillant ; pièges connus déplacés de `docs/ARCHITECTURE.md` vers `regles/code.md` du repo standards. Aucun effet sur l'application.
 - Hook de rappel : l'agent reçoit les règles communes au moment où son action en relève. Aucun effet sur l'application.
 - Essais sur téléphones simulés, à la demande : une partie complète jouée dans Safari sur iPhone, dans Chrome et dans l'appli sur Android (ADR 0024).
