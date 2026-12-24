@@ -20,6 +20,8 @@ export async function start(root, port) {
     const server = createServer(async (request, response) => {
         const path = decodeURIComponent(new URL(request.url, 'http://localhost').pathname)
         const file = join(root, normalize(path === '/' ? '/index.html' : path))
+        const t0 = Date.now()
+        response.on('close', () => console.log('REQ ' + new Date().toISOString().slice(11, 23) + ' ' + path + ' ' + (Date.now() - t0) + ' ms ' + response.writableFinished))
         try {
             const body = await readFile(file)
             response.writeHead(200, {

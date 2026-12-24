@@ -186,9 +186,16 @@ export async function play(phone, server) {
                     return JSON.stringify({ states, controller: !!navigator.serviceWorker.controller, files, manual })`)
                 throw new Error(`version hors ligne non installée ${state}`)
             }
-            await sleep(1000)
+            console.log('DIAG ' + new Date().toISOString() + ' ' + await phone.evaluate(`
+                const r = await navigator.serviceWorker.getRegistration()
+                const n = []
+                for (const k of await caches.keys()) n.push(k + ':' + (await (await caches.open(k)).keys()).length)
+                return JSON.stringify({ reg: !!r, i: r?.installing?.state, w: r?.waiting?.state, a: r?.active?.state, c: !!navigator.serviceWorker.controller, n })`).catch((e) => 'evaluate : ' + e.message))
+            await sleep(9000)
         }
+        console.log('DIAG version hors ligne prête, arrêt du serveur')
         await server.stop()
+        console.log('DIAG serveur arrêté')
         await phone.open()
         await gameIsKept()
         await phone.screenshot('5-hors-ligne')
