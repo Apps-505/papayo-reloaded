@@ -339,4 +339,10 @@
     <string name="update_available">New version available</string>
     <string name="update_reload">Reload</string>
     <string name="update_close">Close</string>
+
+    <!-- Web version: the database cannot be opened -->
+    <string name="database_error_title">Your games can’t be opened</string>
+    <string name="database_error_text">Papayoo Reloaded can’t access the data saved in this browser. The app stays closed, because nothing you enter would be saved.</string>
+    <string name="database_error_help">Check your connection and close the app’s other tabs, then try again. If the problem persists, leave private browsing or update your browser.</string>
+    <string name="database_error_retry">Try again</string>
 </resources>

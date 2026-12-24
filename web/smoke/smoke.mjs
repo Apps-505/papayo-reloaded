@@ -4,6 +4,7 @@
 // - la page est isolée (nécessaire à la base SQLite) ;
 // - la base papayoo.db est créée dans l'espace de fichiers privé du site (OPFS), même si le fichier auxiliaire de SQLite
 //   arrive lentement (visite à part, réseau lent simulé), et survit au rechargement ;
+// - si la base ne s'ouvre pas (visite à part), un message le dit, et « Réessayer » relance l'appli ;
 // - le pont papayoo-web.js est chargé, le service worker installé, tous les fichiers listés pour le hors ligne ;
 // - le site se recharge sans réseau (version hors ligne), base comprise.
 // Capture d'écran : smoke-screenshot.png.
@@ -32,7 +33,13 @@ const types = {
 // SQLite n'attend que 4 s son fichier auxiliaire : worker.js doit allonger ce délai.
 let slow = false
 let slowRequests = 0
+let broken = false
 const server = createServer(async (req, res) => {
+    if (broken && req.url.includes('vfs=opfs')) {
+        res.writeHead(404)
+        res.end()
+        return
+    }
     if (slow && req.url.includes('vfs=opfs')) {
         slowRequests++
         await new Promise((resolve) => setTimeout(resolve, 6000))
@@ -101,8 +108,34 @@ async function checkSlowNetwork() {
     slow = false
 }
 
+// Base impossible à ouvrir : le message remplace l'appli, puis « Réessayer » recharge la page.
+async function checkDatabaseError() {
+    broken = true
+    const errorContext = await browser.newContext({ serviceWorkers: 'block', locale: 'en-US' })
+    const errorPage = await errorContext.newPage()
+    await errorPage.goto(`http://localhost:${port}/`)
+    // Boutons lus dans l'arbre d'accessibilité de Compose.
+    const retry = errorPage.getByRole('button', { name: 'Try again' })
+    const shown = await retry.waitFor({ state: 'attached', timeout: 30000 }).then(() => true, () => false)
+    if (shown) {
+        await errorPage.screenshot({ path: 'smoke-database-error.png' })
+        const box = await retry.boundingBox()
+        broken = false
+        // L'appui recharge la page : attendre la nouvelle avant de la lire.
+        const reloaded = errorPage.waitForEvent('load', { timeout: 15000 }).then(() => true, () => false)
+        await errorPage.mouse.click(box.x + box.width / 2, box.y + box.height / 2)
+        if (!(await reloaded)) problems.push('« Réessayer » ne recharge pas la page')
+        if (!(await waitForDatabase(errorPage))) problems.push('« Réessayer » ne relance pas l\'appli')
+    } else {
+        problems.push('Base impossible à ouvrir : aucun message')
+    }
+    broken = false
+    await errorContext.close()
+}
+
 try {
     await checkSlowNetwork()
+    await checkDatabaseError()
     await page.goto(`http://localhost:${port}/`)
     if (!(await page.evaluate(() => crossOriginIsolated))) problems.push('Page non isolée (en-têtes COOP/COEP)')
     if (!(await waitForDatabase())) problems.push('Base papayoo.db absente de l\'OPFS')
