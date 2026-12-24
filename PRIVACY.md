@@ -29,7 +29,7 @@ Les données restent sur l'appareil jusqu'à ce que vous les supprimiez : en dé
 
 ## Contact
 
-Question ou demande : aurelien.moret@gmail.com
+Question ou demande : apps505@proton.me
 
 ## Modifications
 
@@ -66,7 +66,7 @@ Data stays on your device until you delete it: by uninstalling the app, or by cl
 
 ## Contact
 
-Questions or requests: aurelien.moret@gmail.com
+Questions or requests: apps505@proton.me
 
 ## Changes
 
