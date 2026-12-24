@@ -2,7 +2,8 @@
 // Sert le site avec les en-têtes de _headers, l'ouvre dans Chrome sans écran et vérifie :
 // - aucune erreur JavaScript ni erreur dans la console ;
 // - la page est isolée (nécessaire à la base SQLite) ;
-// - la base papayoo.db est créée dans l'espace de fichiers privé du site (OPFS) et survit au rechargement ;
+// - la base papayoo.db est créée dans l'espace de fichiers privé du site (OPFS), même si le fichier auxiliaire de SQLite
+//   arrive lentement (réseau lent simulé à la première visite), et survit au rechargement ;
 // - le pont papayoo-web.js est chargé, le service worker installé, tous les fichiers listés pour le hors ligne ;
 // - le site se recharge sans réseau (version hors ligne), base comprise.
 // Capture d'écran : smoke-screenshot.png.
@@ -28,7 +29,10 @@ const types = {
     '.webmanifest': 'application/manifest+json',
 }
 
+// SQLite n'attend que 4 s son fichier auxiliaire : worker.js doit allonger ce délai.
+let slowRequests = 0
 const server = createServer(async (req, res) => {
+    if (req.url.includes('vfs=opfs') && slowRequests++ === 0) await new Promise((resolve) => setTimeout(resolve, 6000))
     const path = decodeURIComponent(new URL(req.url, 'http://localhost').pathname)
     const file = join(root, normalize(path === '/' ? '/index.html' : path))
     try {
@@ -85,6 +89,7 @@ try {
     await page.goto(`http://localhost:${port}/`)
     if (!(await page.evaluate(() => crossOriginIsolated))) problems.push('Page non isolée (en-têtes COOP/COEP)')
     if (!(await waitForDatabase())) problems.push('Base papayoo.db absente de l\'OPFS')
+    if (slowRequests === 0) problems.push('Réseau lent non simulé : fichier auxiliaire de SQLite jamais demandé')
     console.log(`OPFS : ${(await opfsFiles()).join(', ')}`)
     await page.waitForTimeout(3000)
     await page.screenshot({ path: 'smoke-screenshot.png' })

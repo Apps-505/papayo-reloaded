@@ -14,7 +14,8 @@
  * limitations under the License.
  */
 
-// Worker de référence d'AndroidX (sqlite/sqlite-web-worker-test/web-worker/worker.js), copié sans modification :
+// Worker de référence d'AndroidX (sqlite/sqlite-web-worker-test/web-worker/worker.js), copié sans modification,
+// sauf l'attente du fichier auxiliaire de SQLite (OPFS_WAIT_MS, à la fin) :
 // il implémente le protocole de WebWorkerSQLiteDriver (open / prepare / step / close) avec SQLite WASM,
 // et enregistre la base dans l'Origin Private File System (OPFS) du navigateur.
 
@@ -168,7 +169,16 @@ onmessage = (e) => {
     }
 };
 
+// Ajout de Papayoo Reloaded. SQLite abandonne l'OPFS si son fichier auxiliaire (sqlite3-opfs-async-proxy.js) n'a pas
+// répondu en 4 s, ce qui arrive avec un réseau ou un téléphone lent : l'appli s'affichait alors sans base, sans rien
+// enregistrer. Ce délai n'est pas réglable : on allonge les attentes demandées pendant l'initialisation.
+const OPFS_WAIT_MS = 60000;
+const originalSetTimeout = self.setTimeout;
+self.setTimeout = (callback, delay, ...args) =>
+    originalSetTimeout(callback, delay >= 1000 ? Math.max(delay, OPFS_WAIT_MS) : delay, ...args);
+
 sqlite3InitModule().then(instance => {
+    self.setTimeout = originalSetTimeout;
     sqlite3 = instance;
     while (messageQueue.length > 0) {
         handleMessage(messageQueue.shift());
