@@ -7,16 +7,27 @@ import { READ_SCREEN } from './scenario.mjs'
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 const adb = (...args) => execFileSync('adb', args, { encoding: 'utf8', timeout: 60000 })
 
-export async function openChrome(url) {
-    adb('shell', `am start -W -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d ${url}`)
-    adb('forward', 'tcp:9222', 'localabstract:chrome_devtools_remote')
-    let page
-    for (let i = 0; i < 60 && !page; i++) {
-        await sleep(1000)
-        const tabs = await fetch('http://localhost:9222/json/list').then((r) => r.json()).catch(() => [])
-        page = tabs.find((o) => o.type === 'page' && o.url.startsWith(url))
+// Juste après le démarrage de l'émulateur, Chrome peut ignorer l'adresse demandée ou se fermer : trois lancements.
+async function openTab(url) {
+    let tabs = []
+    for (let attempt = 1; attempt <= 3; attempt++) {
+        adb('shell', 'am force-stop com.android.chrome')
+        adb('shell', `am start -W -n com.android.chrome/com.google.android.apps.chrome.Main -a android.intent.action.VIEW -d ${url}`)
+        adb('forward', 'tcp:9222', 'localabstract:chrome_devtools_remote')
+        const deadline = Date.now() + 45000
+        while (Date.now() < deadline) {
+            await sleep(1000)
+            tabs = await fetch('http://localhost:9222/json/list', { signal: AbortSignal.timeout(5000) }).then((r) => r.json()).catch(() => [])
+            const page = tabs.find((t) => t.type === 'page' && t.url.startsWith(url))
+            if (page) return page
+        }
+        console.log(`Lancement ${attempt} de Chrome sans effet ; onglets : ${tabs.map((t) => t.url).join(', ') || 'aucun'}`)
     }
-    if (!page) throw new Error('Chrome n\'a pas ouvert le site')
+    throw new Error('Chrome n\'a pas ouvert le site')
+}
+
+export async function openChrome(url) {
+    const page = await openTab(url)
     const send = await connect(page.webSocketDebuggerUrl)
     return drive(url, send, {
         // Tout l'écran du téléphone, clavier et barre de Chrome compris.
