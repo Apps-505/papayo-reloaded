@@ -154,6 +154,9 @@ try {
     if (!files.includes('index.html') || !files.some((f) => f.endsWith('.wasm')) || !files.some((f) => f.includes('icon_'))) {
         problems.push(`Liste hors ligne incomplète (${files.length} fichiers)`)
     }
+    const icons = JSON.parse(await readFile(join(root, 'offline-icons.json'), 'utf8'))
+    const separate = files.filter((f) => f.includes('/icon_') && !icons[f])
+    if (separate.length) problems.push(`Icônes absentes de offline-icons.json : ${separate.length}`)
     if ((await readFile(join(root, 'sw.js'), 'utf8')).includes('__PAPAYOO_VERSION__')) problems.push('sw.js sans version')
     const active = await page.evaluate(async () => {
         const registration = await navigator.serviceWorker.ready
