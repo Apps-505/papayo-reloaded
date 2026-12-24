@@ -353,4 +353,10 @@
     <string name="update_available">Nouvelle version disponible</string>
     <string name="update_reload">Recharger</string>
     <string name="update_close">Fermer</string>
+
+    <!-- Version web : base impossible à ouvrir -->
+    <string name="database_error_title">Impossible d’ouvrir vos parties</string>
+    <string name="database_error_text">Papayoo Reloaded n’accède pas aux données enregistrées dans ce navigateur. L’appli reste fermée, car rien de ce que vous saisiriez ne serait enregistré.</string>
+    <string name="database_error_help">Vérifiez votre connexion et fermez les autres onglets de l’appli, puis réessayez. Si le problème persiste, quittez la navigation privée ou mettez à jour votre navigateur.</string>
+    <string name="database_error_retry">Réessayer</string>
 </resources>

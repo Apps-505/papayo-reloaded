@@ -165,5 +165,6 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
 - **Installation** sur l'écran d'accueil (Android et iPhone) : entrée « Installer l'appli » du menu ⋮ (sur iPhone : mode d'emploi « Partager › Sur l'écran d'accueil »), masquée une fois l'appli installée. Orientation libre.
 - **Hors ligne** : une fois chargé, le site fonctionne sans réseau, icônes des joueurs comprises (toutes téléchargées à la première visite).
 - **Protection des données** : le site demande au navigateur de ne pas effacer ses données ; s'il refuse, un message discret, une seule fois sur l'accueil : « Pensez à sauvegarder régulièrement ». Il reste affiché jusqu'à l'appui sur OK, puis ne revient plus.
+- **Base impossible à ouvrir** (erreur, ou pas de réponse après 75 secondes) : l'appli est remplacée par le message « Impossible d'ouvrir vos parties », avec un bouton **Réessayer** qui recharge la page. Rien ne serait enregistré autrement.
 - **À propos** (menu ⋮, web et Android) : version et licences.
 - **Nouvelle version** : bandeau « Nouvelle version disponible » avec un bouton Recharger, refermable ; la nouvelle version s'applique de toute façon à la prochaine ouverture.

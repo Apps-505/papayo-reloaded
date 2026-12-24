@@ -46,6 +46,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Ajouté
 
+- Version web : si la base de données ne s'ouvre pas, un message clair avec un bouton « Réessayer » remplace l'appli, qui paraissait vide et n'enregistrait rien.
 - Sauvegarde et version web complète (lot 3) :
   - sauvegarde complète à chaque fin de partie : automatique (appli Android, Chrome, Edge) dans un fichier choisi à la première fin de partie et modifiable dans le menu ⋮, ou proposée à chaque fois (Safari, Firefox, case « Ne plus proposer ») ; le rappel de 30 jours disparaît tant que la sauvegarde automatique est active ;
   - export, partage et import dans la version web ;

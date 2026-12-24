@@ -125,7 +125,8 @@ Voir [ADR 0005](adr/0005-interface.md).
 ## Version web (`web`)
 
 - `main()` démarre Koin (`webDataModule`), précharge la police de symboles puis affiche `App()` dans la page (`ComposeViewport`).
-- Base : même base Room 3 (`papayoo.db`, mêmes schémas et migrations), servie par `WebWorkerSQLiteDriver` (`androidx.sqlite:sqlite-web`) et un Web Worker : `web/worker/worker.js`, exemple d'AndroidX copié tel quel (SQLite WASM, `@sqlite.org/sqlite-wasm`), module npm local. La base est dans l'espace de fichiers privé du site (OPFS) : elle survit au rechargement.
+- Base : même base Room 3 (`papayoo.db`, mêmes schémas et migrations), servie par `WebWorkerSQLiteDriver` (`androidx.sqlite:sqlite-web`) et un Web Worker : `web/worker/worker.js`, exemple d'AndroidX, copié avec un délai d'attente allongé (SQLite WASM, `@sqlite.org/sqlite-wasm`), module npm local. La base est dans l'espace de fichiers privé du site (OPFS) : elle survit au rechargement.
+- `DatabaseGate` (`feature/startup`) remplace l'appli par `DatabaseErrorScreen` si la base échoue ou ne répond pas en 75 s.
 - Le VFS « opfs » de SQLite exige une page isolée (en-têtes COOP/COEP) : `web/webpack.config.d/` pour le serveur de développement, `web/src/wasmJsMain/resources/_headers` pour Cloudflare Pages.
 - Navigation : `bindToBrowserNavigation()` relie l'historique du navigateur (bouton et geste Retour) ; l'adresse vient des `@SerialName` des destinations (`#partie/12`).
 - Grand écran : contenu limité à 640 dp et centré (aussi sur tablette Android).
