@@ -106,6 +106,8 @@ Procédure détaillée : [README du repo standards](https://github.com/Apps-505/
 
 ## Licences
 
+Tous droits réservés : voir [`LICENSE`](LICENSE). Les éléments de tiers gardent leur licence :
+
 Polices Space Grotesk et Inter, et police de symboles Noto Sans Math (version web, sous-ensemble) : SIL Open Font License 1.1 (`docs/licenses/`). Worker SQLite de la version web (`web/worker/worker.js`) : exemple d’AndroidX, Apache 2.0. Icônes des joueurs : Fluent Emoji (Microsoft), MIT ; noms des icônes : emojibase-data, MIT.
 
 ## Signature
