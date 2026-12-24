@@ -1,7 +1,7 @@
 name: Téléphones simulés
 
 # Joue une partie complète sur des téléphones simulés : Safari sur iPhone, Chrome et l'appli sur Android. Voir l'ADR 0024.
-# À lancer à la main (onglet Actions › Run workflow) sur la branche d'une modification majeure, avant sa fusion.
+# À lancer à la main (onglet Actions › Run workflow) ; quand : voir AGENTS.md, « Android et web ».
 on:
   workflow_dispatch:
 

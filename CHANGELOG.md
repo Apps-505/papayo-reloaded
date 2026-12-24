@@ -7,6 +7,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 ### Projet
 
 - Essais sur téléphones simulés, à la demande : une partie complète jouée dans Safari sur iPhone, dans Chrome et dans l'appli sur Android (ADR 0024).
+- Essais sur téléphones simulés lancés par l'agent avant de fusionner une PR à risque (base, sauvegardes, version web, dépendance majeure) et avant chaque publication (`AGENTS.md`).
 - CI : le tri des vérifications utiles sur une PR passe dans une action partagée d'Apps-505/standards, sans changement de comportement (ADR 0023).
 - Fichiers communs aux applis d'Apps-505, copiés du repo standards et comparés par la CI : hook de démarrage, procédures pour les agents (`.claude/skills/`), modèle de PR, formulaire d'évolution, modèle d'ADR. Formulaire de bug aligné entre les applis.
 - La CI refuse tout avertissement du compilateur Kotlin ; la compilation locale les signale sans échouer.

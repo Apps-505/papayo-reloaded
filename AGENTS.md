@@ -20,6 +20,9 @@ Avant tout travail, lire les règles communes des projets Apps-505 : le sommaire
 
 - L'appli existe en version Android et en version web (Kotlin Multiplatform, `wasmJs`, Cloudflare Pages) : tenir compte des deux.
 - Test de fumée (Playwright) pour la version web.
+- **Essais sur téléphones simulés** (`phones.yml`, ADR 0024) : l'agent les lance lui-même (*Run workflow*) et attend leur réussite :
+  - avant de fusionner une PR qui touche la base, les sauvegardes, la version web (code qui lui est propre : `web/`, `wasmJsMain`) ou une dépendance en version majeure : lancer sur la branche de la PR, puis activer la fusion automatique une fois l'essai réussi ;
+  - avant chaque publication : lancer sur `main`.
 - Checks exigés sur `main` : `build`, `instrumented` (Android CI), `deploy` (Web), `PR / Titre de la PR`.
 
 ### Données
