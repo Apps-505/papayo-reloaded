@@ -1,0 +1,69 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Icônes à thème d'Android : seule l'opacité compte, d'où des quartiers translucides sous les symboles et le 7. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <path
+        android:fillAlpha="0.3"
+        android:fillColor="#040202"
+        android:pathData="M33,30h17.25a3,3 0 0,1 3,3v17.25a3,3 0 0,1 -3,3h-17.25a3,3 0 0,1 -3,-3v-17.25a3,3 0 0,1 3,-3z" />
+    <path
+        android:fillAlpha="0.3"
+        android:fillColor="#040202"
+        android:pathData="M57.75,30h17.25a3,3 0 0,1 3,3v17.25a3,3 0 0,1 -3,3h-17.25a3,3 0 0,1 -3,-3v-17.25a3,3 0 0,1 3,-3z" />
+    <path
+        android:fillAlpha="0.3"
+        android:fillColor="#040202"
+        android:pathData="M33,54.75h17.25a3,3 0 0,1 3,3v17.25a3,3 0 0,1 -3,3h-17.25a3,3 0 0,1 -3,-3v-17.25a3,3 0 0,1 3,-3z" />
+    <path
+        android:fillAlpha="0.3"
+        android:fillColor="#040202"
+        android:pathData="M57.75,54.75h17.25a3,3 0 0,1 3,3v17.25a3,3 0 0,1 -3,3h-17.25a3,3 0 0,1 -3,-3v-17.25a3,3 0 0,1 3,-3z" />
+    <group
+        android:scaleX="0.7"
+        android:scaleY="0.7"
+        android:translateX="40.5"
+        android:translateY="40.5">
+        <path
+            android:fillColor="#040202"
+            android:pathData="M0,9.8c-7,-5.5 -11,-9.5 -11,-14a5.5,5.5 0 0,1 11,-1.5a5.5,5.5 0 0,1 11,1.5c0,4.5 -4,8.5 -11,14z" />
+    </group>
+    <group
+        android:scaleX="0.7"
+        android:scaleY="0.7"
+        android:translateX="67.5"
+        android:translateY="40.5">
+        <path
+            android:fillColor="#040202"
+            android:pathData="M0,-11.5L9,0L0,11.5L-9,0z" />
+    </group>
+    <group
+        android:scaleX="0.7"
+        android:scaleY="0.7"
+        android:translateX="40.5"
+        android:translateY="67.5">
+        <path
+            android:fillColor="#040202"
+            android:pathData="M0,-11c7,5.5 11,9 11,13a5.3,5.3 0 0,1 -9.3,3.4c0.3,2.3 1.2,4 2.8,5.6h-9c1.6,-1.6 2.5,-3.3 2.8,-5.6a5.3,5.3 0 0,1 -9.3,-3.4c0,-4 4,-7.5 11,-13z" />
+    </group>
+    <group
+        android:scaleX="0.7"
+        android:scaleY="0.7"
+        android:translateX="67.5"
+        android:translateY="67.5">
+        <path
+            android:fillColor="#040202"
+            android:pathData="M-5.2,-5.6a5.2,5.2 0 1,1 10.4,0a5.2,5.2 0 1,1 -10.4,0zM-11,2.2a5.2,5.2 0 1,1 10.4,0a5.2,5.2 0 1,1 -10.4,0zM0.6,2.2a5.2,5.2 0 1,1 10.4,0a5.2,5.2 0 1,1 -10.4,0zM-2.5,-3h5l-0.6,6c0.2,3.2 1,5.6 2.6,8h-9c1.6,-2.4 2.4,-4.8 2.6,-8z" />
+    </group>
+    <group
+        android:scaleX="0.48"
+        android:scaleY="0.48"
+        android:translateX="54"
+        android:translateY="54">
+        <path
+            android:fillColor="#040202"
+            android:pathData="M-12,-16H12.5V-9L2,16H-8L1.5,-7.5H-12z" />
+    </group>
+</vector>

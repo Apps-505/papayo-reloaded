@@ -47,6 +47,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Modifié
 
+- Nouvelle icône, sur Android et en version web : les quatre couleurs du jeu autour du 7. Nom « Papayoo + » sous l'icône ; l'appli s'appelle toujours « Papayoo Reloaded » partout ailleurs. Avec les icônes à thème d'Android, les symboles restent visibles (avant : une carte vide).
 - Socle multiplateforme (lot 1 de la version web) : règles en Kotlin Multiplatform, testées sur JVM et WebAssembly ; Room 3 ; Koin à la place de Hilt ; données, écrans et textes dans un module commun Android + web (Compose Multiplatform). Aucun changement visible dans l'appli.
 
 ### Ajouté
