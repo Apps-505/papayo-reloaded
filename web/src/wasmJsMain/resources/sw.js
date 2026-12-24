@@ -7,9 +7,15 @@ const CACHE = 'papayoo-' + VERSION
 
 self.addEventListener('install', (event) => {
     event.waitUntil((async () => {
-        const files = await (await fetch('offline-files.json', { cache: 'no-store' })).json()
+        const read = async (file) => (await fetch(file, { cache: 'no-store' })).json()
+        const [files, icons] = await Promise.all([read('offline-files.json'), read('offline-icons.json')])
         const cache = await caches.open(CACHE)
-        await cache.addAll(files.map((file) => new Request(file, { cache: 'reload' })))
+        // Les images sont réunies dans offline-icons.json ; chacune garde sa propre adresse dans le cache.
+        await Promise.all([
+            cache.addAll(files.filter((file) => !(file in icons)).map((file) => new Request(file, { cache: 'reload' }))),
+            ...Object.entries(icons).map(([file, content]) =>
+                cache.put(file, new Response(content, { headers: { 'Content-Type': 'application/xml' } }))),
+        ])
     })())
 })
 
