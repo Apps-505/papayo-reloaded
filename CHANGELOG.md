@@ -6,6 +6,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- `LICENSE` : tous droits réservés, le repo restant public pour être consulté. Décision du propriétaire du 2026-12-24.
 - Nettoyage hebdomadaire des branches terminées, commun aux repos d'Apps-505. Aucun effet sur l'application.
 - Sessions cloud : bibliothèques téléchargées par un miroir de Maven Central, qui refuse par moments les requêtes (hook commun). Aucun effet sur l'application.
 - Modèle de PR : cases pour la documentation fonctionnelle et pour les pièges trouvés en travaillant ; pièges connus déplacés de `docs/ARCHITECTURE.md` vers `regles/code.md` du repo standards. Aucun effet sur l'application.
