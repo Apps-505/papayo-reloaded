@@ -93,6 +93,9 @@
     }
     if ('serviceWorker' in navigator) {
         window.addEventListener('load', async () => {
+            // Après le démarrage de l'appli : sur un téléphone lent, les deux ensemble se gênent.
+            while (document.getElementById('loading')) await new Promise((resolve) => setTimeout(resolve, 500))
+            await new Promise((resolve) => setTimeout(resolve, 5000))
             try {
                 registration = await navigator.serviceWorker.register('sw.js')
                 const watch = (worker) => worker && worker.addEventListener('statechange', () => {
