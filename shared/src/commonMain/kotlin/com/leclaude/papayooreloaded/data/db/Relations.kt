@@ -24,6 +24,8 @@ data class GameWithDetails(
     val rounds: List<RoundWithScores>,
     @Relation(parentColumns = ["id"], entityColumns = ["game_id"])
     val draftBets: List<DraftBetEntity> = emptyList(),
+    @Relation(parentColumns = ["id"], entityColumns = ["game_id"])
+    val draftScores: List<DraftScoreEntity> = emptyList(),
     @Relation(entity = SetupChangeEntity::class, parentColumns = ["id"], entityColumns = ["game_id"])
     val changes: List<SetupChangeWithPlayers> = emptyList(),
 )

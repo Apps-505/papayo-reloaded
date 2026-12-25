@@ -19,11 +19,12 @@ import androidx.room3.RoomDatabaseConstructor
         RoundScoreEntity::class,
         LastVariantsEntity::class,
         DraftBetEntity::class,
+        DraftScoreEntity::class,
         AppSettingsEntity::class,
         SetupChangeEntity::class,
         SetupChangePlayerEntity::class,
     ],
-    version = 6,
+    version = 7,
     exportSchema = true,
     autoMigrations = [
         // 2 : premier donneur, sens de rotation, saisie du début de manche, réglages (colonnes et tables ajoutées).
@@ -36,6 +37,8 @@ import androidx.room3.RoomDatabaseConstructor
         AutoMigration(from = 4, to = 5),
         // 6 : sauvegarde de fin de partie, restauration au démarrage, avertissement de stockage (réglages).
         AutoMigration(from = 5, to = 6),
+        // 7 : saisie de fin de manche pas encore validée (table et colonne ajoutées).
+        AutoMigration(from = 6, to = 7),
     ],
 )
 @ConstructedBy(PapayooDatabaseConstructor::class)

@@ -1,6 +1,7 @@
 package com.leclaude.papayooreloaded.data.repository
 
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
@@ -14,6 +15,7 @@ import kotlinx.coroutines.flow.Flow
  * Parties et manches. Toutes les règles (validation, fin de partie, cibles) viennent du domaine ;
  * une opération refusée lève une [IllegalArgumentException].
  */
+@Suppress("TooManyFunctions") // Une fonction par opération sur une partie.
 interface GameRepository {
     /**
      * Identifiant de chaque partie qui vient de se terminer (cible atteinte ou arrêt manuel) pendant que
@@ -42,11 +44,14 @@ interface GameRepository {
     /** Enregistre la saisie du début de la manche en cours (couleur du Papayoo, paris). */
     suspend fun saveDraft(gameId: Long, draft: RoundDraft)
 
+    /** Enregistre la saisie de fin de la manche en cours, pas encore validée. */
+    suspend fun saveEntry(gameId: Long, entry: EntryDraft)
+
     /** Derniers réglages de variantes, pour pré-remplir une nouvelle partie. */
     suspend fun lastVariantChoice(): VariantChoice
 
     /**
-     * Ajoute la manche suivante et efface la saisie du début de manche.
+     * Ajoute la manche suivante et efface la saisie de la manche en cours (début et fin).
      * La partie se termine si la cible est atteinte.
      */
     suspend fun addRound(gameId: Long, input: RoundInput)
@@ -56,8 +61,8 @@ interface GameRepository {
 
     /**
      * Modifie les paramètres d'une partie en cours à partir de la prochaine manche (voir [GameEditing]) :
-     * joueurs, variantes, donneur, sens, cible. Un début de manche est gardé si seules les variantes ou la cible
-     * changent, effacé sinon.
+     * joueurs, variantes, donneur, sens, cible. Une manche commencée est gardée si seules les variantes ou la cible
+     * changent, effacée sinon.
      */
     suspend fun editGame(gameId: Long, edit: GameEdit)
 

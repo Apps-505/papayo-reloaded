@@ -1,5 +1,6 @@
 package com.leclaude.papayooreloaded.data.db
 
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.model.Variants
@@ -61,6 +62,26 @@ class GameMapperTest {
         assertEquals(12L, entity.papayooHolderId)
         assertEquals(true, entity.inherited)
         assertEquals(listOf(150, 50, 50), GameMapper.toScoreEntities(record.input).map { it.trickPoints })
+    }
+
+    @Test
+    fun `an unfinished entry converts to rows and back`() {
+        val entry = EntryDraft(
+            detailed = true,
+            trickPoints = mapOf(PlayerId(10) to 0, PlayerId(11) to 120),
+            papayooHolder = PlayerId(11),
+            payooOneHolder = PlayerId(10),
+            payoos = mapOf(PlayerId(11) to setOf(1, 7, 20), PlayerId(12) to setOf(2)),
+            detailPapayooHolder = PlayerId(12),
+            detailPlayer = PlayerId(10),
+        )
+        val details = GameWithDetails(
+            game = game.copy(draftDetailed = true),
+            players = List(3) { GamePlayerEntity(9, it, 10L + it) },
+            rounds = emptyList(),
+            draftScores = EntryMapper.toEntities(gameId = 9, entry = entry),
+        )
+        assertEquals(entry, GameMapper.toDomain(details).entry)
     }
 
     @Test

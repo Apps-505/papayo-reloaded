@@ -30,6 +30,7 @@ object GameMapper {
             ),
             lastActivityAt = maxOf(game.lastActivityAt, game.createdAt),
             changes = details.changes.map(::toChange).sortedBy { it.beforeRound },
+            entry = EntryMapper.toDomain(game.draftDetailed, details.draftScores),
         )
     }
 

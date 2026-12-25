@@ -52,12 +52,13 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | Table | Rôle | Clés |
 |---|---|---|
 | `players` | Joueurs connus, avec leur icône ([ADR 0013](adr/0013-icones-des-joueurs.md)) | `id` auto, `name` unique |
-| `games` | Partie : cible, fin (date, arrêt manuel), partie d'origine si copie, variantes (colonnes `variant_*`), premier donneur et sens de rotation, couleur du Papayoo saisie au début de la manche en cours | `id` auto |
+| `games` | Partie : cible, fin (date, arrêt manuel), partie d'origine si copie, variantes (colonnes `variant_*`), premier donneur et sens de rotation, couleur du Papayoo saisie au début de la manche en cours, mode de saisie de sa fin (`draft_detailed`) | `id` auto |
 | `game_players` | Place de chaque joueur (`seat` dans le sens des aiguilles d'une montre) | (`game_id`, `seat`) ; (`game_id`, `player_id`) unique |
 | `rounds` | Manche : numéro, cible en vigueur, héritée ou non, Papayoo, Payoo 1 | `id` auto ; (`game_id`, `number`) unique |
 | `round_scores` | Points des plis et annonce de chaque joueur | (`round_id`, `player_id`) |
 | `last_variants` | Une ligne : derniers réglages de variantes et état de l'interrupteur | `id` = 0 |
 | `draft_bets` | Paris annoncés au début de la manche en cours (la couleur du Papayoo est dans `games.draft_papayoo_suit`) | (`game_id`, `player_id`) |
+| `draft_scores` | Saisie de fin de la manche en cours, pas encore validée : points, Papayoo, Payoo 1 et Payoos cochés de chaque joueur ([ADR 0026](adr/0026-saisie-de-fin-de-manche-en-base.md)) | (`game_id`, `player_id`) |
 | `app_settings` | Une ligne : réglages de l'application (thème) | `id` = 0 |
 | `setup_changes` | Changement de paramètres en cours de partie, valable à partir de `before_round` : variantes, donneur de cette manche, sens, cible avant/après ([ADR 0012](adr/0012-modifier-une-partie.md)) | `id` auto ; (`game_id`, `before_round`) unique |
 | `setup_change_players` | Joueurs présents après un changement, à leur place ; score d'arrivée de ceux qui arrivent | (`change_id`, `seat`) |
@@ -76,6 +77,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | 4 | Changements de paramètres en cours de partie (`setup_changes`, `setup_change_players`) | Automatique, testée par `MigrationTest` |
 | 5 | Icône des joueurs (`players.icon`) | Automatique, testée par `MigrationTest` |
 | 6 | Sauvegarde de fin de partie : fichier automatique, proposition, restauration répondue, message de stockage (`app_settings`) | Automatique, testée par `MigrationTest` |
+| 7 | Saisie de fin de manche pas encore validée (`draft_scores`, `games.draft_detailed`) | Automatique, testée par `MigrationTest` |
 
 ### Sauvegarde (`shared/data/backup` ; fichiers Android dans `app`, voir [ADR 0010](adr/0010-sauvegarde-json.md))
 

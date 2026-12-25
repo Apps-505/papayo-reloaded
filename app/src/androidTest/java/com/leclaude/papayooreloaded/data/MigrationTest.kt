@@ -11,8 +11,10 @@ import com.leclaude.papayooreloaded.data.db.PapayooDatabase
 import com.leclaude.papayooreloaded.data.settings.BackupSettings
 import com.leclaude.papayooreloaded.data.settings.DefaultSettingsRepository
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
+import com.leclaude.papayooreloaded.domain.model.Suit
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.test.runTest
 import org.junit.Before
@@ -164,6 +166,34 @@ class MigrationTest {
             BackupSettings(lastExportAt = 100, snoozedUntil = null),
             settings.observeBackup().first(),
         )
+        database.close()
+    }
+
+    @Test
+    fun migrate6To7KeepsTheStartedRoundWithoutAnEntry() = runTest {
+        helper.createDatabase(6).apply {
+            execSQL(
+                "INSERT INTO players (id, name, created_at) VALUES (1, 'Camille', 0), (2, 'Paul', 0), (3, 'Julie', 0)",
+            )
+            execSQL(
+                "INSERT INTO games (id, created_at, target, finished_at, finished_manually, source_game_id, " +
+                    "variant_grand_slam, variant_payoo_one_bonus, variant_bet_penalty, variant_bet_penalty_points, " +
+                    "variant_pass_rotation, variant_pass_no_pass_round, variant_exact_score, draft_papayoo_suit) " +
+                    "VALUES (7, 1000, 300, NULL, 0, NULL, 0, 0, NULL, NULL, NULL, 0, 0, 'HEARTS')",
+            )
+            execSQL("INSERT INTO game_players (game_id, seat, player_id) VALUES (7, 0, 2), (7, 1, 1), (7, 2, 3)")
+            execSQL("INSERT INTO draft_bets (game_id, player_id, bet) VALUES (7, 1, 30)")
+            close()
+        }
+
+        helper.runMigrationsAndValidate(7).close()
+
+        val database = Room.databaseBuilder<PapayooDatabase>(instrumentation.targetContext, file.absolutePath)
+            .setDriver(AndroidSQLiteDriver())
+            .build()
+        val game = GameMapper.toDomain(assertNotNull(database.gameDao().get(7)))
+        assertEquals(RoundDraft(Suit.HEARTS, mapOf(PlayerId(1) to 30)), game.draft)
+        assertEquals(EntryDraft.EMPTY, game.entry)
         database.close()
     }
 

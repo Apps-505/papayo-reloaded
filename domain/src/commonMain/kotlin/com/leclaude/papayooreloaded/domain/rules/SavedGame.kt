@@ -1,5 +1,6 @@
 package com.leclaude.papayooreloaded.domain.rules
 
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 
 /** Fin d'une partie : date (en millisecondes) et arrêt manuel ou cible atteinte. */
@@ -12,6 +13,7 @@ data class FinishState(val at: Long, val manual: Boolean)
  * @property setup paramètres à la création ; ceux en vigueur sont dans [progress] (`progress.setup`).
  * @property changes changements de paramètres en cours de partie (voir [GameEditing]).
  * @property draft saisie du début de la manche en cours (couleur du Papayoo, paris).
+ * @property entry saisie de fin de la manche en cours, pas encore validée ; absente des sauvegardes.
  * @property lastActivityAt dernière utilisation (création, reprise, début de manche, manche ajoutée,
  *   corrigée ou supprimée) ; jamais avant [createdAt].
  */
@@ -26,10 +28,14 @@ data class SavedGame(
     val draft: RoundDraft = RoundDraft.EMPTY,
     val lastActivityAt: Long = createdAt,
     val changes: List<SetupChange> = emptyList(),
+    val entry: EntryDraft = EntryDraft.EMPTY,
 ) {
     val progress: GameProgress by lazy { GameEngine.progress(setup, records, target, changes) }
 
     val isFinished: Boolean get() = finish != null
+
+    /** Vrai si quelque chose est déjà saisi pour la manche en cours (début ou fin de manche). */
+    val isRoundStarted: Boolean get() = !draft.isEmpty || !entry.isEmpty
 }
 
 /** Règles de fin, de reprise et de duplication d'une partie. */

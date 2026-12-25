@@ -4,11 +4,19 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
+### Ajouté
+
+- Saisie de fin de manche : ce qui est tapé (points, Papayoo, Payoo 1, mode Détail) est enregistré au fur et à mesure. On le retrouve en revenant sur l'écran, après la fermeture de l'appli ou le rechargement de la page. La saisie est effacée quand la manche est validée. Une correction non validée n'est pas gardée, et les sauvegardes exportées ne contiennent pas cette saisie.
+
 ### Modifié
 
 - Design commun aux applis d'Apps-505 : fond vert très pâle, cartes blanches, affichage sombre plus chaud ; les couleurs ne suivent plus le fond d'écran du téléphone (ADR 0025).
 - Accueil sans partie : une illustration et une explication accompagnent le bouton « Nouvelle partie ».
 - Textes en français plus neutres, sans « vous ».
+
+### Corrigé
+
+- Version web : après un rechargement de la page pendant la saisie, « Valider la manche » enregistrait la manche mais laissait l'écran de saisie ouvert. La partie s'affiche maintenant.
 
 ## [0.1.0] - 2026-12-25
 

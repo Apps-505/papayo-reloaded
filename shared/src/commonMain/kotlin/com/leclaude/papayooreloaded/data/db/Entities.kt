@@ -58,6 +58,8 @@ data class GameEntity(
     @ColumnInfo(name = "draft_papayoo_suit") val draftPapayooSuit: String? = null,
     /** Dernière utilisation (millisecondes) ; 0 (parties d'avant la version 3 du schéma) : inconnue. */
     @ColumnInfo(name = "last_activity_at", defaultValue = "0") val lastActivityAt: Long = 0,
+    /** Fin de manche en cours saisie en mode détaillé. */
+    @ColumnInfo(name = "draft_detailed", defaultValue = "0") val draftDetailed: Boolean = false,
 )
 
 /** Place d'un joueur autour de la table : `seat` croît dans le sens des aiguilles d'une montre. */
@@ -188,6 +190,40 @@ data class DraftBetEntity(
     @ColumnInfo(name = "game_id") val gameId: Long,
     @ColumnInfo(name = "player_id") val playerId: Long,
     val bet: Int,
+)
+
+/** Saisie de fin de manche d'un joueur, pas encore validée (`EntryDraft`). */
+@Entity(
+    tableName = "draft_scores",
+    primaryKeys = ["game_id", "player_id"],
+    foreignKeys = [
+        ForeignKey(
+            entity = GameEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["game_id"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+        ForeignKey(
+            entity = PlayerEntity::class,
+            parentColumns = ["id"],
+            childColumns = ["player_id"],
+            onDelete = ForeignKey.RESTRICT,
+        ),
+    ],
+    indices = [Index("player_id")],
+)
+data class DraftScoreEntity(
+    @ColumnInfo(name = "game_id") val gameId: Long,
+    @ColumnInfo(name = "player_id") val playerId: Long,
+    /** Points des plis (saisie rapide) ; null : pas encore saisis. */
+    @ColumnInfo(name = "trick_points") val trickPoints: Int?,
+    @ColumnInfo(name = "has_papayoo") val hasPapayoo: Boolean,
+    @ColumnInfo(name = "has_payoo_one") val hasPayooOne: Boolean,
+    /** Payoos cochés (saisie détaillée) : le bit n vaut 1 si le Payoo n est coché. */
+    val payoos: Int,
+    @ColumnInfo(name = "has_detail_papayoo") val hasDetailPapayoo: Boolean,
+    /** Joueur affiché en saisie détaillée. */
+    @ColumnInfo(name = "is_detail_player") val isDetailPlayer: Boolean,
 )
 
 /** Une seule ligne (id 0) : réglages de l'application. */

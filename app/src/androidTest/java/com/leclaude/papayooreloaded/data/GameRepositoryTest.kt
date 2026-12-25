@@ -7,6 +7,7 @@ import com.leclaude.papayooreloaded.data.repository.DefaultPlayerRepository
 import com.leclaude.papayooreloaded.domain.model.BetPenalty
 import com.leclaude.papayooreloaded.domain.model.BetVariant
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.PassRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
@@ -177,6 +178,56 @@ class GameRepositoryTest {
         assertEquals(mapOf(seating[1] to 20), game(id).draft.bets)
         games.addRound(id, round(100, 50, 100))
         assertEquals(RoundDraft.EMPTY, game(id).draft)
+    }
+
+    @Test
+    fun theRoundEntryIsKeptUntilTheRoundIsAdded() = runTest {
+        val id = games.createGame(seating, 300, VariantChoice(enabled = true, variants = variants))
+        val entry = EntryDraft(
+            detailed = true,
+            trickPoints = mapOf(seating[0] to 0, seating[1] to 120),
+            papayooHolder = seating[1],
+            payooOneHolder = seating[0],
+            payoos = mapOf(seating[1] to setOf(1, 7, 20), seating[2] to setOf(2)),
+            detailPapayooHolder = seating[2],
+            detailPlayer = seating[1],
+        )
+        games.saveEntry(id, entry)
+        assertEquals(entry, game(id).entry)
+        // Le début de manche s'enregistre à part, sans toucher à la fin.
+        games.saveDraft(id, RoundDraft(papayooSuit = Suit.HEARTS))
+        assertEquals(entry, game(id).entry)
+        // Une copie ne reprend pas la manche en cours.
+        assertEquals(EntryDraft.EMPTY, game(games.duplicateGame(id, null)).entry)
+        // Changer la cible garde la saisie, changer le donneur l'efface.
+        val edit = GameEdit(seating, variants, seating[0], DealerRotation.CLOCKWISE, 400, emptyMap())
+        games.editGame(id, edit)
+        assertEquals(entry, game(id).entry)
+        games.editGame(id, edit.copy(nextDealer = seating[1]))
+        assertEquals(EntryDraft.EMPTY, game(id).entry)
+
+        games.saveEntry(id, entry)
+        games.addRound(id, round(100, 50, 100))
+        assertEquals(EntryDraft.EMPTY, game(id).entry)
+    }
+
+    @Test
+    fun deletingARoundErasesTheEntryOfAPlayerWhoNoLongerPlays() = runTest {
+        val id = games.createGame(seating, 300, VariantChoice(enabled = true, variants = variants))
+        games.addRound(id, round(100, 50, 100))
+        games.saveEntry(id, EntryDraft(detailed = true, trickPoints = mapOf(seating[0] to 10)))
+        games.deleteLastRound(id)
+        assertEquals(mapOf(seating[0] to 10), game(id).entry.trickPoints)
+
+        games.addRound(id, round(100, 50, 100))
+        val sam = players.addPlayer("Sam").getOrThrow().id
+        games.editGame(
+            id,
+            GameEdit(seating + sam, Variants.NONE, sam, DealerRotation.CLOCKWISE, 300, mapOf(sam to 83)),
+        )
+        games.saveEntry(id, EntryDraft(detailed = true, trickPoints = mapOf(sam to 10)))
+        games.deleteLastRound(id)
+        assertEquals(EntryDraft.EMPTY, game(id).entry)
     }
 
     @Test

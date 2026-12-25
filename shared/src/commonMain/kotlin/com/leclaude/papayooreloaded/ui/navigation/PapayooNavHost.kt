@@ -219,7 +219,12 @@ private fun androidx.navigation.NavGraphBuilder.gameScreens(navController: NavHo
         val gameId = entry.toRoute<RoundEntryDestination>().gameId
         RoundEntryRoute(
             onBack = { navController.popBackStack() },
-            onSaved = { navController.popBackStack(GameDestination(gameId), inclusive = false) },
+            onSaved = {
+                // Page rechargée sur cet écran : la partie n'est pas dans la pile, il faut l'ouvrir.
+                if (!navController.popBackStack(GameDestination(gameId), inclusive = false)) {
+                    navController.navigate(GameDestination(gameId)) { popUpTo(HomeDestination) }
+                }
+            },
         )
     }
 }

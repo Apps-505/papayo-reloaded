@@ -11,6 +11,7 @@ import com.leclaude.papayooreloaded.domain.fixtures.round5
 import com.leclaude.papayooreloaded.domain.model.BetPenalty
 import com.leclaude.papayooreloaded.domain.model.BetVariant
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.PassRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
@@ -193,6 +194,10 @@ class GameEditingTest {
         // La cible ne touche pas au début de manche.
         assertEquals(started.draft, GameEditing.draftAfter(edit(variants = bets, target = 400), started))
         assertEquals(RoundDraft.EMPTY, GameEditing.draftAfter(edit(players = FOUR_PLAYERS), started))
+        val entered = game.copy(entry = EntryDraft(trickPoints = mapOf(CAMILLE to 20)))
+        assertTrue(entered.isRoundStarted)
+        assertEquals(entered.entry, GameEditing.entryAfter(edit(variants = bets, target = 400), entered))
+        assertEquals(EntryDraft.EMPTY, GameEditing.entryAfter(edit(players = FOUR_PLAYERS), entered))
         assertFalse(GameEditing.keepsDraft(edit(dealer = SAM), started))
         assertFalse(GameEditing.keepsDraft(edit(rotation = DealerRotation.COUNTERCLOCKWISE), started))
     }

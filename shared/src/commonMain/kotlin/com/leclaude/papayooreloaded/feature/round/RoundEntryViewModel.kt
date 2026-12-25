@@ -5,6 +5,7 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.leclaude.papayooreloaded.data.repository.GameRepository
 import com.leclaude.papayooreloaded.data.repository.PlayerRepository
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.model.Variants
@@ -12,14 +13,19 @@ import com.leclaude.papayooreloaded.domain.rules.RoundRules
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import com.leclaude.papayooreloaded.feature.game.GameViewModel
 import com.leclaude.papayooreloaded.ui.components.digitsOnly
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.filterNotNull
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Saisie de fin de manche.
@@ -54,6 +60,10 @@ class RoundEntryViewModel(
 
     private val form = MutableStateFlow<RoundEntryForm?>(null)
     private val saveState = MutableStateFlow(SaveState())
+
+    /** Enregistrement au fil de la saisie d'une nouvelle manche ; null en correction. */
+    private var autoSave: Job? = null
+    private var savedDraft: EntryDraft? = null
 
     val uiState: StateFlow<RoundEntryUiState> =
         combine(gameRepository.observeGame(gameId), playerRepository.observePlayers(), form, saveState) {
@@ -96,8 +106,28 @@ class RoundEntryViewModel(
     init {
         viewModelScope.launch {
             val game = gameRepository.observeGame(gameId).first() ?: return@launch
-            val initial = sourceRecord(game)?.let(RoundEntryForm::from) ?: RoundEntryForm()
-            form.value = initial.copy(detailPlayer = rules(game).players.first())
+            val initial = sourceRecord(game)?.let { RoundEntryForm.from(it) } ?: RoundEntryForm.from(game.entry)
+            val ready = initial.copy(detailPlayer = initial.detailPlayer ?: rules(game).players.first())
+            savedDraft = ready.toDraft()
+            form.value = ready
+            startAutoSave()
+        }
+    }
+
+    /**
+     * Enregistre la saisie à chaque modification. Une correction n'est pas concernée : la manche enregistrée reste
+     * intacte tant qu'elle n'est pas validée.
+     */
+    private fun startAutoSave() {
+        if (editNumber > 0) return
+        autoSave = viewModelScope.launch {
+            form.filterNotNull().collect { current ->
+                val draft = current.toDraft()
+                if (draft == savedDraft) return@collect
+                // Quitter l'écran juste après une frappe ne doit pas la perdre.
+                withContext(NonCancellable) { gameRepository.saveEntry(gameId, draft) }
+                savedDraft = draft
+            }
         }
     }
 
@@ -143,6 +173,8 @@ class RoundEntryViewModel(
         if (input == null || saveState.value.saving || saveState.value.saved) return
         saveState.value = SaveState(saving = true)
         viewModelScope.launch {
+            // Une saisie enregistrée après la validation reviendrait dans la manche suivante.
+            autoSave?.cancelAndJoin()
             val result = runCatching {
                 if (editNumber > 0) {
                     gameRepository.replaceRound(gameId, editNumber, input)
@@ -151,6 +183,7 @@ class RoundEntryViewModel(
                 }
             }
             saveState.value = SaveState(saving = false, saved = result.isSuccess)
+            if (result.isFailure) startAutoSave()
         }
     }
 
