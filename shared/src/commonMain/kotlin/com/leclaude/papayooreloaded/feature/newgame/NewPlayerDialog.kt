@@ -64,10 +64,10 @@ fun NewPlayerDialog(
                 IconButton(
                     onClick = { picking = true },
                     modifier = Modifier
-                        .size(56.dp)
+                        .size(68.dp)
                         .semantics { contentDescription = change },
                 ) {
-                    PlayerAvatar(name = name, colorIndex = 0, size = 52.dp, icon = icon)
+                    PlayerAvatar(name = name, colorIndex = 0, size = 64.dp, icon = icon)
                 }
                 OutlinedTextField(
                     value = name,

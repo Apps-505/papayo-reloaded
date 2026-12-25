@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
@@ -25,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.leclaude.papayooreloaded.domain.model.BetPenalty
 import com.leclaude.papayooreloaded.domain.model.BetVariant
@@ -63,6 +61,8 @@ import com.leclaude.papayooreloaded.resources.variant_rotation_no_pass
 import com.leclaude.papayooreloaded.resources.variant_rotation_progressive
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
+import com.leclaude.papayooreloaded.ui.components.digitsOnly
+import com.leclaude.papayooreloaded.ui.components.numberKeyboard
 import org.jetbrains.compose.resources.stringResource
 
 /** Variantes : interrupteur général, puis le réglage de chacune. */
@@ -195,12 +195,12 @@ private fun PenaltyPointsField(points: Int, onPoints: (Int) -> Unit) {
     OutlinedTextField(
         value = text,
         onValueChange = { value ->
-            text = value
-            value.trim().toIntOrNull()?.takeIf { it in 0..PapayooDeck.ROUND_TOTAL }?.let(onPoints)
+            text = digitsOnly(value, MAX_PENALTY_DIGITS)
+            text.toIntOrNull()?.takeIf { it in 0..PapayooDeck.ROUND_TOTAL }?.let(onPoints)
         },
         label = { Text(stringResource(Res.string.variant_bet_penalty_points)) },
         singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        keyboardOptions = numberKeyboard,
         modifier = Modifier.width(PENALTY_FIELD_WIDTH.dp),
     )
 }
@@ -287,3 +287,5 @@ private fun cycleLabels(rotation: PassRotation, playerCount: Int): List<String> 
 private const val LEFT_RIGHT = 2
 private const val LEFT_RIGHT_WITH_NO_PASS = 3
 private const val PENALTY_FIELD_WIDTH = 180
+
+private const val MAX_PENALTY_DIGITS = 3

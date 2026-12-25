@@ -66,6 +66,19 @@ class RoundScreenshotTest : ScreenshotTest() {
     }
 
     @Test
+    fun totalEntrySuggestion() = capture("round_entry_suggestion") {
+        val form = RoundEntryForm(totals = ids.take(4).zip(listOf("15", "52", "6", "169")).toMap())
+        RoundEntryScreen(RoundEntryUiState(loading = false, entry = entry(form)), RoundEntryActions())
+    }
+
+    @Test
+    @Config(qualifiers = "fr-w411dp-h891dp-night-xxhdpi")
+    fun totalEntryExcess() = capture("round_entry_excess_fr_dark") {
+        val form = RoundEntryForm(totals = ids.take(4).zip(listOf("15", "52", "26", "169")).toMap())
+        RoundEntryScreen(RoundEntryUiState(loading = false, entry = entry(form)), RoundEntryActions())
+    }
+
+    @Test
     fun detailEntry() = capture("round_entry_detail") {
         val form = RoundEntryForm(
             mode = EntryMode.DETAIL,

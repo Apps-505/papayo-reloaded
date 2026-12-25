@@ -1,6 +1,7 @@
 package com.leclaude.papayooreloaded.feature.round
 
 import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -14,20 +15,26 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Card
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.focus.onFocusChanged
+import androidx.compose.ui.platform.LocalFocusManager
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -37,6 +44,7 @@ import com.leclaude.papayooreloaded.domain.rules.PapayooDeck
 import com.leclaude.papayooreloaded.domain.rules.RoundError
 import com.leclaude.papayooreloaded.feature.game.signed
 import com.leclaude.papayooreloaded.resources.Res
+import com.leclaude.papayooreloaded.resources.entry_accept_suggestion
 import com.leclaude.papayooreloaded.resources.entry_bet_lost
 import com.leclaude.papayooreloaded.resources.entry_bet_won
 import com.leclaude.papayooreloaded.resources.entry_bets_hint
@@ -53,6 +61,7 @@ import com.leclaude.papayooreloaded.resources.entry_points_label
 import com.leclaude.papayooreloaded.resources.entry_result_label
 import com.leclaude.papayooreloaded.resources.entry_who_took
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
+import com.leclaude.papayooreloaded.ui.components.numberKeyboard
 import com.leclaude.papayooreloaded.ui.theme.ScoreTextStyle
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -115,18 +124,49 @@ internal fun TotalsCard(entry: RoundEntryUi, onTotal: (PlayerId, String) -> Unit
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
                     }
-                    OutlinedTextField(
+                    TotalField(
+                        name = seat.name,
                         value = entry.form.totals[seat.id].orEmpty(),
-                        onValueChange = { onTotal(seat.id, it) },
-                        singleLine = true,
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
-                        modifier = Modifier
-                            .width(FIELD_WIDTH.dp)
-                            .semantics { contentDescription = seat.name },
+                        suggestion = entry.evaluation.suggestions[seat.id],
+                        onValue = { onTotal(seat.id, it) },
                     )
                     ResultText(entry, seat.id)
                 }
             }
+        }
+    }
+}
+
+/** Points d'un joueur ; [suggestion] s'affiche en gris dans la case vide, et un appui la valide. */
+@Composable
+private fun TotalField(name: String, value: String, suggestion: Int?, onValue: (String) -> Unit) {
+    val focusManager = LocalFocusManager.current
+    var focused by remember { mutableStateOf(false) }
+    Box {
+        OutlinedTextField(
+            value = value,
+            onValueChange = onValue,
+            singleLine = true,
+            placeholder = suggestion?.let { { Text(it.toString()) } },
+            keyboardOptions = numberKeyboard,
+            modifier = Modifier
+                .width(FIELD_WIDTH.dp)
+                .onFocusChanged { focused = it.isFocused }
+                .semantics { contentDescription = name },
+        )
+        // Case en cours de saisie : on laisse taper, sans valider la proposition.
+        if (suggestion != null && !focused) {
+            val description = stringResource(Res.string.entry_accept_suggestion, name, suggestion)
+            Box(
+                modifier = Modifier
+                    .matchParentSize()
+                    .clip(OutlinedTextFieldDefaults.shape)
+                    .clickable(role = Role.Button) {
+                        focusManager.clearFocus()
+                        onValue(suggestion.toString())
+                    }
+                    .semantics { contentDescription = description },
+            )
         }
     }
 }
@@ -234,7 +274,7 @@ internal fun BetsCard(entry: RoundEntryUi, onBet: (PlayerId, String) -> Unit) {
                         onValueChange = { onBet(seat.id, it) },
                         singleLine = true,
                         placeholder = { Text("–") },
-                        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                        keyboardOptions = numberKeyboard,
                         modifier = Modifier
                             .width(FIELD_WIDTH.dp)
                             .semantics { contentDescription = seat.name },

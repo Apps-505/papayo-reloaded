@@ -43,7 +43,7 @@ fun PlayerAvatar(
     name: String,
     colorIndex: Int,
     modifier: Modifier = Modifier,
-    size: Dp = 32.dp,
+    size: Dp = 40.dp,
     icon: String? = LocalPlayerIcons.current[name],
 ) {
     val playerIcon = PlayerIcons.find(icon)
@@ -71,4 +71,4 @@ fun PlayerAvatar(
 }
 
 private const val AVATAR_TEXT_RATIO = 0.42f
-private const val AVATAR_ICON_RATIO = 0.68f
+private const val AVATAR_ICON_RATIO = 0.78f

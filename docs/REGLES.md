@@ -88,8 +88,10 @@ Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la part
 
 - Le début de manche (couleur du Papayoo, paris) est enregistré au fil de la saisie ; il est effacé quand la manche est validée.
 - Fin de manche, deux modes :
-  - saisie rapide : points des plis de chacun ;
+  - saisie rapide : points des plis de chacun (chiffres seulement, clavier numérique) ;
   - saisie détaillée : Payoos et Papayoo cochés par joueur.
+- **Points restants** : un compteur au-dessus de la saisie part de 250 et descend jusqu'à 0 (« Reste : 177 »). Il reste visible quand l'écran défile. En cas de dépassement : « 12 points de trop ».
+- **Dernier score** (saisie rapide) : quand il ne manque qu'un joueur, les points restants s'affichent en gris dans sa case ; un appui les valide. Si les 250 points sont atteints et que plusieurs cases sont vides, 0 est proposé dans chacune. Rien n'est rempli sans appui, et rien n'est proposé en cas de dépassement.
 - Toute manche enregistrée peut être corrigée : points, détenteurs, paris.
 - La dernière manche peut être supprimée. Un changement de paramètres prévu après elle est supprimé aussi.
 
