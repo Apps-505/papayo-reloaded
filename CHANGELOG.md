@@ -4,6 +4,10 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
+### Projet
+
+- Essais sur iPhone simulé : seulement avant une publication ou pour le code propre au web, simulateur démarré pendant la compilation, second essai sans redémarrage en cas d'échec (ADR 0027). Aucun effet sur l'application.
+
 ## [0.1.0] - 2026-12-25
 
 Première version publiée, en version d'essai.
