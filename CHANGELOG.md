@@ -18,6 +18,7 @@ Première version publiée, en version d'essai.
 - Hook de rappel : l'agent reçoit les règles communes au moment où son action en relève. Aucun effet sur l'application.
 - Essais sur téléphones simulés, à la demande : une partie complète jouée dans Safari sur iPhone, dans Chrome et dans l'appli sur Android (ADR 0024).
 - Essais sur téléphones simulés lancés par l'agent avant de fusionner une PR à risque (base, sauvegardes, version web, dépendance majeure) et avant chaque publication (`AGENTS.md`).
+- Essais sur iPhone simulé : seulement avant une publication ou pour le code propre au web, simulateur démarré pendant la compilation, trois minutes pour le premier chargement, partie rejouée une fois si le simulateur tombe en panne (ADR 0027). Aucun effet sur l'application.
 - CI : le tri des vérifications utiles sur une PR passe dans une action partagée d'Apps-505/standards, sans changement de comportement (ADR 0023).
 - Fichiers communs aux applis d'Apps-505, copiés du repo standards et comparés par la CI : hook de démarrage, procédures pour les agents (`.claude/skills/`), modèle de PR, formulaire d'évolution, modèle d'ADR. Formulaire de bug aligné entre les applis.
 - La CI refuse tout avertissement du compilateur Kotlin ; la compilation locale les signale sans échouer.
