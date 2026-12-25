@@ -22,7 +22,7 @@ Une fois installée, l'appli apparaît sous le nom **Papayoo +** sur l'écran d'
 2. **Nouvelle partie** :
    - touchez les joueurs connus pour les placer, ou « Nouveau joueur » ;
    - placez-les dans le sens des aiguilles d'une montre (glisser la poignée ≡) ;
-   - touchez l'icône cartes du joueur qui distribue en premier, puis choisissez le sens de rotation ;
+   - touchez l'icône cartes (éventail) du joueur qui distribue en premier : elle devient orange et « Donneur » s'affiche sous son nom ; puis choisissez le sens de rotation ;
    - choisissez le score cible et les variantes, puis « Commencer la partie ».
 3. **Partie** → « Lancer la manche ».
 4. **Début de manche** : l'écran indique qui distribue et à qui chacun donne ses cartes. Touchez la couleur donnée par le dé (ou « Lancer le dé »), et notez les paris. Tout est enregistré aussitôt : on peut fermer l'application pendant la manche.

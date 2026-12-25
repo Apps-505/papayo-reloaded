@@ -11,6 +11,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 ### Modifié
 
 - Design commun aux applis d'Apps-505 : fond vert très pâle, cartes blanches, affichage sombre plus chaud ; les couleurs ne suivent plus le fond d'écran du téléphone (ADR 0025).
+- Donneur : nouvelle icône (cartes en éventail), pleine et orange pour le donneur, avec la mention « Donneur » sous son nom. L'explication du choix est au-dessus des joueurs, et l'icône accompagne le nom du donneur sur l'écran de la partie et au début de la manche.
 - Accueil sans partie : une illustration et une explication accompagnent le bouton « Nouvelle partie ».
 - Textes en français plus neutres, sans « vous ».
 

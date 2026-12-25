@@ -45,7 +45,6 @@ import com.leclaude.papayooreloaded.resources.action_delete
 import com.leclaude.papayooreloaded.resources.action_finish
 import com.leclaude.papayooreloaded.resources.back
 import com.leclaude.papayooreloaded.resources.edit_game
-import com.leclaude.papayooreloaded.resources.game_dealer
 import com.leclaude.papayooreloaded.resources.game_finish_confirm_text
 import com.leclaude.papayooreloaded.resources.game_finish_confirm_title
 import com.leclaude.papayooreloaded.resources.game_finish_now
@@ -65,6 +64,7 @@ import com.leclaude.papayooreloaded.resources.ic_edit
 import com.leclaude.papayooreloaded.resources.ic_undo
 import com.leclaude.papayooreloaded.resources.points_remaining
 import com.leclaude.papayooreloaded.resources.rounds_count
+import com.leclaude.papayooreloaded.ui.components.DealerLine
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.format.Dates
@@ -335,13 +335,7 @@ private fun NextRoundButtons(game: GameUi, onNextRound: () -> Unit, onFinish: ()
                 style = MaterialTheme.typography.labelLarge,
             )
         }
-        Text(
-            text = stringResource(Res.string.game_dealer, game.nextDealer),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.fillMaxWidth(),
-        )
+        DealerLine(game.nextDealer, modifier = Modifier.align(Alignment.CenterHorizontally))
         if (game.rounds.isNotEmpty()) {
             OutlinedButton(
                 onClick = onFinish,

@@ -101,6 +101,7 @@
     <string name="game_undo">Delete the last round</string>
     <string name="game_undo_confirm_text">This deletes round %1$d.</string>
     <string name="game_finished">Game over</string>
+    <string name="dealer">Dealer</string>
     <string name="game_dealer">Dealer: %1$s</string>
     <string name="game_chart_description">Cumulative scores after each round</string>
     <string name="action_delete">Delete</string>

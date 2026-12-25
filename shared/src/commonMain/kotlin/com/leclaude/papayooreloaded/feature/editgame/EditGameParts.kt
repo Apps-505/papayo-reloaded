@@ -63,7 +63,9 @@ import com.leclaude.papayooreloaded.resources.players_count
 import com.leclaude.papayooreloaded.resources.rotation_clockwise
 import com.leclaude.papayooreloaded.resources.rotation_counterclockwise
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
+import com.leclaude.papayooreloaded.ui.components.DealerHint
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
+import com.leclaude.papayooreloaded.ui.components.SeatName
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.components.numberKeyboard
 import org.jetbrains.compose.resources.painterResource
@@ -81,6 +83,7 @@ internal fun PlayersIntro(defaultArrival: Int) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        DealerHint(stringResource(Res.string.edit_game_dealer_hint))
     }
 }
 
@@ -152,7 +155,7 @@ private fun SeatRow(
                     modifier = Modifier.width(16.dp),
                 )
                 PlayerAvatar(name = player.name, colorIndex = seat.colorIndex)
-                Text(text = player.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                SeatName(player.name, isDealer, modifier = Modifier.weight(1f))
                 DealerButton(
                     name = player.name,
                     selected = isDealer,
@@ -248,11 +251,6 @@ internal fun DealingCard(edit: EditGameUi, actions: EditGameActions) {
             },
             style = MaterialTheme.typography.labelLarge,
             color = if (dealer == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-        )
-        Text(
-            text = stringResource(Res.string.edit_game_dealer_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         ChoiceRow(
             options = listOf(

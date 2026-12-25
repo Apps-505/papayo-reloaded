@@ -2,7 +2,6 @@ package com.leclaude.papayooreloaded.feature.newgame
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -16,17 +15,15 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.resources.Res
-import com.leclaude.papayooreloaded.resources.ic_cards
 import com.leclaude.papayooreloaded.resources.new_game_dealer_button
 import com.leclaude.papayooreloaded.resources.new_game_dealer_first
-import com.leclaude.papayooreloaded.resources.new_game_dealer_hint
 import com.leclaude.papayooreloaded.resources.new_game_dealer_missing
 import com.leclaude.papayooreloaded.resources.new_game_dealer_title
 import com.leclaude.papayooreloaded.resources.rotation_clockwise
 import com.leclaude.papayooreloaded.resources.rotation_counterclockwise
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
+import com.leclaude.papayooreloaded.ui.components.DealerIcon
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
-import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 
 /**
@@ -48,11 +45,7 @@ internal fun DealerButton(
             this.selected = selected
         },
     ) {
-        Icon(
-            painterResource(Res.drawable.ic_cards),
-            contentDescription = null,
-            tint = if (selected) MaterialTheme.colorScheme.secondary else MaterialTheme.colorScheme.onSurfaceVariant,
-        )
+        DealerIcon(selected)
     }
 }
 
@@ -66,11 +59,6 @@ internal fun DealingSection(dealerName: String?, rotation: DealerRotation, onRot
                 ?: stringResource(Res.string.new_game_dealer_missing),
             style = MaterialTheme.typography.labelLarge,
             color = if (dealerName == null) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.primary,
-        )
-        Text(
-            text = stringResource(Res.string.new_game_dealer_hint),
-            style = MaterialTheme.typography.bodySmall,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
         ChoiceRow(
             options = listOf(
