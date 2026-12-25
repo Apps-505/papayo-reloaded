@@ -43,7 +43,7 @@ data class EditSeatUi(
  *
  * @property nextRound numéro de la manche à partir de laquelle la modification vaut.
  * @property roundStarted une manche est commencée (couleur du Papayoo ou paris saisis).
- * @property erasesDraft la modification effacera ce début de manche (joueurs, ordre, donneur ou sens changent).
+ * @property erasesDraft la modification effacera la saisie de cette manche (joueurs, ordre, donneur ou sens changent).
  * @property minimumTarget plus petite cible acceptée.
  * @property defaultArrival score d'arrivée proposé (moyenne des scores).
  */
@@ -162,8 +162,8 @@ object EditGameLogic {
             targetValid = NewGameUiState.parseTarget(form.target)?.let { it >= minimumTarget } == true,
             variantChoice = form.variantChoice,
             defaultArrival = defaultArrival,
-            roundStarted = !game.draft.isEmpty,
-            erasesDraft = !game.draft.isEmpty && edit != null && !GameEditing.keepsDraft(edit, game),
+            roundStarted = game.isRoundStarted,
+            erasesDraft = game.isRoundStarted && edit != null && !GameEditing.keepsDraft(edit, game),
             errors = errors,
         )
     }

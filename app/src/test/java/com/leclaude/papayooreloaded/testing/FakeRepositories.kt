@@ -7,6 +7,7 @@ import com.leclaude.papayooreloaded.data.settings.BackupSettings
 import com.leclaude.papayooreloaded.data.settings.SettingsRepository
 import com.leclaude.papayooreloaded.data.settings.ThemeMode
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
@@ -86,10 +87,16 @@ class FakeGameRepository(
         update(gameId) { it.copy(draft = draft) }
     }
 
+    override suspend fun saveEntry(gameId: Long, entry: EntryDraft) = update(gameId) { it.copy(entry = entry) }
+
     override suspend fun lastVariantChoice(): VariantChoice = lastChoice
 
     override suspend fun addRound(gameId: Long, input: RoundInput) = update(gameId) { game ->
-        game.copy(records = game.records + RoundRecord(input, game.target), draft = RoundDraft.EMPTY)
+        game.copy(
+            records = game.records + RoundRecord(input, game.target),
+            draft = RoundDraft.EMPTY,
+            entry = EntryDraft.EMPTY,
+        )
     }
 
     override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = update(gameId) { game ->
@@ -112,6 +119,7 @@ class FakeGameRepository(
             changes = game.changes.filter { it.beforeRound != next } + listOfNotNull(GameEditing.change(edit, game)),
             target = edit.target,
             draft = GameEditing.draftAfter(edit, game),
+            entry = GameEditing.entryAfter(edit, game),
         )
     }
 
@@ -133,6 +141,7 @@ class FakeGameRepository(
             sourceGameId = gameId,
             records = game.records.map { it.copy(inherited = true) },
             draft = RoundDraft.EMPTY,
+            entry = EntryDraft.EMPTY,
         )
         games.value = listOf(copy) + games.value
         return copy.id

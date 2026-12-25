@@ -1,6 +1,7 @@
 package com.leclaude.papayooreloaded.domain.rules
 
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.Variants
@@ -141,4 +142,8 @@ object GameEditing {
         edit.variants.bet == null -> game.draft.copy(bets = emptyMap())
         else -> game.draft
     }
+
+    /** Saisie de fin de manche à garder après la modification : même règle que le début de manche. */
+    fun entryAfter(edit: GameEdit, game: SavedGame): EntryDraft =
+        if (keepsDraft(edit, game)) game.entry else EntryDraft.EMPTY
 }

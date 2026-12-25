@@ -191,7 +191,7 @@ export async function play(phone, server) {
                 await sleep(1000)
             }
         })
-        await step('Recharger la page garde l\'écran ouvert', async () => {
+        const reload = async () => {
             await phone.evaluate('window.beforeReload = true; setTimeout(() => location.reload(), 200)')
             // Attendre la nouvelle page : un téléphone lent affiche encore l'ancienne pendant quelques secondes.
             const deadline = Date.now() + 90000
@@ -199,7 +199,27 @@ export async function play(phone, server) {
                 if (Date.now() > deadline) throw new Error('page non rechargée')
                 await sleep(500)
             }
+        }
+        await step('Recharger la page garde l\'écran ouvert', async () => {
+            await reload()
             await see('Lancer la manche 2', { timeout: 60000 })
+        })
+        await step('Une saisie non validée survit au rechargement', async () => {
+            await tap('Lancer la manche 2', { role: 'button' })
+            await tap('Manche jouée : saisir les points', { role: 'button' })
+            await tap('Alice', { role: 'textbox' })
+            await phone.type('70')
+            await see(/^Reste : 180/)
+            await phone.hideKeyboard?.()
+            await reload()
+            await see(/^Reste : 180/, { timeout: 60000 })
+            // Terminer la saisie : la manche s'enregistre et la partie s'ouvre.
+            await tap('Bruno', { role: 'textbox' })
+            await phone.type('90')
+            await phone.hideKeyboard?.()
+            await tap('Clara : mettre 90', { role: 'button' })
+            await tap('Valider la manche', { role: 'button' })
+            await find('Lancer la manche 3')
         })
     }
 

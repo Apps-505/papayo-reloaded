@@ -87,6 +87,7 @@ Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la part
 ## 5. Saisie et correction
 
 - Le début de manche (couleur du Papayoo, paris) est enregistré au fil de la saisie ; il est effacé quand la manche est validée.
+- La fin de manche est aussi enregistrée au fil de la saisie, dans les deux modes : on la retrouve en revenant sur l'écran, même après la fermeture de l'appli. Elle est effacée quand la manche est validée. Une correction non validée n'est pas gardée : la manche enregistrée reste intacte.
 - Fin de manche, deux modes :
   - saisie rapide : points des plis de chacun (chiffres seulement, clavier numérique) ;
   - saisie détaillée : Payoos et Papayoo cochés par joueur.
@@ -108,7 +109,7 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
   - **ordre autour de la table** : modifiable ; l'écart et la rotation du donneur suivent le nouvel ordre.
 - **Donneur et sens** : on choisit le donneur de la prochaine manche et le sens de rotation ; les donneurs des manches jouées ne changent pas.
 - **Cycle de l'écart** : il repart du début quand la rotation de l'écart ou le nombre de joueurs change ; sinon il continue.
-- **Manche commencée** : changer les joueurs, leur ordre, le donneur ou le sens efface son début (couleur du Papayoo, paris), après confirmation ; changer les variantes ou la cible le garde.
+- **Manche commencée** : changer les joueurs, leur ordre, le donneur ou le sens efface ce qui est saisi (couleur du Papayoo, paris, points), après confirmation ; changer les variantes ou la cible le garde.
 - **Trace** : une ligne dans le tableau des manches, avant la manche concernée (ex. « Avant la manche 5 : cible 350 → 500 ; Léa arrive (212 pts) »).
 - Deux modifications avant la même manche n'en font qu'une ; revenir aux paramètres d'avant la supprime.
 - Une partie dupliquée garde les changements de l'originale.
@@ -135,7 +136,7 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
 
 ## 7. Sauvegarde
 
-- Menu ⋮ de l'accueil : **Exporter dans un dossier** (sélecteur Android) ou **Partager une sauvegarde** (mail, messagerie, Drive…). Le fichier JSON contient tous les joueurs et toutes les parties, manches et début de manche en cours compris.
+- Menu ⋮ de l'accueil : **Exporter dans un dossier** (sélecteur Android) ou **Partager une sauvegarde** (mail, messagerie, Drive…). Le fichier JSON contient tous les joueurs et toutes les parties, manches et début de manche en cours compris (mais pas la saisie de fin de manche non validée).
 - **Importer une sauvegarde** : le fichier est entièrement vérifié avant tout changement ; un fichier abîmé, d'une autre appli ou d'une version plus récente est refusé, rien n'est importé.
   - **Anciennes sauvegardes** : une sauvegarde faite par une version précédente de l'appli (ou du site) reste toujours importable, même après une évolution du format.
   - Application vide : import direct.
@@ -168,6 +169,6 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
 - **Hors ligne** : une fois chargé, le site fonctionne sans réseau, icônes des joueurs comprises (toutes téléchargées à la première visite).
 - **Protection des données** : le site demande au navigateur de ne pas effacer ses données ; s'il refuse, un message discret, une seule fois sur l'accueil : « Pensez à sauvegarder régulièrement ». Il reste affiché jusqu'à l'appui sur OK, puis ne revient plus.
 - **Base impossible à ouvrir** (erreur, ou pas de réponse après 75 secondes) : l'appli est remplacée par le message « Impossible d'ouvrir vos parties », avec un bouton **Réessayer** qui recharge la page. Rien ne serait enregistré autrement.
-- **Affichage coupé par le navigateur** (mémoire insuffisante, retour d'arrière-plan, surtout sur iPhone) : la page se recharge seule et rouvre le même écran. Une saisie non validée est perdue.
+- **Affichage coupé par le navigateur** (mémoire insuffisante, retour d'arrière-plan, surtout sur iPhone) : la page se recharge seule et rouvre le même écran. La saisie d'une nouvelle manche est retrouvée ; une correction non validée est perdue.
 - **À propos** (menu ⋮, web et Android) : version, licences et politique de confidentialité ([`PRIVACY.md`](../PRIVACY.md)), ouverte dans le navigateur. Une fonction qui change les données utilisées, les autorisations ou l'accès à Internet met à jour `PRIVACY.md`, en français et en anglais, avec sa date.
 - **Nouvelle version** : bandeau « Nouvelle version disponible » avec un bouton Recharger, refermable ; la nouvelle version s'applique de toute façon à la prochaine ouverture.

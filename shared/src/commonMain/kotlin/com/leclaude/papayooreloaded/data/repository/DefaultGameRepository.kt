@@ -2,6 +2,7 @@ package com.leclaude.papayooreloaded.data.repository
 
 import androidx.room3.withWriteTransaction
 import com.leclaude.papayooreloaded.core.TimeSource
+import com.leclaude.papayooreloaded.data.db.EntryMapper
 import com.leclaude.papayooreloaded.data.db.GameDao
 import com.leclaude.papayooreloaded.data.db.GameEntity
 import com.leclaude.papayooreloaded.data.db.GameMapper
@@ -11,6 +12,7 @@ import com.leclaude.papayooreloaded.data.db.LastVariantsEntity
 import com.leclaude.papayooreloaded.data.db.PapayooDatabase
 import com.leclaude.papayooreloaded.data.db.VariantsMapper
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.RoundInput
@@ -88,6 +90,14 @@ class DefaultGameRepository(
         gameDao.touch(gameId, timeSource.now())
     }
 
+    override suspend fun saveEntry(gameId: Long, entry: EntryDraft) = database.withWriteTransaction {
+        val (_, game) = load(gameId)
+        require(!game.isFinished) { "La partie $gameId est terminée" }
+        require(game.progress.nextRound.players.containsAll(entry.players)) { "Saisie d'un joueur absent de la partie" }
+        replaceEntry(gameId, entry)
+        gameDao.touch(gameId, timeSource.now())
+    }
+
     override suspend fun lastVariantChoice(): VariantChoice = lastVariantsDao.get()
         ?.let { VariantChoice(enabled = it.enabled, variants = VariantsMapper.toDomain(it.variants)) }
         ?: VariantChoice.DEFAULT
@@ -102,8 +112,12 @@ class DefaultGameRepository(
             GameMapper.toScoreEntities(input),
         )
         gameDao.replaceDraft(gameId, suit = null, bets = emptyList())
+        replaceEntry(gameId, EntryDraft.EMPTY)
         gameDao.touch(gameId, timeSource.now())
-        saveFinish(details.game.copy(draftPapayooSuit = null), game.copy(records = game.records + record))
+        saveFinish(
+            details.game.copy(draftPapayooSuit = null, draftDetailed = false),
+            game.copy(records = game.records + record),
+        )
     }
 
     override suspend fun replaceRound(gameId: Long, number: Int, input: RoundInput) = finishing(gameId) {
@@ -133,7 +147,11 @@ class DefaultGameRepository(
         gameDao.deleteChangesFrom(gameId, last.round.number + 1)
         val changes = game.changes.filter { it.beforeRound <= last.round.number }
         gameDao.touch(gameId, timeSource.now())
-        saveFinish(details.game, game.copy(records = game.records.dropLast(1), changes = changes))
+        val updated = game.copy(records = game.records.dropLast(1), changes = changes)
+        // Les joueurs ont pu changer avec le changement supprimé : la saisie en cours ne vaut plus.
+        val keepsEntry = updated.progress.nextRound.players.containsAll(game.entry.players)
+        if (!keepsEntry) replaceEntry(gameId, EntryDraft.EMPTY)
+        saveFinish(if (keepsEntry) details.game else details.game.copy(draftDetailed = false), updated)
     }
 
     override suspend fun editGame(gameId: Long, edit: GameEdit) = database.withWriteTransaction {
@@ -151,6 +169,7 @@ class DefaultGameRepository(
         }
         gameDao.updateGame(details.game.copy(target = edit.target, draftPapayooSuit = draft.papayooSuit?.name))
         gameDao.replaceDraft(gameId, draft.papayooSuit?.name, GameMapper.toDraftBets(gameId, draft))
+        replaceEntry(gameId, GameEditing.entryAfter(edit, game))
         gameDao.touch(gameId, timeSource.now())
     }
 
@@ -186,6 +205,7 @@ class DefaultGameRepository(
                 finishedManually = false,
                 sourceGameId = gameId,
                 draftPapayooSuit = null,
+                draftDetailed = false,
             ),
             game.setup.players.map { it.value },
         )
@@ -214,6 +234,9 @@ class DefaultGameRepository(
         }
         gameDao.deleteGame(gameId)
     }
+
+    private suspend fun replaceEntry(gameId: Long, entry: EntryDraft) =
+        gameDao.replaceEntry(gameId, entry.detailed, EntryMapper.toEntities(gameId, entry))
 
     private suspend fun load(gameId: Long): Pair<GameWithDetails, SavedGame> {
         val details = requireNotNull(gameDao.get(gameId)) { "Partie $gameId introuvable" }

@@ -1,5 +1,6 @@
 package com.leclaude.papayooreloaded.feature.round
 
+import com.leclaude.papayooreloaded.domain.model.EntryDraft
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.Suit
@@ -36,7 +37,29 @@ data class RoundEntryForm(
 ) {
     val tally: CardTally get() = CardTally(payoos, detailPapayooHolder)
 
+    /** Saisie à enregistrer tant que la manche n'est pas validée. */
+    fun toDraft(): EntryDraft = EntryDraft(
+        detailed = mode == EntryMode.DETAIL,
+        trickPoints = parseNumbers(totals),
+        papayooHolder = papayooHolder,
+        payooOneHolder = payooOneHolder,
+        payoos = payoos.filterValues { it.isNotEmpty() },
+        detailPapayooHolder = detailPapayooHolder,
+        detailPlayer = detailPlayer,
+    )
+
     companion object {
+        /** Formulaire repris là où la saisie s'est arrêtée. */
+        fun from(draft: EntryDraft): RoundEntryForm = RoundEntryForm(
+            mode = if (draft.detailed) EntryMode.DETAIL else EntryMode.TOTAL,
+            totals = draft.trickPoints.mapValues { it.value.toString() },
+            papayooHolder = draft.papayooHolder,
+            payooOneHolder = draft.payooOneHolder,
+            payoos = draft.payoos,
+            detailPapayooHolder = draft.detailPapayooHolder,
+            detailPlayer = draft.detailPlayer,
+        )
+
         /** Formulaire pré-rempli pour corriger une manche enregistrée (saisie rapide). */
         fun from(record: RoundRecord): RoundEntryForm = RoundEntryForm(
             totals = record.input.trickPoints.mapValues { it.value.toString() },
@@ -46,6 +69,10 @@ data class RoundEntryForm(
         )
     }
 }
+
+/** Nombres tapés ; un champ vide (ou non numérique) est ignoré. */
+private fun parseNumbers(texts: Map<PlayerId, String>): Map<PlayerId, Int> =
+    texts.mapNotNull { (player, text) -> text.trim().toIntOrNull()?.let { player to it } }.toMap()
 
 /**
  * Évaluation d'une saisie.
@@ -83,7 +110,7 @@ object RoundEntryLogic {
                 papayooSuit = papayooSuit,
                 papayooHolder = if (form.mode == EntryMode.TOTAL) form.papayooHolder else form.detailPapayooHolder,
                 payooOneHolder = payooOneHolder(form, variants),
-                bets = form.bets?.let(::parseBets) ?: bets,
+                bets = form.bets?.let(::parseNumbers) ?: bets,
             )
         } else {
             null
@@ -97,10 +124,6 @@ object RoundEntryLogic {
             score = if (input != null && errors.isEmpty()) RoundScorer.score(input, players, variants) else null,
         )
     }
-
-    /** Paris saisis en correction : un champ vide (ou non numérique) signifie « pas de pari ». */
-    private fun parseBets(texts: Map<PlayerId, String>): Map<PlayerId, Int> =
-        texts.mapNotNull { (player, text) -> text.trim().toIntOrNull()?.let { player to it } }.toMap()
 
     private fun trickPoints(form: RoundEntryForm, players: List<PlayerId>): Map<PlayerId, Int> = when (form.mode) {
         EntryMode.TOTAL -> players.mapNotNull { player ->
