@@ -24,6 +24,12 @@ export const READ_SCREEN = `
     if (document.body) walk(document.body)
     return { elements: found, height: innerHeight, width: innerWidth }`
 
+// Clavier demandé par la case en cours de saisie, cherchée jusque dans les « shadow roots » de Compose.
+const FOCUSED_KEYBOARD = `
+    let element = document.activeElement
+    while (element?.shadowRoot?.activeElement) element = element.shadowRoot.activeElement
+    return element?.inputMode ?? ''`
+
 const COLLECT_ERRORS = `
     if (window.scenarioErrors) return
     window.scenarioErrors = []
@@ -148,13 +154,18 @@ export async function play(phone, server) {
     await step('Une manche saisie au clavier', async () => {
         await tap('Lancer la manche 1', { role: 'button' })
         await tap('Manche jouée : saisir les points', { role: 'button' })
-        for (const [name, points] of [['Alice', '100'], ['Bruno', '90'], ['Clara', '60']]) {
+        for (const [name, points] of [['Alice', '100'], ['Bruno', '90']]) {
             await tap(name, { role: 'textbox' })
             await phone.type(points)
+            // Une valeur inconnue du navigateur (« number ») afficherait le clavier complet.
+            const keyboard = await phone.evaluate?.(FOCUSED_KEYBOARD)
+            if (phone.evaluate && keyboard !== 'decimal') throw new Error(`clavier non numérique : ${keyboard}`)
         }
         await phone.screenshot('3-saisie')
         await phone.hideKeyboard?.()
-        await see(/^Total des plis : 250 /)
+        // Dernier score : proposé par soustraction, validé d'un appui.
+        await tap('Clara : mettre 60', { role: 'button' })
+        await see(/^Reste : 0 /)
         await tap('Valider la manche', { role: 'button' })
         await find('Lancer la manche 2')
     })

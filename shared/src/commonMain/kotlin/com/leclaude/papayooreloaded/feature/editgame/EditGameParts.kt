@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
@@ -29,7 +28,6 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.PlayerId
@@ -67,6 +65,7 @@ import com.leclaude.papayooreloaded.resources.rotation_counterclockwise
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
+import com.leclaude.papayooreloaded.ui.components.numberKeyboard
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -188,7 +187,7 @@ private fun ArrivalField(seat: EditSeatUi, onArrival: (PlayerId, String) -> Unit
             { Text(stringResource(Res.string.edit_game_arrival_error)) }
         },
         singleLine = true,
-        keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+        keyboardOptions = numberKeyboard,
         modifier = Modifier
             .fillMaxWidth()
             .padding(start = 12.dp, end = 12.dp, bottom = 12.dp)
@@ -277,7 +276,7 @@ internal fun TargetCard(edit: EditGameUi, onTarget: (String) -> Unit) {
             isError = !edit.targetValid,
             supportingText = { Text(stringResource(Res.string.edit_game_target_min, edit.minimumTarget)) },
             singleLine = true,
-            keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+            keyboardOptions = numberKeyboard,
             modifier = Modifier.fillMaxWidth(),
         )
     }

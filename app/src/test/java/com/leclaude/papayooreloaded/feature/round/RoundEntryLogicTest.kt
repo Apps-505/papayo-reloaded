@@ -19,7 +19,8 @@ class RoundEntryLogicTest {
         val form = RoundEntryForm(totals = totals(15, 52, 6, 169).toMap())
         val evaluation = RoundEntryLogic.evaluate(form, ids, variants, null, emptyMap())
         assertNull(evaluation.input)
-        assertEquals(242, evaluation.trickTotal)
+        assertEquals(8, evaluation.remaining)
+        assertEquals(mapOf(ids[4] to 8), evaluation.suggestions)
     }
 
     @Test
@@ -51,6 +52,8 @@ class RoundEntryLogicTest {
         owners.forEach { (seat, cards) -> cards.forEach { form = RoundEntryLogic.togglePayoo(form, ids[seat], it) } }
         val incomplete = RoundEntryLogic.evaluate(form, ids, variants, null, emptyMap())
         assertNull(incomplete.input)
+        assertEquals(40, incomplete.remaining)
+        assertEquals(emptyMap(), incomplete.suggestions)
         form = form.copy(detailPapayooHolder = ids[3])
         val evaluation = RoundEntryLogic.evaluate(form, ids, variants, null, emptyMap())
         val input = assertNotNull(evaluation.input)

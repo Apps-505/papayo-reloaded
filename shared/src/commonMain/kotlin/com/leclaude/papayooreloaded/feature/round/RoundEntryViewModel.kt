@@ -11,6 +11,7 @@ import com.leclaude.papayooreloaded.domain.model.Variants
 import com.leclaude.papayooreloaded.domain.rules.RoundRules
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import com.leclaude.papayooreloaded.feature.game.GameViewModel
+import com.leclaude.papayooreloaded.ui.components.digitsOnly
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -106,7 +107,9 @@ class RoundEntryViewModel(
 
     fun setMode(mode: EntryMode) = updateForm { it.copy(mode = mode) }
 
-    fun setTotal(player: PlayerId, text: String) = updateForm { it.copy(totals = it.totals + (player to text)) }
+    /** Points des plis de [player] (saisie rapide). Chiffres seulement. */
+    fun setTotal(player: PlayerId, text: String) =
+        updateForm { it.copy(totals = it.totals + (player to digitsOnly(text, MAX_POINT_DIGITS))) }
 
     /** Désigne qui a ramassé le Papayoo (saisie rapide) ; toucher de nouveau le même joueur l'efface. */
     fun setPapayooHolder(player: PlayerId) =
@@ -118,8 +121,7 @@ class RoundEntryViewModel(
     /** Corrige le pari de [player] (correction uniquement) ; vide : pas de pari. Chiffres seulement. */
     fun setBet(player: PlayerId, text: String) = updateForm { current ->
         val bets = current.bets ?: return@updateForm current
-        val digits = text.filter(Char::isDigit).take(MAX_BET_DIGITS)
-        current.copy(bets = bets + (player to digits))
+        current.copy(bets = bets + (player to digitsOnly(text, MAX_POINT_DIGITS)))
     }
 
     fun selectDetailPlayer(player: PlayerId) = updateForm { it.copy(detailPlayer = player) }
@@ -161,7 +163,5 @@ class RoundEntryViewModel(
     companion object {
         /** Nom de l'argument de navigation : manche à corriger (0 : nouvelle manche). */
         const val ROUND_NUMBER = "roundNumber"
-
-        private const val MAX_BET_DIGITS = 3
     }
 }

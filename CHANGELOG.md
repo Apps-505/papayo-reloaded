@@ -46,6 +46,7 @@ Première version publiée, en version d'essai.
 
 ### Corrigé
 
+- Version web sur téléphone : le clavier numérique s'ouvre pour toutes les cases de nombres (points, paris, cible), au lieu du clavier complet. Ces cases n'acceptent plus que des chiffres.
 - Version web : quand le navigateur coupe l'affichage graphique de la page (surtout sur iPhone), l'écran restait blanc. La page se recharge maintenant seule au bout de 3 secondes et rouvre le même écran.
 - Version web : la version hors ligne se télécharge plus vite à la première visite. Les images sont réunies en un seul fichier, au lieu de plus de 400 téléchargements (sur iPhone simulé : 15 s au plus, contre 50 s ou plus).
 - Version web : avec un réseau ou un téléphone lent, l'appli pouvait s'ouvrir sans sa base de données et ne rien enregistrer, sans le dire. Elle attend maintenant la base jusqu'à une minute, au lieu de 4 secondes.
@@ -53,11 +54,14 @@ Première version publiée, en version d'essai.
 
 ### Modifié
 
+- Fin de manche : le compteur part de 250 et descend à 0 (« Reste : 177 »). Placé au-dessus des cases, il reste visible quand l'écran défile.
+- Icônes des joueurs agrandies d'environ 25 % dans toute l'appli.
 - Nouvelle icône, sur Android et en version web : les quatre couleurs du jeu autour du 7. Nom « Papayoo + » sous l'icône ; l'appli s'appelle toujours « Papayoo Reloaded » partout ailleurs. Avec les icônes à thème d'Android, les symboles restent visibles (avant : une carte vide).
 - Socle multiplateforme (lot 1 de la version web) : règles en Kotlin Multiplatform, testées sur JVM et WebAssembly ; Room 3 ; Koin à la place de Hilt ; données, écrans et textes dans un module commun Android + web (Compose Multiplatform). Aucun changement visible dans l'appli.
 
 ### Ajouté
 
+- Fin de manche : le dernier score manquant est proposé par soustraction, en gris dans sa case ; un appui le valide.
 - Version web : si la base de données ne s'ouvre pas, un message clair avec un bouton « Réessayer » remplace l'appli, qui paraissait vide et n'enregistrait rien.
 - Sauvegarde et version web complète (lot 3) :
   - sauvegarde complète à chaque fin de partie : automatique (appli Android, Chrome, Edge) dans un fichier choisi à la première fin de partie et modifiable dans le menu ⋮, ou proposée à chaque fois (Safari, Firefox, case « Ne plus proposer ») ; le rappel de 30 jours disparaît tant que la sauvegarde automatique est active ;

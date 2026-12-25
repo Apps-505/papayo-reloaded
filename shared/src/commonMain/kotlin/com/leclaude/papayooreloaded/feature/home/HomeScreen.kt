@@ -239,7 +239,7 @@ private fun CurrentGameCard(game: CurrentGameUi, onOpen: () -> Unit) {
 private fun RankingRow(row: RankingRowUi) {
     Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(10.dp)) {
         Text(text = "${row.place}.", style = ScoreTextStyle, modifier = Modifier.width(24.dp))
-        PlayerAvatar(name = row.name, colorIndex = row.colorIndex, size = 24.dp)
+        PlayerAvatar(name = row.name, colorIndex = row.colorIndex, size = 30.dp)
         Text(text = row.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         LinearProgressIndicator(
             progress = { row.progress },
@@ -271,7 +271,7 @@ private fun RecentGameRow(game: RecentGameUi, onOpen: () -> Unit) {
             verticalAlignment = Alignment.CenterVertically,
             horizontalArrangement = Arrangement.spacedBy(12.dp),
         ) {
-            PlayerAvatar(name = game.winners.firstOrNull().orEmpty(), colorIndex = 0, size = 40.dp)
+            PlayerAvatar(name = game.winners.firstOrNull().orEmpty(), colorIndex = 0, size = 50.dp)
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = pluralStringResource(

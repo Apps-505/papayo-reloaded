@@ -235,7 +235,7 @@ private fun RankingCard(ranking: List<GameRankingRow>, departed: List<DepartedRo
                         horizontalArrangement = Arrangement.spacedBy(10.dp),
                     ) {
                         Text("${row.place}.", style = ScoreTextStyle, modifier = Modifier.width(22.dp))
-                        PlayerAvatar(name = row.name, colorIndex = row.colorIndex, size = 28.dp)
+                        PlayerAvatar(name = row.name, colorIndex = row.colorIndex, size = 34.dp)
                         Column(modifier = Modifier.weight(1f)) {
                             Text(row.name, style = MaterialTheme.typography.titleSmall)
                             if (row.remaining > 0) {
