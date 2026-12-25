@@ -8,7 +8,7 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0002](0002-module-domain-kotlin-pur.md) | Règles du jeu dans un module Kotlin pur | Acceptée |
 | [0003](0003-regles-du-jeu.md) | Règles du jeu et variantes retenues | Acceptée |
 | [0004](0004-room-2-8.md) | Base de données : Room 2.8 | Remplacée par 0011 (Room 3) |
-| [0005](0005-interface.md) | Interface : thème, polices, navigation, tests d'écran | Acceptée |
+| [0005](0005-interface.md) | Interface : thème, polices, navigation, tests d'écran | Acceptée (couleurs remplacées par 0025) |
 | [0006](0006-injection-hilt.md) | Injection de dépendances : Hilt | Remplacée par 0011 (Koin) |
 | [0007](0007-qualite-et-tests.md) | Qualité du code et stratégie de tests | Acceptée (étapes lancées sur une PR précisées par 0022) |
 | [0008](0008-dependances-et-publication.md) | Dépendances, versions et publication | Acceptée (signature des versions de test remplacée par 0015, Dependabot par 0017, numérotation complétée par 0018, publication remplacée par 0020) |
@@ -28,5 +28,6 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0022](0022-ci-allegee-sur-les-pr.md) | CI allégée sur les PR | Acceptée (complétée par 0023) |
 | [0023](0023-tri-de-la-ci-partage.md) | Tri des vérifications de la CI partagé entre les applis | Acceptée |
 | [0024](0024-essais-sur-telephones-simules.md) | Essais sur téléphones simulés | Acceptée |
+| [0025](0025-design-commun.md) | Design commun aux applis d'Apps-505 | Acceptée |
 
 Modèle d'une nouvelle fiche : [template.md](template.md).

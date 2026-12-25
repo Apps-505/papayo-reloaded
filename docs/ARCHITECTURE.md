@@ -19,7 +19,7 @@ L'application suit l'architecture recommandée par Google (*Guide to app archite
  └────────────────────────────────────────┘
 ```
 
-Règle de dépendance : `app` et `web` → `shared` → `domain`. L'interface entière (`App()`) est commune ; chaque point d'entrée ne fournit que sa base, ses fichiers et démarre Koin avec `repositoryModule` et `viewModelModule` (communs) plus son module de données. `domain` ne dépend de rien (ni Android, ni bibliothèque). `shared` est en Kotlin Multiplatform (Android et WebAssembly) : son code commun n'utilise aucune API d'Android ni de Java ; ce qui en dépend est déclaré en `expect` et fourni par plateforme (`androidMain`, `wasmJsMain`) : couleurs dynamiques, sélecteurs de fichiers et partage. Voir [ADR 0011](adr/0011-kotlin-multiplatform.md). Les écrans ne connaissent que les interfaces de dépôts (`GameRepository`, `PlayerRepository`, `SettingsRepository`), ce qui permet de les tester avec des doublures.
+Règle de dépendance : `app` et `web` → `shared` → `domain`. L'interface entière (`App()`) est commune ; chaque point d'entrée ne fournit que sa base, ses fichiers et démarre Koin avec `repositoryModule` et `viewModelModule` (communs) plus son module de données. `domain` ne dépend de rien (ni Android, ni bibliothèque). `shared` est en Kotlin Multiplatform (Android et WebAssembly) : son code commun n'utilise aucune API d'Android ni de Java ; ce qui en dépend est déclaré en `expect` et fourni par plateforme (`androidMain`, `wasmJsMain`) : sélecteurs de fichiers et partage. Voir [ADR 0011](adr/0011-kotlin-multiplatform.md). Les écrans ne connaissent que les interfaces de dépôts (`GameRepository`, `PlayerRepository`, `SettingsRepository`), ce qui permet de les tester avec des doublures.
 
 ## Le moteur de règles (`domain`)
 

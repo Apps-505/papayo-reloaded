@@ -59,6 +59,12 @@ class HomeScreenshotTest : ScreenshotTest() {
 
     @Test
     @Config(qualifiers = "+fr")
+    fun firstLaunchFrenchDark() = capture("home_empty_fr_dark", darkTheme = true) {
+        HomeScreen(HomeUiState(loading = false), onNewGame = {}, onThemeMode = {})
+    }
+
+    @Test
+    @Config(qualifiers = "+fr")
     fun withCurrentAndRecentGamesFrench() = capture("home_games_fr") {
         HomeScreen(withGames, onNewGame = {}, onThemeMode = {})
     }

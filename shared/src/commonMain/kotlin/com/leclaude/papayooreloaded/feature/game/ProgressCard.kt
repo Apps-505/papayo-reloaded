@@ -98,7 +98,7 @@ fun ProgressCard(game: GameUi, selected: Int?, onSelect: (Int?) -> Unit) {
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 private fun SeriesDetail(series: ScoreSeries) {
-    Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceContainerHighest) {
+    Surface(shape = RoundedCornerShape(14.dp), color = MaterialTheme.colorScheme.surfaceVariant) {
         Column(modifier = Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
             Text(
                 stringResource(Res.string.game_series_detail, series.name),

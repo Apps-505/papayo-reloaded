@@ -131,9 +131,9 @@ export async function play(phone, server) {
     await step('« Commencer sans » et message de stockage', async () => {
         await tap('Commencer sans', { role: 'button' })
         await gone('Restaurer une sauvegarde ?')
-        if (await isShown('Pensez à sauvegarder régulièrement')) {
+        if (await isShown('Sauvegardes régulières conseillées')) {
             await tap('OK', { role: 'button' })
-            await gone('Pensez à sauvegarder régulièrement')
+            await gone('Sauvegardes régulières conseillées')
         }
     })
 

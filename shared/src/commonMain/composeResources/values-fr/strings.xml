@@ -4,7 +4,9 @@
     <string name="home_current_game">Partie en cours</string>
     <string name="home_new_game">Nouvelle partie</string>
     <string name="home_recent_games">Dernières parties</string>
-    <string name="home_no_games">Aucune partie pour l’instant : lancez la première !</string>
+    <string name="home_no_games">Aucune partie terminée pour l’instant.</string>
+    <string name="home_first_title">Prêts à jouer ?</string>
+    <string name="home_first_text">Les scores de chaque manche sont comptés ici, et les parties terminées gardées.</string>
     <string name="home_target">cible %1$d</string>
     <string name="home_finished_early">arrêtée avant la cible</string>
     <string name="variant_grand_slam">Grand Chelem</string>
@@ -30,7 +32,7 @@
     <string name="pass_none">sans écart</string>
     <string name="pass_round">M%1$d %2$s</string>
     <string name="new_game_players_title">Joueurs autour de la table</string>
-    <string name="new_game_players_hint">Placez-les dans le sens des aiguilles d’une montre : l’appli en déduit à qui chacun donne ses cartes.</string>
+    <string name="new_game_players_hint">À placer dans le sens des aiguilles d’une montre : l’appli en déduit à qui chacun donne ses cartes.</string>
     <string name="new_game_player_count_error">De 3 à 8 joueurs</string>
     <string name="new_game_remove_player">Retirer %1$s</string>
     <string name="new_game_move_player">Déplacer %1$s</string>
@@ -48,9 +50,9 @@
     <string name="new_game_target_other">Autre…</string>
     <string name="new_game_target_hint">La partie s’arrête dès qu’un joueur atteint ou dépasse la cible. Le plus petit score gagne.</string>
     <string name="new_game_target_points">Points</string>
-    <string name="new_game_target_error">Entrez un nombre de 1 à 9999</string>
+    <string name="new_game_target_error">Un nombre de 1 à 9999</string>
     <string name="new_game_variants">Variantes</string>
-    <string name="new_game_variants_on">Activées : choisissez celles de cette partie</string>
+    <string name="new_game_variants_on">Activées : au choix pour cette partie</string>
     <string name="new_game_variants_off">Désactivées : règles de base uniquement</string>
     <string name="new_game_start">Commencer la partie</string>
     <string name="theme_menu">Thème</string>
@@ -58,8 +60,8 @@
     <string name="theme_light">Clair</string>
     <string name="theme_dark">Sombre</string>
     <string name="new_game_dealer_title">Distribution</string>
-    <string name="new_game_dealer_hint">Touchez l’icône cartes du joueur qui distribue en premier.</string>
-    <string name="new_game_dealer_missing">Choisissez qui distribue en premier</string>
+    <string name="new_game_dealer_hint">Toucher l’icône cartes du joueur qui distribue en premier.</string>
+    <string name="new_game_dealer_missing">Il manque le joueur qui distribue en premier</string>
     <string name="new_game_dealer_first">%1$s distribue en premier</string>
     <string name="new_game_dealer_button">Premier donneur : %1$s</string>
     <string name="rotation_clockwise">Sens horaire</string>
@@ -92,11 +94,11 @@
     <string name="home_resume">Reprendre</string>
     <string name="game_title">Partie du %1$s</string>
     <string name="game_progression">Progression</string>
-    <string name="game_tap_hint">Touchez une courbe ou un nom pour voir le détail.</string>
+    <string name="game_tap_hint">Toucher une courbe ou un nom pour voir le détail.</string>
     <string name="game_series_detail">%1$s : score après chaque manche</string>
     <string name="game_round_short">M%1$d</string>
     <string name="game_rounds">Manches</string>
-    <string name="game_rounds_hint">Touchez une manche pour la corriger</string>
+    <string name="game_rounds_hint">Toucher une manche pour la corriger</string>
     <string name="game_next_round">Lancer la manche %1$d</string>
     <string name="game_finish_now">Terminer la partie maintenant</string>
     <string name="game_finish_confirm_title">Terminer la partie ?</string>
@@ -115,7 +117,7 @@
     <string name="start_papayoo">Papayoo</string>
     <string name="start_roll">Lancer le dé</string>
     <string name="start_papayoo_value">Le 7 de %1$s vaut 40 points</string>
-    <string name="start_papayoo_optional">Facultatif : touchez la couleur donnée par le dé.</string>
+    <string name="start_papayoo_optional">Facultatif : toucher la couleur donnée par le dé.</string>
     <string name="suit_spades">pique</string>
     <string name="suit_hearts">cœur</string>
     <string name="suit_diamonds">carreau</string>
@@ -143,7 +145,7 @@
         <item quantity="other">%1$d points de trop</item>
     </plurals>
     <string name="entry_accept_suggestion">%1$s : mettre %2$d</string>
-    <string name="entry_error_payoo_one">Indiquez qui a ramassé le Payoo 1</string>
+    <string name="entry_error_payoo_one">Il manque le joueur qui a ramassé le Payoo 1</string>
     <string name="entry_error_holder">%1$s n’a pas assez de points pour cette carte</string>
     <string name="entry_error_negative">Les points ne peuvent pas être négatifs</string>
     <string name="entry_bet_won">Pari %1$d réussi</string>
@@ -152,7 +154,7 @@
     <string name="entry_grand_slam">Grand Chelem !</string>
     <string name="entry_validate">Valider la manche</string>
     <string name="entry_detail_title">Payoos de %1$s</string>
-    <string name="entry_detail_hint">Touchez pour cocher. Grisé : déjà attribué à un autre joueur.</string>
+    <string name="entry_detail_hint">Toucher pour cocher. Grisé : déjà attribué à un autre joueur.</string>
     <string name="entry_papayoo_button">Papayoo · 40</string>
     <string name="entry_all_assigned">Toutes les cartes sont attribuées</string>
     <string name="entry_papayoo_missing">Papayoo non attribué</string>
@@ -250,16 +252,16 @@
     <string name="backup_import">Importer une sauvegarde…</string>
     <string name="backup_export">Exporter</string>
     <string name="backup_later">Plus tard</string>
-    <string name="backup_reminder_never">Vos parties n’ont jamais été sauvegardées</string>
-    <string name="backup_reminder_text">Exportez-les dans un fichier pour les garder si vous changez ou perdez votre téléphone.</string>
-    <string name="backup_import_choice">Fusionner ajoute les parties que vous n’avez pas encore et garde les vôtres. Remplacer efface vos joueurs et vos parties actuels, puis importe ce fichier.</string>
+    <string name="backup_reminder_never">Les parties n’ont jamais été sauvegardées</string>
+    <string name="backup_reminder_text">Un export dans un fichier les garde en cas de perte ou de changement de téléphone.</string>
+    <string name="backup_import_choice">Fusionner ajoute les parties du fichier et garde celles de l’appli. Remplacer efface les joueurs et les parties de l’appli, puis importe ce fichier.</string>
     <string name="backup_merge">Fusionner</string>
     <string name="backup_replace">Remplacer</string>
     <string name="backup_exported">Sauvegarde enregistrée</string>
     <string name="backup_export_failed">La sauvegarde n’a pas pu être écrite</string>
     <string name="backup_import_unreadable">Le fichier n’a pas pu être lu</string>
     <string name="backup_import_not_backup">Ce fichier n’est pas une sauvegarde de Papayoo Reloaded</string>
-    <string name="backup_import_newer">Cette sauvegarde vient d’une version plus récente de l’appli : mettez-la d’abord à jour</string>
+    <string name="backup_import_newer">Cette sauvegarde vient d’une version plus récente de l’appli : mettre d’abord l’appli à jour</string>
     <string name="backup_import_invalid">Cette sauvegarde est abîmée : rien n’a été importé</string>
     <plurals name="backup_reminder_days">
         <item quantity="one">Dernière sauvegarde il y a %1$d jour</item>
@@ -296,10 +298,10 @@
     <string name="edit_game_players_hint">Dans le sens des aiguilles d’une montre. Un joueur qui arrive démarre avec le score indiqué (proposé : la moyenne, %1$d).</string>
     <string name="edit_game_arrival">Score d’arrivée</string>
     <string name="edit_game_arrival_label">Score d’arrivée de %1$s</string>
-    <string name="edit_game_arrival_error">Saisissez un score de 0 ou plus</string>
+    <string name="edit_game_arrival_error">Un score de 0 ou plus</string>
     <string name="edit_game_dealer_next">%1$s distribue la manche %2$d</string>
-    <string name="edit_game_dealer_missing">Choisissez qui distribue la manche %1$d</string>
-    <string name="edit_game_dealer_hint">Touchez l’icône cartes du prochain donneur.</string>
+    <string name="edit_game_dealer_missing">Il manque le joueur qui distribue la manche %1$d</string>
+    <string name="edit_game_dealer_hint">Toucher l’icône cartes du prochain donneur.</string>
     <string name="edit_game_dealer_button">Prochain donneur : %1$s</string>
     <string name="edit_game_target_min">Au moins %1$d : aucun joueur ne doit avoir déjà atteint la cible.</string>
     <string name="edit_game_save">Enregistrer les changements</string>
@@ -332,29 +334,29 @@
     <string name="backup_propose_enable">Proposer une sauvegarde en fin de partie</string>
     <string name="install_app">Installer l’appli</string>
     <string name="install_ios_title">Installer sur l’iPhone</string>
-    <string name="install_ios_text">Dans Safari, touchez le bouton Partager, puis « Sur l’écran d’accueil ».</string>
+    <string name="install_ios_text">Dans Safari, toucher le bouton Partager, puis « Sur l’écran d’accueil ».</string>
     <string name="about">À propos</string>
     <string name="about_version">Version %1$s</string>
     <string name="about_licenses_title">Licences</string>
     <string name="about_licenses">Polices Inter, Space Grotesk et Noto Sans Math : licence SIL Open Font 1.1\nIcônes Fluent Emoji (Microsoft) et emojibase : licence MIT\nSQLite : domaine public\nKotlin, Compose Multiplatform, AndroidX, Koin et Reorderable : licence Apache 2.0</string>
     <string name="about_privacy">Confidentialité</string>
     <string name="restore_title">Restaurer une sauvegarde ?</string>
-    <string name="restore_text">Aucune donnée sur cet appareil pour l’instant. Si vous avez un fichier de sauvegarde, vous pouvez l’importer maintenant.</string>
+    <string name="restore_text">Aucune donnée sur cet appareil pour l’instant. Un fichier de sauvegarde peut être importé maintenant.</string>
     <string name="restore_action">Restaurer</string>
     <string name="restore_skip">Commencer sans</string>
-    <string name="storage_warning_title">Pensez à sauvegarder régulièrement</string>
-    <string name="storage_warning_text">Votre navigateur ne garantit pas de conserver les données de ce site.</string>
+    <string name="storage_warning_title">Sauvegardes régulières conseillées</string>
+    <string name="storage_warning_text">Ce navigateur ne garantit pas de conserver les données de ce site.</string>
     <string name="end_choose_title">Sauvegarde automatique</string>
-    <string name="end_choose_text">À chaque fin de partie, toutes vos parties seront enregistrées dans un fichier. Choisissez ce fichier : il sera réécrit à chaque fois.</string>
+    <string name="end_choose_text">À chaque fin de partie, toutes les parties seront enregistrées dans un même fichier, à choisir maintenant et réécrit à chaque fois.</string>
     <string name="end_choose_action">Choisir le fichier</string>
     <string name="end_permission_title">Autoriser la sauvegarde</string>
     <string name="end_permission_text">Le navigateur redemande l’autorisation d’écrire dans le fichier de sauvegarde.</string>
     <string name="end_permission_action">Autoriser</string>
     <string name="end_failed_title">Sauvegarde impossible</string>
-    <string name="end_failed_text">Le fichier de sauvegarde n’a pas pu être écrit. Choisissez un autre fichier.</string>
+    <string name="end_failed_text">Le fichier de sauvegarde n’a pas pu être écrit. Un autre fichier peut être choisi.</string>
     <string name="end_failed_action">Choisir un autre fichier</string>
     <string name="end_propose_title">Enregistrer une sauvegarde ?</string>
-    <string name="end_propose_text">Un fichier de sauvegarde contenant toutes vos parties va être téléchargé.</string>
+    <string name="end_propose_text">Un fichier de sauvegarde contenant toutes les parties va être téléchargé.</string>
     <string name="end_propose_save">Enregistrer</string>
     <string name="end_propose_never">Ne plus proposer</string>
     <string name="update_available">Nouvelle version disponible</string>
@@ -362,8 +364,8 @@
     <string name="update_close">Fermer</string>
 
     <!-- Version web : base impossible à ouvrir -->
-    <string name="database_error_title">Impossible d’ouvrir vos parties</string>
-    <string name="database_error_text">Papayoo Reloaded n’accède pas aux données enregistrées dans ce navigateur. L’appli reste fermée, car rien de ce que vous saisiriez ne serait enregistré.</string>
-    <string name="database_error_help">Vérifiez votre connexion et fermez les autres onglets de l’appli, puis réessayez. Si le problème persiste, quittez la navigation privée ou mettez à jour votre navigateur.</string>
+    <string name="database_error_title">Impossible d’ouvrir les parties</string>
+    <string name="database_error_text">Papayoo Reloaded n’accède pas aux données enregistrées dans ce navigateur. L’appli reste fermée, car aucune saisie ne serait enregistrée.</string>
+    <string name="database_error_help">Vérifier la connexion et fermer les autres onglets de l’appli, puis réessayer. Si le problème persiste, quitter la navigation privée ou mettre à jour le navigateur.</string>
     <string name="database_error_retry">Réessayer</string>
 </resources>

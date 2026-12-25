@@ -296,7 +296,7 @@ private fun PlayerChip(player: HistoryPlayerUi, leader: Boolean) {
     val colors = MaterialTheme.colorScheme
     Surface(
         shape = RoundedCornerShape(10.dp),
-        color = if (leader) colors.primary else colors.surfaceContainerHighest,
+        color = if (leader) colors.primary else colors.surfaceVariant,
         contentColor = if (leader) colors.onPrimary else colors.onSurface,
     ) {
         Row(modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp)) {

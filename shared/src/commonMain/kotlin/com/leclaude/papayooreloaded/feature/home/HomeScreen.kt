@@ -1,5 +1,6 @@
 package com.leclaude.papayooreloaded.feature.home
 
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -9,6 +10,7 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
@@ -44,6 +46,8 @@ import com.leclaude.papayooreloaded.resources.app_name
 import com.leclaude.papayooreloaded.resources.backup_share
 import com.leclaude.papayooreloaded.resources.home_current_game
 import com.leclaude.papayooreloaded.resources.home_finished_early
+import com.leclaude.papayooreloaded.resources.home_first_text
+import com.leclaude.papayooreloaded.resources.home_first_title
 import com.leclaude.papayooreloaded.resources.home_new_game
 import com.leclaude.papayooreloaded.resources.home_no_games
 import com.leclaude.papayooreloaded.resources.home_recent_games
@@ -51,6 +55,9 @@ import com.leclaude.papayooreloaded.resources.home_resume
 import com.leclaude.papayooreloaded.resources.home_target
 import com.leclaude.papayooreloaded.resources.home_winners
 import com.leclaude.papayooreloaded.resources.ic_add
+import com.leclaude.papayooreloaded.resources.icon_crown
+import com.leclaude.papayooreloaded.resources.icon_fox
+import com.leclaude.papayooreloaded.resources.icon_octopus
 import com.leclaude.papayooreloaded.resources.players_count
 import com.leclaude.papayooreloaded.resources.rounds_count
 import com.leclaude.papayooreloaded.resources.variant_grand_slam
@@ -163,6 +170,10 @@ fun HomeScreen(
             state.currentGame?.let { game ->
                 item(key = "current") { CurrentGameCard(game, onOpen = { onOpenGame(game.gameId) }) }
             }
+            if (state.recentGames.isEmpty() && state.currentGame == null && !state.loading) {
+                item(key = "first") { FirstGameCard(onNewGame) }
+                return@LazyColumn
+            }
             item(key = "new") { NewGameButton(onNewGame) }
             item(key = "recentTitle") { SectionTitle(stringResource(Res.string.home_recent_games)) }
             if (state.recentGames.isEmpty() && !state.loading) {
@@ -179,6 +190,37 @@ fun HomeScreen(
     }
     backup.importRequest?.let { ImportDialog(it, backupActions) }
     HomeDialogs(dialog, onDismiss = { dialog = null })
+}
+
+/** Accueil sans aucune partie : illustration, explication et bouton. */
+@Composable
+private fun FirstGameCard(onNewGame: () -> Unit) {
+    Card(shape = RoundedCornerShape(22.dp), modifier = Modifier.padding(top = 24.dp)) {
+        Column(
+            modifier = Modifier.padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(16.dp),
+        ) {
+            Row(verticalAlignment = Alignment.Bottom, horizontalArrangement = Arrangement.spacedBy(14.dp)) {
+                Image(painterResource(Res.drawable.icon_fox), null, Modifier.size(64.dp))
+                Image(painterResource(Res.drawable.icon_crown), null, Modifier.size(96.dp))
+                Image(painterResource(Res.drawable.icon_octopus), null, Modifier.size(64.dp))
+            }
+            Text(
+                text = stringResource(Res.string.home_first_title),
+                style = MaterialTheme.typography.headlineSmall,
+                textAlign = TextAlign.Center,
+                modifier = Modifier.semantics { heading() },
+            )
+            Text(
+                text = stringResource(Res.string.home_first_text),
+                style = MaterialTheme.typography.bodyLarge,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+            )
+            NewGameButton(onNewGame)
+        }
+    }
 }
 
 @Composable

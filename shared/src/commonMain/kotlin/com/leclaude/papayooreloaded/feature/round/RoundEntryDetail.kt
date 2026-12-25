@@ -119,7 +119,7 @@ private fun PayooButton(payoo: Int, checked: Boolean, enabled: Boolean, onToggle
         color = when {
             checked -> colors.primary
             enabled -> colors.surface
-            else -> colors.surfaceContainerHighest
+            else -> colors.surfaceVariant
         },
         border = BorderStroke(1.dp, if (checked) colors.primary else colors.outlineVariant),
     ) {
