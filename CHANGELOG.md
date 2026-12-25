@@ -4,21 +4,6 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
-### Ajouté
-
-- Saisie de fin de manche : ce qui est tapé (points, Papayoo, Payoo 1, mode Détail) est enregistré au fur et à mesure. On le retrouve en revenant sur l'écran, après la fermeture de l'appli ou le rechargement de la page. La saisie est effacée quand la manche est validée. Une correction non validée n'est pas gardée, et les sauvegardes exportées ne contiennent pas cette saisie.
-
-### Modifié
-
-- Design commun aux applis d'Apps-505 : fond vert très pâle, cartes blanches, affichage sombre plus chaud ; les couleurs ne suivent plus le fond d'écran du téléphone (ADR 0025).
-- Donneur : nouvelle icône (cartes en éventail), pleine et orange pour le donneur, avec la mention « Donneur » sous son nom. L'explication du choix est au-dessus des joueurs, et l'icône accompagne le nom du donneur sur l'écran de la partie et au début de la manche.
-- Accueil sans partie : une illustration et une explication accompagnent le bouton « Nouvelle partie ».
-- Textes en français plus neutres, sans « vous ».
-
-### Corrigé
-
-- Version web : après un rechargement de la page pendant la saisie, « Valider la manche » enregistrait la manche mais laissait l'écran de saisie ouvert. La partie s'affiche maintenant.
-
 ## [0.1.0] - 2026-12-25
 
 Première version publiée, en version d'essai.
@@ -61,6 +46,7 @@ Première version publiée, en version d'essai.
 
 ### Corrigé
 
+- Version web : après un rechargement de la page pendant la saisie, « Valider la manche » enregistrait la manche mais laissait l'écran de saisie ouvert. La partie s'affiche maintenant.
 - Version web sur téléphone : le clavier numérique s'ouvre pour toutes les cases de nombres (points, paris, cible), au lieu du clavier complet. Ces cases n'acceptent plus que des chiffres.
 - Version web : quand le navigateur coupe l'affichage graphique de la page (surtout sur iPhone), l'écran restait blanc. La page se recharge maintenant seule au bout de 3 secondes et rouvre le même écran.
 - Version web : la version hors ligne se télécharge plus vite à la première visite. Les images sont réunies en un seul fichier, au lieu de plus de 400 téléchargements (sur iPhone simulé : 15 s au plus, contre 50 s ou plus).
@@ -69,6 +55,10 @@ Première version publiée, en version d'essai.
 
 ### Modifié
 
+- Design commun aux applis d'Apps-505 : fond vert très pâle, cartes blanches, affichage sombre plus chaud ; les couleurs ne suivent plus le fond d'écran du téléphone (ADR 0025).
+- Donneur : nouvelle icône (cartes en éventail), pleine et orange pour le donneur, avec la mention « Donneur » sous son nom. L'explication du choix est au-dessus des joueurs, et l'icône accompagne le nom du donneur sur l'écran de la partie et au début de la manche.
+- Accueil sans partie : une illustration et une explication accompagnent le bouton « Nouvelle partie ».
+- Textes en français plus neutres, sans « vous ».
 - Fin de manche : le compteur part de 250 et descend à 0 (« Reste : 177 »). Placé au-dessus des cases, il reste visible quand l'écran défile.
 - Icônes des joueurs agrandies d'environ 25 % dans toute l'appli.
 - Nouvelle icône, sur Android et en version web : les quatre couleurs du jeu autour du 7. Nom « Papayoo + » sous l'icône ; l'appli s'appelle toujours « Papayoo Reloaded » partout ailleurs. Avec les icônes à thème d'Android, les symboles restent visibles (avant : une carte vide).
@@ -76,6 +66,7 @@ Première version publiée, en version d'essai.
 
 ### Ajouté
 
+- Saisie de fin de manche : ce qui est tapé (points, Papayoo, Payoo 1, mode Détail) est enregistré au fur et à mesure. On le retrouve en revenant sur l'écran, après la fermeture de l'appli ou le rechargement de la page. La saisie est effacée quand la manche est validée. Une correction non validée n'est pas gardée, et les sauvegardes exportées ne contiennent pas cette saisie.
 - Fin de manche : le dernier score manquant est proposé par soustraction, en gris dans sa case ; un appui le valide.
 - Version web : si la base de données ne s'ouvre pas, un message clair avec un bouton « Réessayer » remplace l'appli, qui paraissait vide et n'enregistrait rien.
 - Sauvegarde et version web complète (lot 3) :
