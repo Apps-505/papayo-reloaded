@@ -195,9 +195,9 @@ private fun DistributionBars(distribution: List<Int>, max: Int, description: Str
                             if (count ==
                                 max
                             ) {
-                                MaterialTheme.colorScheme.tertiary
+                                MaterialTheme.colorScheme.primary
                             } else {
-                                MaterialTheme.colorScheme.tertiaryContainer
+                                MaterialTheme.colorScheme.primaryContainer
                             },
                             RoundedCornerShape(
                                 topStart = 6.dp,
