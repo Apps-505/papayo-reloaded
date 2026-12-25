@@ -43,7 +43,6 @@ import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.resources.Res
 import com.leclaude.papayooreloaded.resources.back
-import com.leclaude.papayooreloaded.resources.game_dealer
 import com.leclaude.papayooreloaded.resources.ic_arrow_back
 import com.leclaude.papayooreloaded.resources.ic_close
 import com.leclaude.papayooreloaded.resources.pass_cards
@@ -61,6 +60,7 @@ import com.leclaude.papayooreloaded.resources.start_papayoo_value
 import com.leclaude.papayooreloaded.resources.start_pass
 import com.leclaude.papayooreloaded.resources.start_roll
 import com.leclaude.papayooreloaded.resources.start_title
+import com.leclaude.papayooreloaded.ui.components.DealerLine
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.components.digitsOnly
@@ -138,11 +138,7 @@ private fun StartHeader(round: RoundStartUi, onBack: () -> Unit) {
                 style = MaterialTheme.typography.headlineSmall,
                 modifier = Modifier.semantics { heading() },
             )
-            Text(
-                text = stringResource(Res.string.game_dealer, round.dealer),
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
+            DealerLine(round.dealer)
         }
     }
 }

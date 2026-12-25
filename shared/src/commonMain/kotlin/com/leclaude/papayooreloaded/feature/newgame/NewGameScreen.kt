@@ -56,6 +56,7 @@ import com.leclaude.papayooreloaded.resources.ic_add
 import com.leclaude.papayooreloaded.resources.ic_arrow_back
 import com.leclaude.papayooreloaded.resources.ic_close
 import com.leclaude.papayooreloaded.resources.ic_drag_handle
+import com.leclaude.papayooreloaded.resources.new_game_dealer_hint
 import com.leclaude.papayooreloaded.resources.new_game_move_down
 import com.leclaude.papayooreloaded.resources.new_game_move_player
 import com.leclaude.papayooreloaded.resources.new_game_move_up
@@ -69,7 +70,9 @@ import com.leclaude.papayooreloaded.resources.new_game_start
 import com.leclaude.papayooreloaded.resources.pass_cards
 import com.leclaude.papayooreloaded.resources.players_count
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
+import com.leclaude.papayooreloaded.ui.components.DealerHint
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
+import com.leclaude.papayooreloaded.ui.components.SeatName
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -226,6 +229,7 @@ private fun PlayersIntro() {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
+        DealerHint(stringResource(Res.string.new_game_dealer_hint))
     }
 }
 
@@ -262,7 +266,7 @@ private fun SeatRow(seat: SeatInfo, isDragging: Boolean, actions: NewGameActions
                 modifier = Modifier.width(16.dp),
             )
             PlayerAvatar(name = player.name, colorIndex = seat.index)
-            Text(text = player.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+            SeatName(player.name, seat.isDealer, modifier = Modifier.weight(1f))
             DealerButton(name = player.name, selected = seat.isDealer, onClick = { actions.onFirstDealer(player.id) })
             IconButton(onClick = { actions.onUnseat(player.id) }) {
                 Icon(
