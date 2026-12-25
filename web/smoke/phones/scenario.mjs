@@ -182,11 +182,10 @@ export async function play(phone, server) {
         if (shown === next) return // manche déjà enregistrée
         if (shown === start) await tap(start, { role: 'button' })
         if (shown === start || shown === scores) await tap(scores, { role: 'button' })
-        for (const [name, points] of [['Alice', '100'], ['Bruno', '90']]) {
-            // Reprise : une saisie retrouvée par l'appli n'est pas tapée deux fois.
-            const { elements } = (await see(name, { role: 'textbox' })).screen
-            const field = elements.findIndex((e) => e.text === name && e.role === 'textbox')
-            if (again && elements[field + 1]?.text === points) continue
+        // Reprise : les scores retrouvés par l'appli ne sont pas tapés deux fois ; le compteur dit où on en était.
+        const left = again ? parseInt((await see(/^Reste : /)).text.slice('Reste : '.length), 10) : 250
+        for (const [name, points, leftAfter] of [['Alice', '100', 150], ['Bruno', '90', 60]]) {
+            if (left <= leftAfter) continue
             await tap(name, { role: 'textbox' })
             await phone.type(points)
             // Une valeur inconnue du navigateur (« number ») afficherait le clavier complet.
@@ -195,8 +194,8 @@ export async function play(phone, server) {
         }
         await phone.screenshot('3-saisie')
         await phone.hideKeyboard?.()
-        // Dernier score : proposé par soustraction, validé d'un appui (déjà fait si l'appli l'a retrouvé à la reprise).
-        if (!again || !(await see(/^Reste : /)).text.startsWith('Reste : 0 ')) await tap('Clara : mettre 60', { role: 'button' })
+        // Dernier score : proposé par soustraction, validé d'un appui.
+        if (left > 0) await tap('Clara : mettre 60', { role: 'button' })
         await see(/^Reste : 0 /)
         await tap('Valider la manche', { role: 'button' })
         await find(next)
