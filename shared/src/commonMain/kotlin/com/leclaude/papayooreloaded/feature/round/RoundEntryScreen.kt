@@ -107,7 +107,7 @@ fun RoundEntryScreen(state: RoundEntryUiState, actions: RoundEntryActions, modif
                     item(key = "results") { ResultsCard(entry) }
                 }
             }
-            item(key = "error") { ErrorLine(entry) }
+            if (entry.evaluation.errors.isNotEmpty()) item(key = "error") { ErrorLine(entry) }
             item(key = "save") {
                 Button(
                     onClick = actions.onSave,

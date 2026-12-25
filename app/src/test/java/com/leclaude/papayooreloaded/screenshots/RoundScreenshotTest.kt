@@ -72,8 +72,8 @@ class RoundScreenshotTest : ScreenshotTest() {
     }
 
     @Test
-    @Config(qualifiers = "fr-w411dp-h891dp-night-xxhdpi")
-    fun totalEntryExcess() = capture("round_entry_excess_fr_dark") {
+    @Config(qualifiers = "fr-w411dp-h891dp-xxhdpi")
+    fun totalEntryExcess() = capture("round_entry_excess_fr_dark", darkTheme = true) {
         val form = RoundEntryForm(totals = ids.take(4).zip(listOf("15", "52", "26", "169")).toMap())
         RoundEntryScreen(RoundEntryUiState(loading = false, entry = entry(form)), RoundEntryActions())
     }
