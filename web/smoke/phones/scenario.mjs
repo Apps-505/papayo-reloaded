@@ -62,12 +62,35 @@ export async function play(phone, server) {
         }
     }
 
+    // Le navigateur peut couper l'affichage : l'appli recharge alors la page et rouvre l'écran.
+    // Comme un joueur, on reprend l'action, trois essais au plus ; toute autre erreur reste un échec.
+    // [action] reçoit true quand elle reprend : l'écran rouvert dépend du moment de la coupure.
+    let watchReload = false
+    const pageReloaded = () => phone.evaluate('return !window.scenarioErrors')
+    async function redoAfterReload(action, attempt = 1) {
+        if (!phone.evaluate) return action(false)
+        await phone.evaluate(COLLECT_ERRORS)
+        watchReload = true
+        try {
+            return await action(attempt > 1)
+        } catch (error) {
+            watchReload = false
+            await see(/./) // la nouvelle page est affichée
+            if (attempt >= 3 || !(await pageReloaded())) throw error
+            console.log('Page rechargée pendant la saisie : on recommence')
+        } finally {
+            watchReload = false
+        }
+        return redoAfterReload(action, attempt + 1)
+    }
+
     // Attend qu'un élément soit affiché ; l'écran défile s'il est plus bas.
     // Délai long : sur un simulateur lent, un rechargement de la page prend plus d'une minute.
     async function see(text, { role, timeout = 90000 } = {}) {
         const matches = text instanceof RegExp ? (t) => text.test(t) : (t) => t === text
         const deadline = Date.now() + timeout
         while (Date.now() < deadline) {
+            if (watchReload && (await pageReloaded().catch(() => false))) throw new Error('page rechargée')
             const screen = await readScreen()
             const candidates = screen.elements.filter((e) => matches(e.text) && (!role || e.role === role))
             if (candidates[0]) return { ...candidates[0], screen }
@@ -151,10 +174,18 @@ export async function play(phone, server) {
         await tap('Commencer la partie', { role: 'button' })
     })
 
-    await step('Une manche saisie au clavier', async () => {
-        await tap('Lancer la manche 1', { role: 'button' })
-        await tap('Manche jouée : saisir les points', { role: 'button' })
-        for (const [name, points] of [['Alice', '100'], ['Bruno', '90']]) {
+    await step('Une manche saisie au clavier', () => redoAfterReload(async (again) => {
+        const start = 'Lancer la manche 1'
+        const scores = 'Manche jouée : saisir les points'
+        const next = 'Lancer la manche 2'
+        const shown = again ? (await see(new RegExp(`^(${start}|${scores}|Valider la manche|${next})$`), { role: 'button' })).text : start
+        if (shown === next) return // manche déjà enregistrée
+        if (shown === start) await tap(start, { role: 'button' })
+        if (shown === start || shown === scores) await tap(scores, { role: 'button' })
+        // Reprise : les scores retrouvés par l'appli ne sont pas tapés deux fois ; le compteur dit où on en était.
+        const left = again ? parseInt((await see(/^Reste : /)).text.slice('Reste : '.length), 10) : 250
+        for (const [name, points, leftAfter] of [['Alice', '100', 150], ['Bruno', '90', 60]]) {
+            if (left <= leftAfter) continue
             await tap(name, { role: 'textbox' })
             await phone.type(points)
             // Une valeur inconnue du navigateur (« number ») afficherait le clavier complet.
@@ -164,11 +195,11 @@ export async function play(phone, server) {
         await phone.screenshot('3-saisie')
         await phone.hideKeyboard?.()
         // Dernier score : proposé par soustraction, validé d'un appui.
-        await tap('Clara : mettre 60', { role: 'button' })
+        if (left > 0) await tap('Clara : mettre 60', { role: 'button' })
         await see(/^Reste : 0 /)
         await tap('Valider la manche', { role: 'button' })
-        await find('Lancer la manche 2')
-    })
+        await find(next)
+    }))
 
     if (phone.evaluate) {
         // Avant tout rechargement : sur iPhone simulé, Safari met jusqu'à 3 min à lancer l'installation, et recharger
