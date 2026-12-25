@@ -10,7 +10,6 @@ for image in iphone-*.png; do
 done
 echo "Premier essai en échec, second essai sur le même simulateur"
 pkill -9 -x safaridriver
-pkill -9 -f com.apple.WebDriver
 xcrun simctl terminate "$UDID" com.apple.mobilesafari
 sleep 5
 

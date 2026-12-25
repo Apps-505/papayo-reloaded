@@ -38,15 +38,24 @@ async function openSession(udid, attempts = 3) {
     }
 }
 
-export async function openIphone(url) {
-    const udid = simulator()
-    const driver = spawn('safaridriver', ['-p', String(PORT)], { stdio: 'inherit' })
-    driver.on('exit', (code, signal) => console.log(`safaridriver arrêté (${code ?? signal})`))
-    // Le pilote met parfois plusieurs secondes à répondre.
-    for (let i = 0; i < 60; i++) {
-        if (await request('GET', '/status').then((s) => s.ready, () => false)) break
+// Le pilote met plusieurs secondes à répondre et, sur une machine chargée, s'arrête parfois à peine lancé : on le relance.
+async function startDriver() {
+    let driver
+    for (let i = 0; i < 120; i++) {
+        if (!driver || driver.exitCode !== null) {
+            if (driver) console.log(`safaridriver arrêté (${driver.exitCode}) : on le relance`)
+            driver = spawn('safaridriver', ['-p', String(PORT)], { stdio: 'inherit' })
+        }
+        if (await request('GET', '/status').then((s) => s.ready, () => false)) return driver
         await new Promise((resolve) => setTimeout(resolve, 1000))
     }
+    driver.kill()
+    throw new Error('safaridriver ne répond pas')
+}
+
+export async function openIphone(url) {
+    const udid = simulator()
+    const driver = await startDriver()
     const { sessionId, capabilities } = await openSession(udid)
     console.log(`Safari ${capabilities.browserVersion}, iOS ${capabilities['safari:platformVersion'] ?? ''}`)
     const session = `/session/${sessionId}`
