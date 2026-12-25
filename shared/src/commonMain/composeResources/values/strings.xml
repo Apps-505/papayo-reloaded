@@ -4,7 +4,9 @@
     <string name="home_current_game">Current game</string>
     <string name="home_new_game">New game</string>
     <string name="home_recent_games">Recent games</string>
-    <string name="home_no_games">No game yet: start the first one!</string>
+    <string name="home_no_games">No finished game yet.</string>
+    <string name="home_first_title">Ready to play?</string>
+    <string name="home_first_text">Each round’s scores are added up here, and finished games are kept.</string>
     <string name="home_target">target %1$d</string>
     <string name="home_finished_early">stopped before the target</string>
     <string name="variant_grand_slam">Grand Slam</string>

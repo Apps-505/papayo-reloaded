@@ -50,7 +50,7 @@ Une fois installée, l'appli apparaît sous le nom **Papayoo +** sur l'écran d'
 - Sur un autre téléphone (ou après réinstallation) : menu ⋮ → **Importer une sauvegarde…**, puis **Fusionner** (ajoute ce qui manque) ou **Remplacer** (repart du fichier).
 - **À chaque fin de partie** : sur l'appli Android, Chrome et Edge, la sauvegarde est automatique dans un fichier choisi à la première fin de partie (à changer par menu ⋮ → **Fichier de sauvegarde automatique…**) ; dans le navigateur, il faut parfois toucher **Autoriser** une fois après un redémarrage. Sur Safari et Firefox, l'appli propose d'**Enregistrer** un fichier (case « Ne plus proposer » ; à réactiver dans le menu ⋮).
 - Sur une appli vide (nouveau téléphone, nouveau navigateur), l'accueil propose de **Restaurer** une sauvegarde.
-- Version web, message « Impossible d'ouvrir vos parties » : vérifiez la connexion, fermez les autres onglets de l'appli, puis touchez **Réessayer**.
+- Version web, message « Impossible d'ouvrir les parties » : vérifiez la connexion, fermez les autres onglets de l'appli, puis touchez **Réessayer**.
 - Un bandeau rappelle de sauvegarder 30 jours après la dernière fois, s'il y a du nouveau et que la sauvegarde automatique n'est pas en place ; « Plus tard » le reporte d'une semaine.
 
 ## Règles prises en charge

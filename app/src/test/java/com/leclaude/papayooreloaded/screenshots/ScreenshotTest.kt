@@ -16,8 +16,8 @@ import org.junit.Rule
 import org.robolectric.annotation.GraphicsMode
 
 /**
- * Base des tests d'écran : rendu Robolectric natif, palette fixe des maquettes (pas de couleurs dynamiques)
- * pour des captures identiques partout. Références dans `app/src/test/snapshots/`.
+ * Base des tests d'écran : rendu Robolectric natif, pour des captures identiques partout.
+ * Références dans `app/src/test/snapshots/`.
  */
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 abstract class ScreenshotTest {
@@ -34,7 +34,7 @@ abstract class ScreenshotTest {
         content: @Composable () -> Unit,
     ) {
         composeRule.setContent {
-            PapayooTheme(darkTheme = darkTheme, dynamicColor = false) {
+            PapayooTheme(darkTheme = darkTheme) {
                 CompositionLocalProvider(LocalPlayerIcons provides SampleGames.icons) {
                     Surface(color = MaterialTheme.colorScheme.background, content = content)
                 }

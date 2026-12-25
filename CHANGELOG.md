@@ -4,6 +4,12 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
+### Modifié
+
+- Design commun aux applis d'Apps-505 : fond vert très pâle, cartes blanches, affichage sombre plus chaud ; les couleurs ne suivent plus le fond d'écran du téléphone (ADR 0025).
+- Accueil sans partie : une illustration et une explication accompagnent le bouton « Nouvelle partie ».
+- Textes en français plus neutres, sans « vous ».
+
 ## [0.1.0] - 2026-12-25
 
 Première version publiée, en version d'essai.

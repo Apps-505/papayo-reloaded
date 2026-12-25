@@ -30,7 +30,7 @@ fun <T> ChoiceRow(
     Surface(
         modifier = modifier.fillMaxWidth(),
         shape = RoundedCornerShape(12.dp),
-        color = MaterialTheme.colorScheme.surfaceContainerHighest,
+        color = MaterialTheme.colorScheme.surfaceVariant,
     ) {
         Row(
             modifier = Modifier
@@ -42,7 +42,7 @@ fun <T> ChoiceRow(
                 val isSelected = value == selected
                 val enabled = isEnabled(value)
                 val colors = MaterialTheme.colorScheme
-                val background = if (isSelected) colors.surface else colors.surfaceContainerHighest
+                val background = if (isSelected) colors.surface else colors.surfaceVariant
                 val textColor = when {
                     isSelected -> colors.primary
                     enabled -> colors.onSurfaceVariant

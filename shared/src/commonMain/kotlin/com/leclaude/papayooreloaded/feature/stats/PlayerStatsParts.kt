@@ -142,7 +142,7 @@ internal fun RecentPlacesCard(places: List<Int>) {
                     val first = place == 1
                     Surface(
                         shape = RoundedCornerShape(8.dp),
-                        color = if (first) colors.primary else colors.surfaceContainerHighest,
+                        color = if (first) colors.primary else colors.surfaceVariant,
                         contentColor = if (first) colors.onPrimary else colors.onSurface,
                         modifier = Modifier
                             .weight(1f)
@@ -195,9 +195,9 @@ private fun DistributionBars(distribution: List<Int>, max: Int, description: Str
                             if (count ==
                                 max
                             ) {
-                                MaterialTheme.colorScheme.tertiary
+                                MaterialTheme.colorScheme.primary
                             } else {
-                                MaterialTheme.colorScheme.tertiaryContainer
+                                MaterialTheme.colorScheme.primaryContainer
                             },
                             RoundedCornerShape(
                                 topStart = 6.dp,
