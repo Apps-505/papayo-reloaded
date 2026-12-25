@@ -20,6 +20,7 @@ try {
     if (target === 'iphone') phone = await (await import('./iphone.mjs')).openIphone(url)
     else if (target === 'app') phone = await (await import('./app.mjs')).openApp()
     else phone = await (await import('./chrome.mjs'))[target === 'local' ? 'openLocalChrome' : 'openChrome'](url)
+    if (process.env.ECHEC_VOULU) throw new Error('échec voulu, fermeture normale')
     await play(phone, server)
     console.log(`\n${target} : OK`)
 } catch (error) {

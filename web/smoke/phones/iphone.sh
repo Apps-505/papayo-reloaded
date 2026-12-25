@@ -3,7 +3,7 @@
 # il se bloque parfois. Le premier échec reste signalé, car il peut révéler un vrai défaut. Usage : iphone.sh <site>
 set -uo pipefail
 
-node run.mjs iphone "$1" && exit 0
+ECHEC_VOULU=1 node run.mjs iphone "$1" && exit 0
 
 for image in iphone-*.png; do
     [ -e "$image" ] && mv "$image" "essai-1-$image"
