@@ -82,7 +82,7 @@ internal fun DepartedCard(departed: List<DepartedRow>) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
-                    PlayerAvatar(row.name, row.colorIndex, size = 26.dp)
+                    PlayerAvatar(row.name, row.colorIndex, size = 32.dp)
                     Text(
                         text = stringResource(Res.string.game_departed_row, row.name, row.total),
                         style = MaterialTheme.typography.bodyMedium,

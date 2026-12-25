@@ -1,12 +1,13 @@
 package com.leclaude.papayooreloaded.feature.round
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Button
@@ -29,16 +30,18 @@ import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.resources.Res
 import com.leclaude.papayooreloaded.resources.back
 import com.leclaude.papayooreloaded.resources.entry_edit_title
+import com.leclaude.papayooreloaded.resources.entry_excess
 import com.leclaude.papayooreloaded.resources.entry_mode_detail
 import com.leclaude.papayooreloaded.resources.entry_mode_total
 import com.leclaude.papayooreloaded.resources.entry_photo
+import com.leclaude.papayooreloaded.resources.entry_remaining
 import com.leclaude.papayooreloaded.resources.entry_title
-import com.leclaude.papayooreloaded.resources.entry_total_status
 import com.leclaude.papayooreloaded.resources.entry_validate
 import com.leclaude.papayooreloaded.resources.ic_arrow_back
 import com.leclaude.papayooreloaded.resources.ic_camera
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
 import org.jetbrains.compose.resources.painterResource
+import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
 
@@ -78,10 +81,11 @@ fun RoundEntryScreen(state: RoundEntryUiState, actions: RoundEntryActions, modif
     Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
         if (entry == null) return@Scaffold
         LazyColumn(
+            // Marge de la barre d'état hors de la liste : le compteur reste collé juste en dessous.
+            modifier = Modifier.padding(top = innerPadding.calculateTopPadding()),
             contentPadding = PaddingValues(
                 start = 20.dp,
                 end = 20.dp,
-                top = innerPadding.calculateTopPadding() + 8.dp,
                 bottom = innerPadding.calculateBottomPadding() + 24.dp,
             ),
             verticalArrangement = Arrangement.spacedBy(16.dp),
@@ -91,6 +95,7 @@ fun RoundEntryScreen(state: RoundEntryUiState, actions: RoundEntryActions, modif
             if (entry.form.bets != null && entry.variants.bet != null) {
                 item(key = "bets") { BetsCard(entry, actions.onBet) }
             }
+            stickyHeader(key = "remaining") { RemainingLine(entry) }
             when (entry.form.mode) {
                 EntryMode.TOTAL -> {
                     item(key = "totals") { TotalsCard(entry, actions.onTotal) }
@@ -102,7 +107,7 @@ fun RoundEntryScreen(state: RoundEntryUiState, actions: RoundEntryActions, modif
                     item(key = "results") { ResultsCard(entry) }
                 }
             }
-            item(key = "status") { StatusLine(entry) }
+            if (entry.evaluation.errors.isNotEmpty()) item(key = "error") { ErrorLine(entry) }
             item(key = "save") {
                 Button(
                     onClick = actions.onSave,
@@ -156,21 +161,35 @@ private fun ModeRow(mode: EntryMode, onMode: (EntryMode) -> Unit) {
     }
 }
 
-/** Total des plis saisi, et la première erreur à corriger. */
+/** Points restant à attribuer, de 250 à 0 ; reste visible au-dessus des cases quand l'écran défile. */
 @Composable
-private fun StatusLine(entry: RoundEntryUi) {
-    val evaluation = entry.evaluation
+private fun RemainingLine(entry: RoundEntryUi) {
+    val remaining = entry.evaluation.remaining
+    val ok = entry.evaluation.score != null
+    val colors = MaterialTheme.colorScheme
+    Text(
+        text = if (remaining < 0) {
+            pluralStringResource(Res.plurals.entry_excess, -remaining, -remaining)
+        } else {
+            stringResource(Res.string.entry_remaining, remaining) + if (ok) " ✓" else ""
+        },
+        style = MaterialTheme.typography.titleMedium,
+        color = when {
+            remaining < 0 -> colors.error
+            ok -> colors.primary
+            else -> colors.onSurface
+        },
+        modifier = Modifier
+            .fillMaxWidth()
+            .background(colors.background)
+            .padding(vertical = 8.dp),
+    )
+}
+
+/** Première erreur à corriger, s'il y en a une. */
+@Composable
+private fun ErrorLine(entry: RoundEntryUi) {
     val names = entry.seats.associate { it.id to it.name }
-    val message = evaluation.errors.firstNotNullOfOrNull { errorMessage(it, names) }
-    val ok = evaluation.score != null
-    Column(verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            text = stringResource(Res.string.entry_total_status, evaluation.trickTotal) + if (ok) " ✓" else "",
-            style = MaterialTheme.typography.titleSmall,
-            color = if (ok) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        message?.let {
-            Text(text = it, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
-        }
-    }
+    val message = entry.evaluation.errors.firstNotNullOfOrNull { errorMessage(it, names) } ?: return
+    Text(text = message, style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
 }

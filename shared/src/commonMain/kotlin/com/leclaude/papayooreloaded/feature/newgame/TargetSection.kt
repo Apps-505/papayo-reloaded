@@ -9,7 +9,6 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -25,7 +24,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.leclaude.papayooreloaded.resources.Res
 import com.leclaude.papayooreloaded.resources.action_cancel
@@ -36,6 +34,8 @@ import com.leclaude.papayooreloaded.resources.new_game_target_hint
 import com.leclaude.papayooreloaded.resources.new_game_target_other
 import com.leclaude.papayooreloaded.resources.new_game_target_points
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
+import com.leclaude.papayooreloaded.ui.components.digitsOnly
+import com.leclaude.papayooreloaded.ui.components.numberKeyboard
 import org.jetbrains.compose.resources.stringResource
 
 /** Score cible : valeurs courantes ou valeur libre. */
@@ -108,7 +108,7 @@ private fun TargetDialog(initial: Int, onConfirm: (Int) -> Unit, onDismiss: () -
         text = {
             OutlinedTextField(
                 value = text,
-                onValueChange = { text = it },
+                onValueChange = { text = digitsOnly(it, MAX_TARGET_DIGITS) },
                 label = { Text(stringResource(Res.string.new_game_target_points)) },
                 isError = parsed == null,
                 supportingText = if (parsed == null) {
@@ -117,7 +117,7 @@ private fun TargetDialog(initial: Int, onConfirm: (Int) -> Unit, onDismiss: () -
                     null
                 },
                 singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                keyboardOptions = numberKeyboard,
             )
         },
         confirmButton = {
@@ -130,3 +130,5 @@ private fun TargetDialog(initial: Int, onConfirm: (Int) -> Unit, onDismiss: () -
         },
     )
 }
+
+private const val MAX_TARGET_DIGITS = 4

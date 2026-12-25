@@ -128,7 +128,7 @@ private fun Header(
         IconButton(onClick = onBack) {
             Icon(painterResource(Res.drawable.ic_arrow_back), contentDescription = stringResource(Res.string.back))
         }
-        EditableAvatar(player.name, player.colorIndex, size = 44.dp, onIconChange = onIconChange)
+        EditableAvatar(player.name, player.colorIndex, size = 56.dp, onIconChange = onIconChange)
         Column(modifier = Modifier.weight(1f)) {
             Text(
                 text = player.name,

@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -22,7 +21,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import com.leclaude.papayooreloaded.resources.Res
 import com.leclaude.papayooreloaded.resources.action_cancel
@@ -35,6 +33,7 @@ import com.leclaude.papayooreloaded.resources.target_other
 import com.leclaude.papayooreloaded.resources.target_other_label
 import com.leclaude.papayooreloaded.resources.target_resume_title
 import com.leclaude.papayooreloaded.resources.target_step
+import com.leclaude.papayooreloaded.ui.components.numberKeyboard
 import org.jetbrains.compose.resources.stringResource
 
 /** Choix de la cible pour reprendre ou dupliquer : actuelle (si valable), +50, +100, +250 ou libre. */
@@ -117,7 +116,7 @@ private fun TargetChoicesContent(
                 label = { Text(stringResource(Res.string.target_other_label)) },
                 isError = other.isNotEmpty() && target == null,
                 singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                keyboardOptions = numberKeyboard,
                 modifier = Modifier.fillMaxWidth(),
             )
         }

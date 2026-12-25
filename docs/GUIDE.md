@@ -27,9 +27,9 @@ Une fois installée, l'appli apparaît sous le nom **Papayoo +** sur l'écran d'
 3. **Partie** → « Lancer la manche ».
 4. **Début de manche** : l'écran indique qui distribue et à qui chacun donne ses cartes. Touchez la couleur donnée par le dé (ou « Lancer le dé »), et notez les paris. Tout est enregistré aussitôt : on peut fermer l'application pendant la manche.
 5. **Fin de manche** :
-   - *Total* : tapez les points des plis de chacun, indiquez qui a ramassé le Payoo 1 (variante) et, si vous voulez, le Papayoo ;
+   - *Total* : tapez les points des plis de chacun, indiquez qui a ramassé le Payoo 1 (variante) et, si vous voulez, le Papayoo. Pour le dernier joueur, touchez le nombre en gris dans sa case : c'est ce qui reste ;
    - *Détail* : pour chaque joueur, cochez ses Payoos et attribuez le Papayoo ;
-   - le résultat de chacun s'affiche ; « Valider la manche » quand le total fait 250.
+   - le résultat de chacun s'affiche ; le compteur « Reste » descend de 250 à 0 ; « Valider la manche » quand il est à 0.
 6. **Partie** : classement, graphe (touchez une courbe ou un nom pour le détail), tableau des manches (touchez une manche pour la corriger, paris compris), flèche de retour en haut pour supprimer la dernière manche, « Terminer la partie maintenant » pour arrêter avant la cible.
 
 ## Historique

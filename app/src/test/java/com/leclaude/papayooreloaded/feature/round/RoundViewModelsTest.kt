@@ -71,7 +71,7 @@ class RoundViewModelsTest {
         assertTrue(entry.editing)
         assertEquals("50", entry.form.totals[ids[3]])
         viewModel.setTotal(ids[0], "40")
-        viewModel.setTotal(ids[1], "60")
+        viewModel.setTotal(ids[1], "-60,")
         viewModel.save()
         assertEquals(40, games.games.value.single().records.single().input.trickPoints[ids[0]])
     }

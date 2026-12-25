@@ -136,7 +136,13 @@
     <string name="entry_who_took">Qui a ramassé…</string>
     <string name="entry_papayoo">le Papayoo</string>
     <string name="entry_payoo_one">le Payoo 1 (bonus −10)</string>
-    <string name="entry_total_status">Total des plis : %1$d / 250</string>
+    <string name="entry_remaining">Reste : %1$d</string>
+    <plurals name="entry_excess">
+        <item quantity="one">%1$d point de trop</item>
+        <item quantity="many">%1$d points de trop</item>
+        <item quantity="other">%1$d points de trop</item>
+    </plurals>
+    <string name="entry_accept_suggestion">%1$s : mettre %2$d</string>
     <string name="entry_error_payoo_one">Indiquez qui a ramassé le Payoo 1</string>
     <string name="entry_error_holder">%1$s n’a pas assez de points pour cette carte</string>
     <string name="entry_error_negative">Les points ne peuvent pas être négatifs</string>

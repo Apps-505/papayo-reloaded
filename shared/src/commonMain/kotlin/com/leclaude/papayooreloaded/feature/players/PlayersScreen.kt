@@ -88,7 +88,7 @@ fun PlayersScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(12.dp),
                     ) {
-                        EditableAvatar(player.name, player.colorIndex, size = 40.dp) { onIconChange(player.id, it) }
+                        EditableAvatar(player.name, player.colorIndex, size = 50.dp) { onIconChange(player.id, it) }
                         Column(modifier = Modifier.weight(1f)) {
                             Text(player.name, style = MaterialTheme.typography.titleMedium)
                             Text(

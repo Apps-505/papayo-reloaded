@@ -15,7 +15,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
@@ -37,7 +36,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
@@ -65,6 +63,8 @@ import com.leclaude.papayooreloaded.resources.start_roll
 import com.leclaude.papayooreloaded.resources.start_title
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
+import com.leclaude.papayooreloaded.ui.components.digitsOnly
+import com.leclaude.papayooreloaded.ui.components.numberKeyboard
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -172,11 +172,11 @@ private fun PassCard(round: RoundStartUi) {
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = Arrangement.spacedBy(8.dp),
                 ) {
-                    PlayerAvatar(pass.from.name, pass.from.colorIndex, size = 26.dp)
+                    PlayerAvatar(pass.from.name, pass.from.colorIndex, size = 32.dp)
                     Text(pass.from.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
                     Text("→", style = MaterialTheme.typography.titleMedium, color = MaterialTheme.colorScheme.primary)
                     Text(pass.to.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
-                    PlayerAvatar(pass.to.name, pass.to.colorIndex, size = 26.dp)
+                    PlayerAvatar(pass.to.name, pass.to.colorIndex, size = 32.dp)
                 }
             }
             Text(
@@ -258,7 +258,7 @@ private fun BetRow(seat: SeatUi, bet: Int?, onBet: (PlayerId, Int?) -> Unit) {
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(10.dp),
     ) {
-        PlayerAvatar(seat.name, seat.colorIndex, size = 28.dp)
+        PlayerAvatar(seat.name, seat.colorIndex, size = 36.dp)
         Text(seat.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         if (bet == null) {
             OutlinedButton(onClick = { onBet(seat.id, 0) }) { Text(stringResource(Res.string.start_bet_place)) }
@@ -267,12 +267,12 @@ private fun BetRow(seat: SeatUi, bet: Int?, onBet: (PlayerId, Int?) -> Unit) {
             OutlinedTextField(
                 value = text,
                 onValueChange = { value ->
-                    text = value
-                    value.trim().toIntOrNull()?.let { onBet(seat.id, it) }
+                    text = digitsOnly(value, MAX_POINT_DIGITS)
+                    text.toIntOrNull()?.let { onBet(seat.id, it) }
                 },
                 label = { Text(stringResource(Res.string.start_bet_points)) },
                 singleLine = true,
-                keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Number),
+                keyboardOptions = numberKeyboard,
                 modifier = Modifier.width(BET_FIELD_WIDTH.dp),
             )
             IconButton(onClick = { onBet(seat.id, null) }) {

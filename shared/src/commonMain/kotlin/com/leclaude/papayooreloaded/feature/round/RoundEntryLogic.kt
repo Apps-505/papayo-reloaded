@@ -5,11 +5,15 @@ import com.leclaude.papayooreloaded.domain.model.RoundInput
 import com.leclaude.papayooreloaded.domain.model.Suit
 import com.leclaude.papayooreloaded.domain.model.Variants
 import com.leclaude.papayooreloaded.domain.rules.CardTally
+import com.leclaude.papayooreloaded.domain.rules.MissingPoints
 import com.leclaude.papayooreloaded.domain.rules.PapayooDeck
 import com.leclaude.papayooreloaded.domain.rules.RoundError
 import com.leclaude.papayooreloaded.domain.rules.RoundRecord
 import com.leclaude.papayooreloaded.domain.rules.RoundScore
 import com.leclaude.papayooreloaded.domain.rules.RoundScorer
+
+/** Chiffres d'un nombre de points d'une manche ou d'un pari : 250 au plus. */
+internal const val MAX_POINT_DIGITS = 3
 
 enum class EntryMode { TOTAL, DETAIL }
 
@@ -48,12 +52,14 @@ data class RoundEntryForm(
  *
  * @property input saisie complète, ou null tant qu'un total manque (saisie rapide)
  *   ou qu'une carte n'est pas attribuée (saisie détaillée).
- * @property trickTotal somme des points des plis déjà saisis.
+ * @property remaining points des plis restant à attribuer sur 250 ; négatif si la saisie dépasse.
+ * @property suggestions points proposés aux joueurs sans total (saisie rapide).
  * @property score résultat de la manche, si la saisie est complète et valide.
  */
 data class RoundEntryEvaluation(
     val input: RoundInput?,
-    val trickTotal: Int,
+    val remaining: Int,
+    val suggestions: Map<PlayerId, Int>,
     val errors: List<RoundError>,
     val score: RoundScore?,
 )
@@ -85,7 +91,8 @@ object RoundEntryLogic {
         val errors = input?.let { RoundScorer.validate(it, players, variants) }.orEmpty()
         return RoundEntryEvaluation(
             input = input,
-            trickTotal = points.values.sum(),
+            remaining = MissingPoints.remaining(points),
+            suggestions = if (form.mode == EntryMode.TOTAL) MissingPoints.suggest(points, players) else emptyMap(),
             errors = errors,
             score = if (input != null && errors.isEmpty()) RoundScorer.score(input, players, variants) else null,
         )
