@@ -4,6 +4,10 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
+### Corrigé
+
+- Version web : quand le navigateur coupe l'affichage graphique de la page (surtout sur iPhone), l'écran restait blanc. La page se recharge maintenant seule et rouvre le même écran.
+
 ## [0.1.0] - 2026-12-25
 
 Première version publiée, en version d'essai.
