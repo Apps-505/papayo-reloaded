@@ -47,7 +47,7 @@ Première version publiée, en version d'essai.
 ### Corrigé
 
 - Version web sur téléphone : le clavier numérique s'ouvre pour toutes les cases de nombres (points, paris, cible), au lieu du clavier complet. Ces cases n'acceptent plus que des chiffres.
-- Version web : quand le navigateur coupe l'affichage graphique de la page (surtout sur iPhone), l'écran restait blanc. La page se recharge maintenant seule et rouvre le même écran.
+- Version web : quand le navigateur coupe l'affichage graphique de la page (surtout sur iPhone), l'écran restait blanc. La page se recharge maintenant seule au bout de 3 secondes et rouvre le même écran.
 - Version web : la version hors ligne se télécharge plus vite à la première visite. Les images sont réunies en un seul fichier, au lieu de plus de 400 téléchargements (sur iPhone simulé : 15 s au plus, contre 50 s ou plus).
 - Version web : avec un réseau ou un téléphone lent, l'appli pouvait s'ouvrir sans sa base de données et ne rien enregistrer, sans le dire. Elle attend maintenant la base jusqu'à une minute, au lieu de 4 secondes.
 - Version web : l'écran restait blanc à l'ouverture d'une partie, ou à l'accueil s'il y avait une partie terminée. Les noms des mois, chargés en différé par le navigateur, étaient lus trop tôt.
