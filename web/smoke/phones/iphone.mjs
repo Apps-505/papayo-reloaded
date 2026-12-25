@@ -3,7 +3,8 @@
 import { execFileSync, spawn } from 'node:child_process'
 import { READ_SCREEN } from './scenario.mjs'
 
-const PORT = 4444
+// Autre port au second essai : le premier peut rester occupé.
+const PORT = process.env.WEBDRIVER_PORT ?? 4444
 
 async function request(method, path, body) {
     const response = await fetch(`http://localhost:${PORT}${path}`, { method, body: body && JSON.stringify(body), signal: AbortSignal.timeout(120000) })
@@ -40,6 +41,7 @@ async function openSession(udid, attempts = 3) {
 export async function openIphone(url) {
     const udid = simulator()
     const driver = spawn('safaridriver', ['-p', String(PORT)], { stdio: 'inherit' })
+    driver.on('exit', (code, signal) => console.log(`safaridriver arrêté (${code ?? signal})`))
     // Le pilote met parfois plusieurs secondes à répondre.
     for (let i = 0; i < 60; i++) {
         if (await request('GET', '/status').then((s) => s.ready, () => false)) break

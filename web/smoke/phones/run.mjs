@@ -6,14 +6,16 @@ import { play } from './scenario.mjs'
 const [target, root = '../../build/dist/wasmJs/productionExecutable'] = process.argv.slice(2)
 const port = 8123
 const url = `http://localhost:${port}/`
+let phone
 // Un simulateur bloqué ne doit pas retenir la CI jusqu'à sa limite, qui effacerait le journal.
-setTimeout(() => {
+setTimeout(async () => {
     console.error(`::error::${target} : essai abandonné après 10 minutes`)
+    // Session fermée si possible : sinon, le pilote de Safari peut refuser l'essai suivant.
+    await Promise.race([phone?.close(), new Promise((resolve) => setTimeout(resolve, 20000))]).catch(() => {})
     process.exit(1)
 }, 600000).unref()
 
 const server = await start(root, port)
-let phone
 try {
     if (target === 'iphone') phone = await (await import('./iphone.mjs')).openIphone(url)
     else if (target === 'app') phone = await (await import('./app.mjs')).openApp()

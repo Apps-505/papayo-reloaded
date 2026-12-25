@@ -9,11 +9,12 @@ for image in iphone-*.png; do
     [ -e "$image" ] && mv "$image" "essai-1-$image"
 done
 echo "Premier essai en échec, second essai sur le même simulateur"
-pkill -x safaridriver
+pkill -9 -x safaridriver
+pkill -9 -f com.apple.WebDriver
 xcrun simctl terminate "$UDID" com.apple.mobilesafari
 sleep 5
 
-node run.mjs iphone "$1" || exit 1
+WEBDRIVER_PORT=4445 node run.mjs iphone "$1" || exit 1
 message="iPhone : réussi au second essai seulement. Lire l'échec du premier dans le journal avant de conclure."
 echo "::warning::$message"
 echo "⚠️ $message" >> "$GITHUB_STEP_SUMMARY"
