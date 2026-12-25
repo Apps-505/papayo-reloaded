@@ -243,6 +243,8 @@ export async function play(phone, server) {
             await phone.type('70')
             await see(/^Reste : 180/)
             await phone.hideKeyboard?.()
+            // Le temps d'enregistrer la frappe (ADR 0026) : l'appli attend autant avant de recharger une page à l'affichage coupé.
+            await sleep(3000)
             await reload()
             await see(/^Reste : 180/, { timeout: 60000 })
             // Terminer la saisie : la manche s'enregistre et la partie s'ouvre.
