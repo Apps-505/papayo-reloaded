@@ -167,8 +167,17 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
 
 - **Installation** sur l'écran d'accueil (Android et iPhone) : entrée « Installer l'appli » du menu ⋮ (sur iPhone : mode d'emploi « Partager › Sur l'écran d'accueil »), masquée une fois l'appli installée. Orientation libre.
 - **Hors ligne** : une fois chargé, le site fonctionne sans réseau, icônes des joueurs comprises (toutes téléchargées à la première visite).
-- **Protection des données** : le site demande au navigateur de ne pas effacer ses données ; s'il refuse, un message discret, une seule fois sur l'accueil : « Pensez à sauvegarder régulièrement ». Il reste affiché jusqu'à l'appui sur OK, puis ne revient plus.
-- **Base impossible à ouvrir** (erreur, ou pas de réponse après 75 secondes) : l'appli est remplacée par le message « Impossible d'ouvrir vos parties », avec un bouton **Réessayer** qui recharge la page. Rien ne serait enregistré autrement.
+- **Protection des données** : le site demande au navigateur de ne pas effacer ses données ; s'il refuse, un message discret, une seule fois sur l'accueil : « Sauvegardes régulières conseillées ». Il reste affiché jusqu'à l'appui sur OK, puis ne revient plus.
+- **Base impossible à ouvrir** (erreur, ou pas de réponse après 75 secondes) : l'appli est remplacée par le message « Impossible d'ouvrir les parties », avec un bouton **Réessayer** qui recharge la page. Rien ne serait enregistré autrement.
 - **Affichage coupé par le navigateur** (mémoire insuffisante, retour d'arrière-plan, surtout sur iPhone) : la page se recharge seule et rouvre le même écran. La saisie d'une nouvelle manche est retrouvée ; une correction non validée est perdue.
 - **À propos** (menu ⋮, web et Android) : version, licences et politique de confidentialité ([`PRIVACY.md`](../PRIVACY.md)), ouverte dans le navigateur. Une fonction qui change les données utilisées, les autorisations ou l'accès à Internet met à jour `PRIVACY.md`, en français et en anglais, avec sa date.
 - **Nouvelle version** : bandeau « Nouvelle version disponible » avec un bouton Recharger, refermable ; la nouvelle version s'applique de toute façon à la prochaine ouverture.
+
+## 9. Apparence
+
+Règles communes aux applis d'Apps-505 ([design](https://github.com/Apps-505/standards/blob/main/regles/design.md), § 12).
+
+- Fond vert très pâle (brun très foncé en affichage sombre), cartes arrondies, commandes en vert, action principale en orange. Les couleurs ne suivent pas le fond d'écran du téléphone.
+- Thème : comme le téléphone (par défaut), clair ou sombre, au choix dans le menu ⋮ de l'accueil.
+- Accueil sans aucune partie : une illustration, une phrase d'explication et le bouton « Nouvelle partie ».
+- Textes en français neutres, sans « tu » ni « vous ».

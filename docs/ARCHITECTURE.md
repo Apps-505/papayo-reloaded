@@ -19,7 +19,7 @@ L'application suit l'architecture recommandée par Google (*Guide to app archite
  └────────────────────────────────────────┘
 ```
 
-Règle de dépendance : `app` et `web` → `shared` → `domain`. L'interface entière (`App()`) est commune ; chaque point d'entrée ne fournit que sa base, ses fichiers et démarre Koin avec `repositoryModule` et `viewModelModule` (communs) plus son module de données. `domain` ne dépend de rien (ni Android, ni bibliothèque). `shared` est en Kotlin Multiplatform (Android et WebAssembly) : son code commun n'utilise aucune API d'Android ni de Java ; ce qui en dépend est déclaré en `expect` et fourni par plateforme (`androidMain`, `wasmJsMain`) : couleurs dynamiques, sélecteurs de fichiers et partage. Voir [ADR 0011](adr/0011-kotlin-multiplatform.md). Les écrans ne connaissent que les interfaces de dépôts (`GameRepository`, `PlayerRepository`, `SettingsRepository`), ce qui permet de les tester avec des doublures.
+Règle de dépendance : `app` et `web` → `shared` → `domain`. L'interface entière (`App()`) est commune ; chaque point d'entrée ne fournit que sa base, ses fichiers et démarre Koin avec `repositoryModule` et `viewModelModule` (communs) plus son module de données. `domain` ne dépend de rien (ni Android, ni bibliothèque). `shared` est en Kotlin Multiplatform (Android et WebAssembly) : son code commun n'utilise aucune API d'Android ni de Java ; ce qui en dépend est déclaré en `expect` et fourni par plateforme (`androidMain`, `wasmJsMain`) : sélecteurs de fichiers et partage. Voir [ADR 0011](adr/0011-kotlin-multiplatform.md). Les écrans ne connaissent que les interfaces de dépôts (`GameRepository`, `PlayerRepository`, `SettingsRepository`), ce qui permet de les tester avec des doublures.
 
 ## Le moteur de règles (`domain`)
 
@@ -58,7 +58,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | `round_scores` | Points des plis et annonce de chaque joueur | (`round_id`, `player_id`) |
 | `last_variants` | Une ligne : derniers réglages de variantes et état de l'interrupteur | `id` = 0 |
 | `draft_bets` | Paris annoncés au début de la manche en cours (la couleur du Papayoo est dans `games.draft_papayoo_suit`) | (`game_id`, `player_id`) |
-| `draft_scores` | Saisie de fin de la manche en cours, pas encore validée : points, Papayoo, Payoo 1 et Payoos cochés de chaque joueur ([ADR 0025](adr/0025-saisie-de-fin-de-manche-en-base.md)) | (`game_id`, `player_id`) |
+| `draft_scores` | Saisie de fin de la manche en cours, pas encore validée : points, Papayoo, Payoo 1 et Payoos cochés de chaque joueur ([ADR 0026](adr/0026-saisie-de-fin-de-manche-en-base.md)) | (`game_id`, `player_id`) |
 | `app_settings` | Une ligne : réglages de l'application (thème) | `id` = 0 |
 | `setup_changes` | Changement de paramètres en cours de partie, valable à partir de `before_round` : variantes, donneur de cette manche, sens, cible avant/après ([ADR 0012](adr/0012-modifier-une-partie.md)) | `id` auto ; (`game_id`, `before_round`) unique |
 | `setup_change_players` | Joueurs présents après un changement, à leur place ; score d'arrivée de ceux qui arrivent | (`change_id`, `seat`) |

@@ -1,4 +1,4 @@
-# 0025. Saisie de fin de manche enregistrée en base
+# 0026. Saisie de fin de manche enregistrée en base
 
 - Statut : Acceptée
 - Date : 2026-12-25
