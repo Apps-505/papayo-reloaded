@@ -147,7 +147,8 @@ private fun TotalField(name: String, value: String, suggestion: Int?, onValue: (
             value = value,
             onValueChange = onValue,
             singleLine = true,
-            placeholder = suggestion?.let { { Text(it.toString()) } },
+            // Toujours présent, même vide : ajouté après coup, le texte gris resterait invisible.
+            placeholder = { Text(suggestion?.toString().orEmpty()) },
             keyboardOptions = numberKeyboard,
             modifier = Modifier
                 .width(FIELD_WIDTH.dp)

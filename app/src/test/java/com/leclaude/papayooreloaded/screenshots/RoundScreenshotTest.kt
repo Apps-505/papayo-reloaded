@@ -1,5 +1,10 @@
 package com.leclaude.papayooreloaded.screenshots
 
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.leclaude.papayooreloaded.domain.model.RoundDraft
 import com.leclaude.papayooreloaded.domain.model.Suit
@@ -67,7 +72,11 @@ class RoundScreenshotTest : ScreenshotTest() {
 
     @Test
     fun totalEntrySuggestion() = capture("round_entry_suggestion") {
-        val form = RoundEntryForm(totals = ids.take(4).zip(listOf("15", "52", "6", "169")).toMap())
+        // La proposition apparaît en cours de saisie, comme sur un téléphone, et non dès l'ouverture de l'écran.
+        var form by remember { mutableStateOf(RoundEntryForm()) }
+        LaunchedEffect(Unit) {
+            form = RoundEntryForm(totals = ids.take(4).zip(listOf("15", "52", "6", "169")).toMap())
+        }
         RoundEntryScreen(RoundEntryUiState(loading = false, entry = entry(form)), RoundEntryActions())
     }
 
