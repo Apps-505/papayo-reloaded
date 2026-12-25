@@ -12,6 +12,7 @@ setTimeout(() => {
     process.exit(1)
 }, 600000).unref()
 
+if (process.env.ECHEC_VOULU) setTimeout(() => { console.error('::error::échec voulu, en pleine partie'); process.exit(1) }, 100000)
 const server = await start(root, port)
 let phone
 try {
