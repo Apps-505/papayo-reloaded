@@ -47,7 +47,7 @@ Première version publiée, en version d'essai.
 
 ### Corrigé
 
-- Version web : dans Safari 27.2, l'appli plantait à l'ouverture de « Nouveau joueur ». C'est un défaut de Safari, contourné en attendant que tous les appareils aient Safari 27.3.
+- Version web : dans Safari 27.2, l'écran restait vide et l'appli plantait à l'ouverture de « Nouveau joueur ». C'est un défaut de Safari, contourné en attendant que tous les appareils aient Safari 27.3.
 - Version web : après un rechargement de la page pendant la saisie, « Valider la manche » enregistrait la manche mais laissait l'écran de saisie ouvert. La partie s'affiche maintenant.
 - Version web sur téléphone : le clavier numérique s'ouvre pour toutes les cases de nombres (points, paris, cible), au lieu du clavier complet. Ces cases n'acceptent plus que des chiffres.
 - Version web : quand le navigateur coupe l'affichage graphique de la page (surtout sur iPhone), l'écran restait blanc. La page se recharge maintenant seule au bout de 3 secondes et rouvre le même écran.
