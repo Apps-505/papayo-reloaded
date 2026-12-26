@@ -45,14 +45,15 @@ jobs:
           path: app/build/outputs/apk/debug/*.apk
 
   mac:
-    name: Safari Mac ${{ matrix.n }}
+    name: Safari Mac ${{ matrix.os }} ${{ matrix.n }}
     needs: compile
-    runs-on: macos-26-intel
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 25
     strategy:
       fail-fast: false
       matrix:
-        n: [1, 2, 3]
+        os: [macos-15-intel, macos-15, macos-26]
+        n: [1, 2]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
@@ -69,8 +70,13 @@ jobs:
         env:
           SAFARI_MAC: 1
         run: node run.mjs iphone ../../../site
+      - name: Dernière capture
+        if: always()
+        run: |
+          f=$(ls -t web/smoke/phones/*.png | head -1); echo "FICHIER $f"
+          sips -Z 700 -s format jpeg -s formatOptions 30 "$f" --out e.jpg > /dev/null; echo "IMG:$(base64 -i e.jpg | tr -d '\n')"
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: screenshots-mac-${{ matrix.n }}
+          name: screenshots-mac-${{ matrix.os }}-${{ matrix.n }}
           path: web/smoke/phones/*.png
