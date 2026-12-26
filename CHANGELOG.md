@@ -14,7 +14,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
-- Essais avant fusion et publication : partie complète jouée aussi dans Safari sur Mac, plus récent que celui de l'iPhone simulé, avec contrôle de l'image affichée. Aucun effet sur l'application.
+- Essais avant publication : l'ouverture de l'appli et l'ajout de joueurs sont aussi vérifiés dans Safari sur Mac, plus récent que celui de l'iPhone simulé, avec contrôle de l'image affichée. Safari n'est plus essayé avant chaque fusion (ADR 0030). Aucun effet sur l'application.
 
 ## [0.1.0] - 2026-12-25
 

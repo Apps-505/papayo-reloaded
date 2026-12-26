@@ -102,6 +102,12 @@ Après une modification volontaire de l'interface, mettre à jour les référenc
 1. Un agent prépare la version : section « Non publié » du CHANGELOG passée sous le numéro de la version, `papayoo.version` mis à ce numéro dans `gradle.properties`.
 2. Sur GitHub, *Releases* → *Draft a new release* : créer l'étiquette `vX.Y.Z`, *Generate release notes*, puis *Publish release*. Le workflow `release.yml` vérifie, compile et joint les APK à la Release (`papayoo-reloaded-X.Y.Z.apk`, plus `-release` si la clé de publication existe) ; `web.yml` met la version web en production. Une pré-version (*Set as a pre-release*) reçoit les APK mais n'est pas mise en ligne.
 
+Avant de publier, l'agent lance `phones.yml` sur `main` avec la case « Avant publication ». Puis, sur un vrai iPhone si possible (5 minutes, version de test) :
+
+- ajouter des joueurs au clavier, faire défiler « Nouvelle partie » et saisir une manche ;
+- ajouter l'appli à l'écran d'accueil, puis l'ouvrir en mode avion : la partie est toujours là ;
+- enregistrer la sauvegarde proposée en fin de partie.
+
 Procédure détaillée : [README du repo standards](https://github.com/Apps-505/standards#publier-une-version-depuis-un-téléphone). Voir les ADR [0018](docs/adr/0018-numero-de-version.md) et [0020](docs/adr/0020-publication-par-une-release-github.md).
 
 ## Licences
@@ -121,7 +127,7 @@ La version release est signée seulement si ces Secrets GitHub existent : `RELEA
 - `android.yml`, à chaque push et pull request : ktlint, detekt, build debug (APK téléchargeable), tests unitaires et tests d'écran, couverture Kover, lint Android, build release ; tests instrumentés sur émulateur dans un second job.
 - Sur une PR, `android.yml` et `web.yml` ne lancent que l'utile : rien à compiler pour de la documentation seule, pas d'émulateur si rien ne touche la base (chemins dans `.github/portee-ci.txt`, ADR [0022](docs/adr/0022-ci-allegee-sur-les-pr.md) et [0023](docs/adr/0023-tri-de-la-ci-partage.md)). Sur `main`, tout est vérifié.
 - `web.yml`, à chaque push sur `main`, pull request et publication d'une Release : compile la version web (site téléchargeable), vérifie le verrou npm, lance le test de fumée dans Chrome, puis met en ligne sur Cloudflare Pages. Seul workflow à compiler le site : `android.yml` ne le fait pas.
-- `phones.yml` (« Téléphones simulés »), lancé par l'agent avant de fusionner une PR qui touche la base, les sauvegardes, la version web ou une dépendance majeure, et avant chaque publication (`AGENTS.md`) : joue une partie complète dans Safari sur iPhone et sur Mac, dans Chrome et dans l'appli sur Android, avec captures à télécharger. Onglet Actions → *Téléphones simulés* → *Run workflow*, sur la branche de la PR ([ADR 0024](docs/adr/0024-essais-sur-telephones-simules.md)). L'iPhone et Safari sur Mac se décochent quand le code propre au web ne change pas ([ADR 0027](docs/adr/0027-essais-iphone-plus-courts.md), [ADR 0028](docs/adr/0028-essai-safari-sur-mac.md)).
+- `phones.yml` (« Téléphones simulés »), lancé par l'agent avant de fusionner une PR qui touche la base, les sauvegardes, la version web ou une dépendance majeure, et avant chaque publication (`AGENTS.md`) : joue une partie complète dans Chrome et dans l'appli sur Android, avec captures à télécharger. Avant une publication, la case du même nom ajoute une partie complète dans Safari sur iPhone et un court essai de Safari sur Mac. Onglet Actions → *Téléphones simulés* → *Run workflow*, sur la branche de la PR ([ADR 0024](docs/adr/0024-essais-sur-telephones-simules.md), [ADR 0030](docs/adr/0030-test-safari-minimal.md)).
 - `release.yml`, à la publication d'une Release GitHub : vérifications et APK joints à la Release (workflow commun `release-android.yml` du repo `Apps-505/standards`) ; à la main ou par une PR qui le modifie : essai à blanc, APK dans les artefacts.
 - `titre-pr.yml`, à chaque pull request : vérifie le format du titre (workflow partagé du repo `Apps-505/standards`).
 - `nettoyer-branches.yml` (« Nettoyage des branches »), chaque lundi ou à la main (à blanc par défaut) : supprime les branches terminées et signale les autres (fichier commun, [README du repo standards](https://github.com/Apps-505/standards#nettoyage-des-branches)).

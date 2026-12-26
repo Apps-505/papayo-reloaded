@@ -1,6 +1,6 @@
 # 0028. Essai dans Safari sur Mac
 
-- Statut : Acceptée (complète les ADR [0024](0024-essais-sur-telephones-simules.md) et [0027](0027-essais-iphone-plus-courts.md))
+- Statut : Remplacée par l'[ADR 0030](0030-test-safari-minimal.md)
 - Date : 2026-12-26
 
 ## Contexte
