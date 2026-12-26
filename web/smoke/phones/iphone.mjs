@@ -1,7 +1,11 @@
 // Safari dans le simulateur d'iPhone d'Apple, piloté par safaridriver (fourni avec macOS, protocole WebDriver).
 // Le simulateur partage le réseau du Mac : http://localhost y est le site servi par run.mjs.
 import { execFileSync, spawn } from 'node:child_process'
+import { writeFileSync } from 'node:fs'
 import { READ_SCREEN } from './scenario.mjs'
+
+// Essai : Safari du Mac, sans simulateur, dans une fenêtre étroite et à la souris.
+const MAC = process.env.SAFARI_MAC === '1'
 
 let port = 4444
 
@@ -42,7 +46,7 @@ async function openSession(udid, attempts = 3) {
     try {
         return await request('POST', '/session', {
             capabilities: {
-                alwaysMatch: { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceUDID': udid },
+                alwaysMatch: MAC ? { browserName: 'safari', platformName: 'macOS' } : { browserName: 'safari', platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceUDID': udid },
             },
         })
     } catch (error) {
@@ -75,14 +79,15 @@ function dropDriver() {
 }
 
 export async function openIphone(url) {
-    const udid = simulator()
+    const udid = MAC ? '' : simulator()
     await startDriver()
     const { sessionId, capabilities } = await openSession(udid)
     console.log(`Safari ${capabilities.browserVersion}, iOS ${capabilities['safari:platformVersion'] ?? ''}`)
     const session = `/session/${sessionId}`
     await request('POST', `${session}/timeouts`, { script: 30000, pageLoad: PAGE_LOAD })
+    if (MAC) console.log('Fenêtre', JSON.stringify(await request('POST', `${session}/window/rect`, { x: 0, y: 0, width: 500, height: 1000 })))
     const actions = (list) => request('POST', `${session}/actions`, { actions: list })
-    const touch = (steps) => actions([{ type: 'pointer', id: 'finger', parameters: { pointerType: 'touch' }, actions: steps }])
+    const touch = (steps) => actions([{ type: 'pointer', id: 'finger', parameters: { pointerType: MAC ? 'mouse' : 'touch' }, actions: steps }])
     // Safari ne transmet la fin d'un geste qu'à l'ordre suivant : on la demande.
     const release = () => request('DELETE', `${session}/actions`)
     const point = (x, y, duration = 0) => ({ type: 'pointerMove', duration, x: Math.round(x), y: Math.round(y), origin: 'viewport' })
@@ -111,6 +116,10 @@ export async function openIphone(url) {
             if (!inserted) throw new Error('aucun champ de saisie actif')
         },
         async scroll(dy, { width, height }) {
+            if (MAC) {
+                await actions([{ type: 'wheel', id: 'wheel', actions: [{ type: 'scroll', duration: 0, x: Math.round(width / 2), y: Math.round(height / 2), deltaX: 0, deltaY: dy }] }])
+                return
+            }
             await touch([
                 point(width / 2, height / 2 + dy / 2),
                 { type: 'pointerDown', button: 0 },
@@ -122,6 +131,7 @@ export async function openIphone(url) {
         },
         // Tout l'écran du téléphone, clavier et fenêtres de Safari compris.
         async screenshot(name) {
+            if (MAC) return writeFileSync(`mac-${name}.png`, Buffer.from(await request('GET', `${session}/screenshot`), 'base64'))
             execFileSync('xcrun', ['simctl', 'io', udid, 'screenshot', `iphone-${name}.png`], { stdio: 'ignore' })
         },
         async close() {

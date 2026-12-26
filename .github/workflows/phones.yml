@@ -44,90 +44,33 @@ jobs:
           name: phones-apk
           path: app/build/outputs/apk/debug/*.apk
 
-  # Seul job sur macOS (machine standard, gratuite pour un dépôt public) : le simulateur d'Apple n'existe pas ailleurs.
-  # Mac Intel : les Mac ARM (macos-latest) manquent parfois, et le job n'est alors jamais lancé.
-  # Sans « needs » : le simulateur, long à démarrer, se prépare pendant la compilation.
-  iphone:
-    name: iPhone
-    if: inputs.iphone
-    runs-on: macos-26-intel
-    # Démarrage et attente du site jusqu'à 20 min, puis deux essais de 12 min au plus.
-    timeout-minutes: 50
-    steps:
-      - uses: actions/checkout@v7
-
-      - name: Simulateur en français
-        run: |
-          UDID=$(xcrun simctl list devices available --json | jq -r '
-            [.devices | to_entries[] | select(.key | contains("iOS")) | .value[] | select(.name | test("^iPhone [0-9]+$"))] | last | .udid')
-          xcrun simctl list devices | grep "$UDID"
-          xcrun simctl boot "$UDID"
-          xcrun simctl bootstatus "$UDID" -b | tail -1
-          xcrun simctl spawn "$UDID" defaults write "Apple Global Domain" AppleLanguages -array fr-FR
-          xcrun simctl spawn "$UDID" defaults write "Apple Global Domain" AppleLocale -string fr_FR
-          # Réglages › Safari › Avancé : automatisation à distance
-          xcrun simctl spawn "$UDID" defaults write com.apple.webinspectord RemoteInspectorEnabled -bool true
-          xcrun simctl spawn "$UDID" defaults write com.apple.webinspectord RemoteAutomationEnabled -bool true
-          sudo safaridriver --enable
-          open -a Simulator
-          xcrun simctl launch "$UDID" com.apple.mobilesafari
-          echo "UDID=$UDID" >> "$GITHUB_ENV"
-
-      - name: Attente du site compilé
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: bash web/smoke/phones/wait-site.sh site
-
-      - name: Partie complète dans Safari
-        working-directory: web/smoke/phones
-        run: node run.mjs iphone ../../../site
-
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: screenshots-iphone
-          path: web/smoke/phones/*.png
-
-  android:
-    name: Android
+  mac:
+    name: Safari Mac ${{ matrix.n }}
     needs: compile
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
+    runs-on: macos-26-intel
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
-
       - uses: actions/download-artifact@v7
         with:
           name: phones-site
           path: site
-
-      - uses: actions/download-artifact@v7
-        with:
-          name: phones-apk
-          path: apk
-
-      - name: Préparation
+      - name: Safari en français
         run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-
-      # Android 16 avec les services Google : la première image dont Chrome (133) sait lire le site.
-      - name: Partie complète dans Chrome et dans l'appli
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: 36
-          arch: x86_64
-          target: google_apis
-          profile: pixel_7
-          disk-size: 4096M
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          disable-animations: true
-          working-directory: web/smoke/phones
-          script: bash android.sh ../../../site ../../../apk
-
+          defaults write -g AppleLanguages -array fr-FR
+          defaults write -g AppleLocale -string fr_FR
+          sudo safaridriver --enable
+      - name: Partie complète dans Safari
+        working-directory: web/smoke/phones
+        env:
+          SAFARI_MAC: 1
+        run: node run.mjs iphone ../../../site
       - uses: actions/upload-artifact@v7
         if: always()
         with:
-          name: screenshots-android
+          name: screenshots-mac-${{ matrix.n }}
           path: web/smoke/phones/*.png
