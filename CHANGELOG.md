@@ -4,6 +4,10 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
+### Projet
+
+- Essais avant fusion et publication : partie complète jouée aussi dans Safari sur Mac, plus récent que celui de l'iPhone simulé, avec contrôle de l'image affichée. Aucun effet sur l'application.
+
 ## [0.1.0] - 2026-12-25
 
 Première version publiée, en version d'essai.
