@@ -31,5 +31,6 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0025](0025-design-commun.md) | Design commun aux applis d'Apps-505 | Acceptée |
 | [0026](0026-saisie-de-fin-de-manche-en-base.md) | Saisie de fin de manche enregistrée en base | Acceptée |
 | [0027](0027-essais-iphone-plus-courts.md) | Essais sur iPhone simulé moins fréquents et plus courts | Acceptée |
+| [0028](0028-essai-safari-sur-mac.md) | Essai dans Safari sur Mac | Acceptée |
 
 Modèle d'une nouvelle fiche : [template.md](template.md).
