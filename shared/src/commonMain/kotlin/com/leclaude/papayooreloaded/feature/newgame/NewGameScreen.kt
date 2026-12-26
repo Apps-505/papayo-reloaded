@@ -7,8 +7,6 @@ import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
@@ -17,14 +15,11 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AssistChip
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -33,20 +28,16 @@ import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.semantics.CustomAccessibilityAction
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.customActions
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.role
 import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
-import com.leclaude.papayooreloaded.domain.model.Variants
 import com.leclaude.papayooreloaded.domain.rules.DealRules
 import com.leclaude.papayooreloaded.resources.Res
 import com.leclaude.papayooreloaded.resources.back
@@ -69,10 +60,11 @@ import com.leclaude.papayooreloaded.resources.new_game_seat_player
 import com.leclaude.papayooreloaded.resources.new_game_start
 import com.leclaude.papayooreloaded.resources.pass_cards
 import com.leclaude.papayooreloaded.resources.players_count
-import com.leclaude.papayooreloaded.ui.components.ChoiceRow
 import com.leclaude.papayooreloaded.ui.components.DealerHint
+import com.leclaude.papayooreloaded.ui.components.MainButton
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SeatName
+import com.leclaude.papayooreloaded.ui.components.SecondaryButton
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -171,17 +163,7 @@ fun NewGameScreen(state: NewGameUiState, actions: NewGameActions, modifier: Modi
 
 @Composable
 private fun StartButton(enabled: Boolean, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-    ) {
-        Text(stringResource(Res.string.new_game_start), style = MaterialTheme.typography.labelLarge)
-    }
+    MainButton(stringResource(Res.string.new_game_start), onClick = onClick, enabled = enabled)
 }
 
 /** Joueurs placés, réordonnables par glisser-déposer. */
@@ -332,9 +314,10 @@ private fun PlayersFooter(state: NewGameUiState, actions: NewGameActions) {
                     modifier = Modifier.semantics { contentDescription = description },
                 )
             }
-            OutlinedButton(onClick = { actions.onShowNewPlayerDialog(true) }) {
-                Text(stringResource(Res.string.new_game_new_player))
-            }
+            SecondaryButton(
+                stringResource(Res.string.new_game_new_player),
+                onClick = { actions.onShowNewPlayerDialog(true) },
+            )
         }
     }
 }

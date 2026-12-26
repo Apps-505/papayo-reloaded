@@ -13,15 +13,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
@@ -69,7 +66,10 @@ import com.leclaude.papayooreloaded.resources.ic_undo
 import com.leclaude.papayooreloaded.resources.points_remaining
 import com.leclaude.papayooreloaded.resources.rounds_count
 import com.leclaude.papayooreloaded.ui.components.DealerLine
+import com.leclaude.papayooreloaded.ui.components.DestructiveTextButton
+import com.leclaude.papayooreloaded.ui.components.MainButton
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
+import com.leclaude.papayooreloaded.ui.components.SecondaryButton
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.format.Dates
 import com.leclaude.papayooreloaded.ui.format.rememberDateNames
@@ -170,10 +170,13 @@ fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Mo
         ConfirmDialog(
             title = stringResource(Res.string.game_finish_confirm_title),
             text = stringResource(Res.string.game_finish_confirm_text),
-            confirm = stringResource(Res.string.action_finish),
-            onConfirm = {
-                confirmFinish = false
-                actions.onFinish()
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        confirmFinish = false
+                        actions.onFinish()
+                    },
+                ) { Text(stringResource(Res.string.action_finish)) }
             },
             onDismiss = { confirmFinish = false },
         )
@@ -182,10 +185,14 @@ fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Mo
         ConfirmDialog(
             title = stringResource(Res.string.game_undo),
             text = stringResource(Res.string.game_undo_confirm_text, game.rounds.size),
-            confirm = stringResource(Res.string.action_delete),
-            onConfirm = {
-                confirmUndo = false
-                actions.onDeleteLastRound()
+            confirmButton = {
+                DestructiveTextButton(
+                    text = stringResource(Res.string.action_delete),
+                    onClick = {
+                        confirmUndo = false
+                        actions.onDeleteLastRound()
+                    },
+                )
             },
             onDismiss = { confirmUndo = false },
         )
@@ -351,44 +358,30 @@ private fun TableRow(label: String, values: List<String>, header: Boolean, modif
 @Composable
 private fun NextRoundButtons(game: GameUi, onNextRound: () -> Unit, onFinish: () -> Unit, onDuplicate: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
-        Button(
-            onClick = onNextRound,
-            modifier = Modifier
-                .fillMaxWidth()
-                .heightIn(min = 56.dp),
-            shape = RoundedCornerShape(16.dp),
-            colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-        ) {
-            Text(
-                stringResource(Res.string.game_next_round, game.nextRound),
-                style = MaterialTheme.typography.labelLarge,
-            )
-        }
+        MainButton(stringResource(Res.string.game_next_round, game.nextRound), onClick = onNextRound)
         DealerLine(game.nextDealer, modifier = Modifier.align(Alignment.CenterHorizontally))
         if (game.rounds.isNotEmpty()) {
-            OutlinedButton(
+            SecondaryButton(
+                text = stringResource(Res.string.game_finish_now),
                 onClick = onFinish,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 52.dp),
-                shape = RoundedCornerShape(16.dp),
-            ) {
-                Text(stringResource(Res.string.game_finish_now))
-            }
-            TextButton(onClick = onDuplicate, modifier = Modifier.align(Alignment.CenterHorizontally)) {
-                Text(stringResource(Res.string.history_duplicate))
-            }
+                modifier = Modifier.fillMaxWidth(),
+            )
+            SecondaryButton(
+                text = stringResource(Res.string.history_duplicate),
+                onClick = onDuplicate,
+                modifier = Modifier.fillMaxWidth(),
+            )
         }
     }
 }
 
 @Composable
-private fun ConfirmDialog(title: String, text: String, confirm: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+private fun ConfirmDialog(title: String, text: String, confirmButton: @Composable () -> Unit, onDismiss: () -> Unit) {
     AlertDialog(
         onDismissRequest = onDismiss,
         title = { Text(title) },
         text = { Text(text) },
-        confirmButton = { TextButton(onClick = onConfirm) { Text(confirm) } },
+        confirmButton = confirmButton,
         dismissButton = { TextButton(onClick = onDismiss) { Text(stringResource(Res.string.action_cancel)) } },
     )
 }

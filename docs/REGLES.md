@@ -179,5 +179,11 @@ Règles communes aux applis d'Apps-505 ([design](https://github.com/Apps-505/sta
 
 - Fond vert très pâle (brun très foncé en affichage sombre), cartes arrondies, commandes en vert, action principale en orange. Les couleurs ne suivent pas le fond d'écran du téléphone.
 - Thème : comme le téléphone (par défaut), clair ou sombre, au choix dans le menu ⋮ de l'accueil.
+- Boutons, les mêmes sur tous les écrans ([ADR 0029](adr/0029-boutons-communs.md)) :
+  - orange, grand et sur toute la largeur : l'action principale, une seule par écran ;
+  - vert : l'action la plus utile d'une carte (« Reprendre ») ;
+  - contour : les autres actions (« Dupliquer », « Terminer la partie maintenant ») ;
+  - rouge : ce qui supprime des données, toujours après confirmation.
+- Emplacement des boutons : en dernier dans un formulaire et sur une partie en cours ; sous le classement d'une partie terminée. Une partie se supprime seulement depuis l'historique.
 - Accueil sans aucune partie : une illustration, une phrase d'explication et le bouton « Nouvelle partie ».
 - Textes en français neutres, sans « tu » ni « vous ».

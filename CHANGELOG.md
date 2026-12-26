@@ -11,6 +11,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 ### Modifié
 
 - Nouvelle partie et modification d'une partie : l'explication du choix du donneur est maintenant juste sous la liste des joueurs.
+- Boutons identiques sur tous les écrans : mêmes tailles, mêmes arrondis, « Dupliquer » toujours avec un contour. Les actions de suppression sont en rouge, et le texte des boutons orange n'est plus vert en affichage sombre (ADR 0029).
 
 ### Projet
 

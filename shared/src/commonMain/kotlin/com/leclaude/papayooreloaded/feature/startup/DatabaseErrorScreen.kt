@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -21,6 +20,7 @@ import com.leclaude.papayooreloaded.resources.database_error_help
 import com.leclaude.papayooreloaded.resources.database_error_retry
 import com.leclaude.papayooreloaded.resources.database_error_text
 import com.leclaude.papayooreloaded.resources.database_error_title
+import com.leclaude.papayooreloaded.ui.components.ActionButton
 import org.jetbrains.compose.resources.stringResource
 
 /** La base ne s'ouvre pas (version web) : l'appli n'est pas affichée, car rien ne serait enregistré. */
@@ -52,7 +52,7 @@ fun DatabaseErrorScreen(onRetry: () -> Unit) {
                 textAlign = TextAlign.Center,
                 modifier = textWidth,
             )
-            Button(onClick = onRetry) { Text(stringResource(Res.string.database_error_retry)) }
+            ActionButton(stringResource(Res.string.database_error_retry), onClick = onRetry)
         }
     }
 }

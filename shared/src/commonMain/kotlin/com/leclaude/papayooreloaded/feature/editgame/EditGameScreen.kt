@@ -5,15 +5,11 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -49,6 +45,7 @@ import com.leclaude.papayooreloaded.resources.edit_game_round_started
 import com.leclaude.papayooreloaded.resources.edit_game_save
 import com.leclaude.papayooreloaded.resources.ic_arrow_back
 import com.leclaude.papayooreloaded.ui.components.DealerHint
+import com.leclaude.papayooreloaded.ui.components.MainButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -191,17 +188,7 @@ private fun StartedBanner(edit: EditGameUi) {
 
 @Composable
 private fun SaveButton(enabled: Boolean, onClick: () -> Unit) {
-    Button(
-        onClick = onClick,
-        enabled = enabled,
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-    ) {
-        Text(stringResource(Res.string.edit_game_save), style = MaterialTheme.typography.labelLarge)
-    }
+    MainButton(stringResource(Res.string.edit_game_save), onClick = onClick, enabled = enabled)
 }
 
 /** Confirmation avant d'effacer le début de la manche commencée. */

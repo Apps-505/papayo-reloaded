@@ -6,15 +6,12 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -39,6 +36,7 @@ import com.leclaude.papayooreloaded.resources.stats_empty
 import com.leclaude.papayooreloaded.resources.stats_scope_all
 import com.leclaude.papayooreloaded.resources.stats_scope_current
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
+import com.leclaude.papayooreloaded.ui.components.SecondaryButton
 import com.leclaude.papayooreloaded.ui.icons.EditableAvatar
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -145,7 +143,7 @@ private fun Header(
             )
         }
         Box {
-            OutlinedButton(onClick = { expanded = true }) { Text(stringResource(Res.string.stats_change_player)) }
+            SecondaryButton(stringResource(Res.string.stats_change_player), onClick = { expanded = true })
             DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
                 player.players.forEach { other ->
                     DropdownMenuItem(

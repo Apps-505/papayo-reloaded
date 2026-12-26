@@ -33,6 +33,13 @@ class GameScreenshotTest : ScreenshotTest() {
         GameScreen(GameUiState(loading = false, game = game), GameActions())
     }
 
+    /** Écran assez haut pour montrer les boutons du bas. */
+    @Test
+    @Config(qualifiers = "+fr-h1500dp")
+    fun inProgressWithButtons() = capture("game_in_progress_buttons_fr") {
+        GameScreen(GameUiState(loading = false, game = game), GameActions())
+    }
+
     @Test
     fun progressWithSelectedPlayer() = capture("game_progress_selected") {
         ProgressCard(game, selected = 2, onSelect = {})

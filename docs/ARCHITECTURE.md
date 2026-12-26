@@ -121,6 +121,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 - Dates et nombres : `ui/format` (kotlinx-datetime ; noms des mois et des jours et séparateur décimal dans les ressources).
 - Chaque écran : `<Nom>Route` (ViewModel fourni par Koin, navigation) et `<Nom>Screen` sans état, testé par des captures.
 - L'état de l'accueil est calculé par `HomeUiMapper` (fonction pure, testée) à partir des parties et des joueurs.
+- Boutons : toujours ceux de `ui/components/Buttons.kt` (choix et emplacement : [ADR 0029](adr/0029-boutons-communs.md)).
 - Navigation : `ui/navigation/PapayooNavHost.kt`. Barre du bas (Accueil, Historique, Joueurs) sur ces trois écrans seulement ; parcours d'une partie : Accueil → Nouvelle partie → Partie → Début de manche → Fin de manche → Partie.
 - La logique de saisie (`RoundEntryLogic`) et les états d'écran (`GameUiMapper`, `RoundStartUiMapper`) sont des fonctions pures, testées sur la JVM.
 

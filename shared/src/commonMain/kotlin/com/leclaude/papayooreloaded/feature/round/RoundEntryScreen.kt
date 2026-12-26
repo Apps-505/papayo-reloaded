@@ -6,12 +6,8 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
@@ -26,7 +22,6 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.resources.Res
 import com.leclaude.papayooreloaded.resources.back
 import com.leclaude.papayooreloaded.resources.entry_edit_title
@@ -40,6 +35,7 @@ import com.leclaude.papayooreloaded.resources.entry_validate
 import com.leclaude.papayooreloaded.resources.ic_arrow_back
 import com.leclaude.papayooreloaded.resources.ic_camera
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
+import com.leclaude.papayooreloaded.ui.components.MainButton
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
 import org.jetbrains.compose.resources.stringResource
@@ -109,17 +105,11 @@ fun RoundEntryScreen(state: RoundEntryUiState, actions: RoundEntryActions, modif
             }
             if (entry.evaluation.errors.isNotEmpty()) item(key = "error") { ErrorLine(entry) }
             item(key = "save") {
-                Button(
+                MainButton(
+                    text = stringResource(Res.string.entry_validate),
                     onClick = actions.onSave,
                     enabled = entry.evaluation.score != null && !entry.saving,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-                ) {
-                    Text(stringResource(Res.string.entry_validate), style = MaterialTheme.typography.labelLarge)
-                }
+                )
             }
         }
     }
