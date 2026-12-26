@@ -150,7 +150,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 | Injection | Koin | [ADR 0011](adr/0011-kotlin-multiplatform.md) |
 | Qualité, tests, CI | ktlint, detekt, Kover, lint, Roborazzi, tests instrumentés | [ADR 0007](adr/0007-qualite-et-tests.md) |
 | Dépendances, versions, signature | SemVer, Releases | [ADR 0008](adr/0008-dependances-et-publication.md), [0015](adr/0015-cle-de-test-dans-les-secrets.md), [0018](adr/0018-numero-de-version.md), [0020](adr/0020-publication-par-une-release-github.md) |
-| Mises à jour des dépendances | Dependabot : PR groupées, fusion auto sans majeure si CI verte | [ADR 0017](adr/0017-dependabot-fusion-automatique.md) |
+| Mises à jour des dépendances | Dependabot : PR groupées, fusion auto sans majeure si CI verte ; en pause depuis le 2026-12-26 (stand-by) | [ADR 0017](adr/0017-dependabot-fusion-automatique.md) |
 
 ### Contournements en place
 

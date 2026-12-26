@@ -15,6 +15,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Projet
 
+- Application en stand-by, au profit d'une autre : signalé dans le `README.md`, et mises à jour hebdomadaires des dépendances en pause. Aucun effet sur l'application.
 - Essais avant fusion et publication : partie complète jouée aussi dans Safari sur Mac, plus récent que celui de l'iPhone simulé, avec contrôle de l'image affichée. Aucun effet sur l'application.
 
 ## [0.1.0] - 2026-12-25
