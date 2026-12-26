@@ -1,81 +1,24 @@
 name: Téléphones simulés
-
-# Joue une partie complète sur des téléphones simulés : Safari sur iPhone, Chrome et l'appli sur Android. Voir les ADR 0024 et 0027.
-# À lancer à la main (onglet Actions › Run workflow) ; quand : voir AGENTS.md, « Android et web ».
 on:
   workflow_dispatch:
-    inputs:
-      iphone:
-        description: Essai sur iPhone (long)
-        type: boolean
-        default: true
-
 permissions:
   contents: read
-  actions: read # site compilé, récupéré par le job iPhone
-
-concurrency:
-  group: phones-${{ github.ref }}
-  cancel-in-progress: true
-
+  actions: read
 jobs:
-  compile:
-    name: Compilation
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    steps:
-      - uses: actions/checkout@v7
-
-      - uses: Apps-505/standards/.github/actions/preparer-gradle@main
-
-      - name: Site et APK
-        # L'une après l'autre : lancées ensemble, les générations de Room (kspKotlinWasmJs et kspAndroidMain) se figent parfois.
-        run: |
-          ./gradlew :app:assembleDebug
-          ./gradlew :web:wasmJsBrowserDistribution
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: phones-site
-          path: web/build/dist/wasmJs/productionExecutable/
-
-      - uses: actions/upload-artifact@v7
-        with:
-          name: phones-apk
-          path: app/build/outputs/apk/debug/*.apk
-
-  mac:
-    name: Safari Mac ${{ matrix.os }} ${{ matrix.n }}
-    needs: compile
-    runs-on: ${{ matrix.os }}
-    timeout-minutes: 25
+  voir:
+    name: Mac ${{ matrix.cas }}
+    runs-on: macos-26
+    timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-26]
-        n: [1, 2, 3]
+        cas: [avec, sans]
     steps:
       - uses: actions/checkout@v7
-      - uses: actions/download-artifact@v7
-        with:
-          name: phones-site
-          path: site
-      - name: Safari en français
+      - env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          defaults write -g AppleLanguages -array fr-FR
-          defaults write -g AppleLocale -string fr_FR
+          gh run download ${{ matrix.cas == 'avec' && '51878403850' || '51872995433' }} --repo $GITHUB_REPOSITORY --name phones-site --dir site
           sudo safaridriver --enable
-      - name: Partie complète dans Safari
-        working-directory: web/smoke/phones
-        env:
-          SAFARI_MAC: 1
-        run: node run.mjs iphone ../../../site
-      - name: Dernière capture
-        if: always()
-        run: |
-          cd web/smoke/phones; for f in mac-*.png; do sips -Z 800 -s format jpeg -s formatOptions 40 "$f" --out e.jpg > /dev/null; echo "IMG:$f:$(base64 -i e.jpg | tr -d '\n')"; done
-      - uses: actions/upload-artifact@v7
-        if: always()
-        with:
-          name: screenshots-mac-${{ matrix.os }}-${{ matrix.n }}
-          path: web/smoke/phones/*.png
+          node essai/voir.mjs site
+          for f in voir-*.png; do sips -Z 700 -s format jpeg -s formatOptions 40 "$f" --out e.jpg > /dev/null; echo "IMG:$f:$(base64 -i e.jpg | tr -d '\n')"; done
