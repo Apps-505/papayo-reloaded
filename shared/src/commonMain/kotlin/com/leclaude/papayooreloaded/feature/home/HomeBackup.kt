@@ -8,8 +8,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.DropdownMenu
@@ -66,6 +64,8 @@ import com.leclaude.papayooreloaded.resources.theme_dark
 import com.leclaude.papayooreloaded.resources.theme_light
 import com.leclaude.papayooreloaded.resources.theme_menu
 import com.leclaude.papayooreloaded.resources.theme_system
+import com.leclaude.papayooreloaded.ui.components.ActionButton
+import com.leclaude.papayooreloaded.ui.components.DestructiveTextButton
 import org.jetbrains.compose.resources.StringResource
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.pluralStringResource
@@ -167,9 +167,11 @@ internal fun BackupBanner(reminder: BackupReminder.Reminder, busy: Boolean, acti
             )
             Text(stringResource(Res.string.backup_reminder_text), style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = actions.onExportToFolder, enabled = !busy) {
-                    Text(stringResource(Res.string.backup_export))
-                }
+                ActionButton(
+                    stringResource(Res.string.backup_export),
+                    onClick = actions.onExportToFolder,
+                    enabled = !busy,
+                )
                 TextButton(onClick = actions.onSnooze) { Text(stringResource(Res.string.backup_later)) }
             }
         }
@@ -185,10 +187,10 @@ internal fun ImportDialog(request: ImportRequest, actions: BackupActions) {
         text = { Text(stringResource(Res.string.backup_import_choice)) },
         confirmButton = {
             Row {
-                TextButton(
+                DestructiveTextButton(
+                    text = stringResource(Res.string.backup_replace),
                     onClick = { actions.onConfirmImport(ImportMode.REPLACE) },
-                    colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
-                ) { Text(stringResource(Res.string.backup_replace)) }
+                )
                 TextButton(onClick = { actions.onConfirmImport(ImportMode.MERGE) }) {
                     Text(stringResource(Res.string.backup_merge))
                 }

@@ -17,7 +17,6 @@ import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -64,6 +63,7 @@ import com.leclaude.papayooreloaded.resources.rotation_counterclockwise
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SeatName
+import com.leclaude.papayooreloaded.ui.components.SecondaryButton
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.components.numberKeyboard
 import org.jetbrains.compose.resources.painterResource
@@ -227,9 +227,10 @@ internal fun PlayersFooter(edit: EditGameUi, actions: EditGameActions) {
                     modifier = Modifier.semantics { contentDescription = description },
                 )
             }
-            OutlinedButton(onClick = { actions.onShowNewPlayerDialog(true) }) {
-                Text(stringResource(Res.string.new_game_new_player))
-            }
+            SecondaryButton(
+                stringResource(Res.string.new_game_new_player),
+                onClick = { actions.onShowNewPlayerDialog(true) },
+            )
         }
     }
 }

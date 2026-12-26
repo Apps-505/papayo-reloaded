@@ -5,21 +5,16 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
@@ -61,6 +56,8 @@ import com.leclaude.papayooreloaded.resources.icon_octopus
 import com.leclaude.papayooreloaded.resources.players_count
 import com.leclaude.papayooreloaded.resources.rounds_count
 import com.leclaude.papayooreloaded.resources.variant_grand_slam
+import com.leclaude.papayooreloaded.ui.components.ActionButton
+import com.leclaude.papayooreloaded.ui.components.MainButton
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.components.playerColor
@@ -225,18 +222,11 @@ private fun FirstGameCard(onNewGame: () -> Unit) {
 
 @Composable
 private fun NewGameButton(onNewGame: () -> Unit) {
-    Button(
+    MainButton(
+        stringResource(Res.string.home_new_game),
         onClick = onNewGame,
-        modifier = Modifier
-            .fillMaxWidth()
-            .heightIn(min = 56.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-    ) {
-        Icon(painterResource(Res.drawable.ic_add), contentDescription = null)
-        Spacer(Modifier.width(8.dp))
-        Text(stringResource(Res.string.home_new_game), style = MaterialTheme.typography.labelLarge)
-    }
+        icon = painterResource(Res.drawable.ic_add),
+    )
 }
 
 @Composable
@@ -264,15 +254,7 @@ private fun CurrentGameCard(game: CurrentGameUi, onOpen: () -> Unit) {
                 )
             }
             game.ranking.forEach { row -> RankingRow(row) }
-            Button(
-                onClick = onOpen,
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .heightIn(min = 48.dp),
-                shape = RoundedCornerShape(14.dp),
-            ) {
-                Text(stringResource(Res.string.home_resume), style = MaterialTheme.typography.labelLarge)
-            }
+            ActionButton(stringResource(Res.string.home_resume), onClick = onOpen, modifier = Modifier.fillMaxWidth())
         }
     }
 }
