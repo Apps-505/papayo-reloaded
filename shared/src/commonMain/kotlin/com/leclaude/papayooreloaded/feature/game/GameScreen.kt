@@ -11,6 +11,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Card
@@ -124,9 +125,12 @@ fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Mo
     var confirmUndo by rememberSaveable { mutableStateOf(false) }
     var selected by rememberSaveable { mutableStateOf<Int?>(null) }
     val game = state.game
+    val listState = rememberLazyListState()
+    if (game != null) ShowWinnerOnFinish(game.finished, listState)
     Scaffold(modifier = modifier.fillMaxSize()) { innerPadding ->
         if (game == null) return@Scaffold
         LazyColumn(
+            state = listState,
             contentPadding = PaddingValues(
                 start = 20.dp,
                 end = 20.dp,
