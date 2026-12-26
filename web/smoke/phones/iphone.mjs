@@ -74,6 +74,7 @@ function dropDriver() {
 export function openIphone(url) {
     const udid = simulator()
     return openSafari(url, { platformName: 'iOS', 'safari:useSimulator': true, 'safari:deviceUDID': udid }, () => ({
+        startOnly: true,
         // Tout l'écran du téléphone, clavier et fenêtres de Safari compris.
         async screenshot(name) {
             execFileSync('xcrun', ['simctl', 'io', udid, 'screenshot', `iphone-${name}.png`], { stdio: 'ignore' })
@@ -132,7 +133,7 @@ export async function openSafari(url, device, adapt, pointerType = 'touch') {
         },
     }
     try {
-        Object.assign(phone, await adapt(phone, (path, body) => request('POST', `${session}${path}`, body), actions))
+        Object.assign(phone, await adapt(phone, (path, body) => request('POST', `${session}${path}`, body)))
         await phone.open()
     } catch (error) {
         await phone.close() // une seule session à la fois

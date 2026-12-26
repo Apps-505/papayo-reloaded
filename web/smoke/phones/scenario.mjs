@@ -2,7 +2,7 @@
 // Compose dessine dans un canvas, mais décrit l'écran dans un arbre d'accessibilité (textes, rôles, positions) :
 // on y lit ce qui est affiché, et on appuie à l'endroit indiqué, comme un doigt.
 // « phone » (iphone.mjs, mac.mjs, chrome.mjs, app.mjs) : open, readScreen, tap, type, scroll, screenshot, close,
-// et ce qui est propre au web : evaluate (code exécuté dans la page).
+// startOnly (s'arrêter une fois les joueurs ajoutés), et ce qui est propre au web : evaluate (code exécuté dans la page).
 
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms))
 
@@ -161,7 +161,7 @@ export async function play(phone, server) {
         }
     })
 
-    await step('Création d\'une partie à trois joueurs', async () => {
+    await step('Trois joueurs ajoutés', async () => {
         await tap('Nouvelle partie', { role: 'button' })
         for (const name of ['Alice', 'Bruno', 'Clara']) {
             await tap('Nouveau joueur')
@@ -170,8 +170,12 @@ export async function play(phone, server) {
             await tap('Ajouter', { role: 'button' })
             await see(name)
         }
-        await tap('Premier donneur : Alice')
         await phone.screenshot('2-nouvelle-partie')
+    })
+    if (phone.startOnly) return
+
+    await step('Partie commencée', async () => {
+        await tap('Premier donneur : Alice')
         await tap('Commencer la partie', { role: 'button' })
     })
 

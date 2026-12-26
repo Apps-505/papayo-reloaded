@@ -1,4 +1,4 @@
-// Safari du Mac, sans simulateur : une version plus récente que celle de l'iPhone simulé. Voir l'ADR 0028.
+// Safari du Mac, sans simulateur : une version plus récente que celle de l'iPhone simulé. Voir l'ADR 0030.
 // L'écran du Mac virtuel n'affiche pas les dessins WebGL : l'image est lue dans la zone de dessin de l'appli.
 import { writeFileSync } from 'node:fs'
 import { crc32, deflateSync } from 'node:zlib'
@@ -66,13 +66,10 @@ function png(width, height, rgb) {
     return Buffer.concat([signature, chunk('IHDR', header), chunk('IDAT', deflateSync(lines)), chunk('IEND', Buffer.alloc(0))])
 }
 
-export const openMac = (url) => openSafari(url, { platformName: 'macOS' }, async (phone, send, actions) => {
+export const openMac = (url) => openSafari(url, { platformName: 'macOS' }, async (phone, send) => {
     await send('/window/rect', { x: 0, y: 0, width: 500, height: 1000 })
     return {
-        async scroll(dy, { width, height }) {
-            const scroll = { type: 'scroll', duration: 0, x: Math.round(width / 2), y: Math.round(height / 2), deltaX: 0, deltaY: dy }
-            await actions([{ type: 'wheel', id: 'wheel', actions: [scroll] }])
-        },
+        startOnly: true,
         async screenshot(name) {
             let colors = 0
             for (let i = 0; i < 10 && colors < MIN_COLORS; i++) {
