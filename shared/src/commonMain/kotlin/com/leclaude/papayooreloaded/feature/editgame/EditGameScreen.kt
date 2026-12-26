@@ -41,12 +41,14 @@ import com.leclaude.papayooreloaded.resources.Res
 import com.leclaude.papayooreloaded.resources.action_cancel
 import com.leclaude.papayooreloaded.resources.back
 import com.leclaude.papayooreloaded.resources.edit_game
+import com.leclaude.papayooreloaded.resources.edit_game_dealer_hint
 import com.leclaude.papayooreloaded.resources.edit_game_erase_title
 import com.leclaude.papayooreloaded.resources.edit_game_erases_draft
 import com.leclaude.papayooreloaded.resources.edit_game_from_round
 import com.leclaude.papayooreloaded.resources.edit_game_round_started
 import com.leclaude.papayooreloaded.resources.edit_game_save
 import com.leclaude.papayooreloaded.resources.ic_arrow_back
+import com.leclaude.papayooreloaded.ui.components.DealerHint
 import org.jetbrains.compose.resources.painterResource
 import org.jetbrains.compose.resources.stringResource
 import org.koin.compose.viewmodel.koinViewModel
@@ -107,6 +109,9 @@ fun EditGameScreen(state: EditGameUiState, actions: EditGameActions, modifier: M
             if (edit.roundStarted) item(key = "started") { StartedBanner(edit) }
             item(key = "playersTitle") { PlayersIntro(edit.defaultArrival) }
             seatItems(edit, reorderState, actions)
+            if (edit.seats.isNotEmpty()) {
+                item(key = "dealerHint") { DealerHint(stringResource(Res.string.edit_game_dealer_hint)) }
+            }
             item(key = "playersFooter") { PlayersFooter(edit, actions) }
             item(key = "dealing") { DealingCard(edit, actions) }
             item(key = "target") { TargetCard(edit, actions.onTarget) }

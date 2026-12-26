@@ -203,6 +203,12 @@ private fun androidx.navigation.NavGraphBuilder.gameScreens(navController: NavHo
             onPlayerStats = { player, inProgress ->
                 navController.navigate(PlayerStatsDestination(player.value, currentGame = inProgress))
             },
+            // La copie remplace l'originale : Retour revient à l'écran d'où la partie a été ouverte.
+            onOpenCopy = { copyId ->
+                navController.navigate(GameDestination(copyId)) {
+                    popUpTo(GameDestination(gameId)) { inclusive = true }
+                }
+            },
         )
     }
     composable<EditGameDestination> {

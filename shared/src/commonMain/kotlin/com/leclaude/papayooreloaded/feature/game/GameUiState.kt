@@ -4,16 +4,20 @@ import com.leclaude.papayooreloaded.domain.model.DealerRotation
 import com.leclaude.papayooreloaded.domain.model.Player
 import com.leclaude.papayooreloaded.domain.model.PlayerId
 import com.leclaude.papayooreloaded.domain.rules.GameEngine
+import com.leclaude.papayooreloaded.domain.rules.GameLifecycle
 import com.leclaude.papayooreloaded.domain.rules.SavedGame
 import com.leclaude.papayooreloaded.domain.rules.SetupChange
+import com.leclaude.papayooreloaded.feature.history.TargetRequest
 import com.leclaude.papayooreloaded.feature.history.VariantTag
 
-/** État de l'écran d'une partie. */
-data class GameUiState(val loading: Boolean = true, val game: GameUi? = null)
+/** État de l'écran d'une partie ; [targetRequest] : choix de la cible pour reprendre ou dupliquer. */
+data class GameUiState(val loading: Boolean = true, val game: GameUi? = null, val targetRequest: TargetRequest? = null)
 
 /**
  * Une partie affichée.
  *
+ * @property targetReached la cible est atteinte : reprendre impose d'en choisir une plus haute.
+ * @property minimumTarget plus petite cible acceptable pour reprendre ou dupliquer.
  * @property players noms de tous les joueurs ayant pris part à la partie, dans l'ordre de leur arrivée ;
  *   l'index sert de couleur et d'ordre des colonnes.
  * @property series scores de chaque joueur, dans l'ordre de [players].
@@ -25,6 +29,8 @@ data class GameUi(
     val gameId: Long,
     val createdAt: Long,
     val target: Int,
+    val targetReached: Boolean,
+    val minimumTarget: Int,
     val finished: Boolean,
     val players: List<String>,
     val ranking: List<GameRankingRow>,
@@ -96,6 +102,8 @@ object GameUiMapper {
             gameId = game.id,
             createdAt = game.createdAt,
             target = game.target,
+            targetReached = progress.isTargetReached,
+            minimumTarget = GameLifecycle.minimumTarget(progress),
             finished = game.isFinished,
             players = everyone.map { names[it].orEmpty() },
             ranking = progress.ranking.map { ranked ->

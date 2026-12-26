@@ -44,7 +44,7 @@ Le code qui applique ces règles est dans le module `domain` (`rules/`), couvert
 - La partie s'arrête dès qu'un joueur atteint ou dépasse la cible ; le plus petit score gagne.
 - Ex æquo possibles : ils partagent la place, la suivante est sautée (1, 1, 3).
 - Une partie peut être déclarée terminée avant la cible : le classement est celui du moment.
-- Plusieurs parties peuvent être en cours. La **partie en cours** (accueil, statistiques) est celle utilisée en dernier : création, reprise depuis l'historique, début de manche, manche ajoutée, corrigée ou supprimée.
+- Plusieurs parties peuvent être en cours. La **partie en cours** (accueil, statistiques) est celle utilisée en dernier : création, reprise, début de manche, manche ajoutée, corrigée ou supprimée.
 - Une partie terminée peut être reprise :
   - arrêtée avant la cible, elle reprend telle quelle ;
   - cible atteinte, on en choisit une nouvelle : actuelle +50, +100, +250, ou valeur libre ; elle doit dépasser tous les scores.
@@ -98,7 +98,7 @@ Tomber pile sur la cible divise le score par deux (arrondi inférieur) ; la part
 
 ### Modifier une partie en cours
 
-Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se reprend depuis l'historique). La modification vaut **à partir de la prochaine manche** ; une manche terminée garde toujours ses règles, y compris si on la corrige.
+Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se reprend d'abord, depuis son écran ou l'historique). La modification vaut **à partir de la prochaine manche** ; une manche terminée garde toujours ses règles, y compris si on la corrige.
 
 - **Cible** : au-dessus du plus haut score des joueurs présents ensuite (scores d'arrivée compris) ; une cible déjà atteinte est refusée. Elle peut changer pendant une manche commencée sans effacer son début.
 - **Variantes** : peuvent changer même pendant une manche commencée (couleur du Papayoo ou paris saisis) ; elles s'appliquent alors à cette manche. Son début est gardé, sans les paris si ceux-ci sont désactivés.

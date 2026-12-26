@@ -26,6 +26,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
@@ -39,6 +40,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.leclaude.papayooreloaded.domain.model.PlayerId
+import com.leclaude.papayooreloaded.feature.history.ReplayButtons
+import com.leclaude.papayooreloaded.feature.history.TargetDialog
 import com.leclaude.papayooreloaded.resources.Res
 import com.leclaude.papayooreloaded.resources.action_cancel
 import com.leclaude.papayooreloaded.resources.action_delete
@@ -57,6 +60,7 @@ import com.leclaude.papayooreloaded.resources.game_rounds_hint
 import com.leclaude.papayooreloaded.resources.game_title
 import com.leclaude.papayooreloaded.resources.game_undo
 import com.leclaude.papayooreloaded.resources.game_undo_confirm_text
+import com.leclaude.papayooreloaded.resources.history_duplicate
 import com.leclaude.papayooreloaded.resources.home_target
 import com.leclaude.papayooreloaded.resources.home_winners
 import com.leclaude.papayooreloaded.resources.ic_arrow_back
@@ -83,9 +87,17 @@ fun GameRoute(
     modifier: Modifier = Modifier,
     onEditGame: () -> Unit = {},
     onPlayerStats: (PlayerId, Boolean) -> Unit = { _, _ -> },
+    onOpenCopy: (Long) -> Unit = {},
     viewModel: GameViewModel = koinViewModel(),
 ) {
     val state by viewModel.uiState.collectAsStateWithLifecycle()
+    val openCopy by viewModel.openCopy.collectAsStateWithLifecycle()
+    LaunchedEffect(openCopy) {
+        openCopy?.let {
+            viewModel.onNavigated()
+            onOpenCopy(it)
+        }
+    }
     GameScreen(
         state = state,
         actions = GameActions(
@@ -96,6 +108,10 @@ fun GameRoute(
             onFinish = viewModel::finishGame,
             onDeleteLastRound = viewModel::deleteLastRound,
             onPlayerStats = { player -> onPlayerStats(player, state.game?.finished == false) },
+            onResume = viewModel::resume,
+            onDuplicate = viewModel::duplicate,
+            onConfirmTarget = viewModel::confirmTarget,
+            onDismissTarget = viewModel::dismissTarget,
         ),
         modifier = modifier,
     )
@@ -124,6 +140,11 @@ fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Mo
             }
             if (game.finished) item(key = "finished") { FinishedBanner(game.winners) }
             item(key = "ranking") { RankingCard(game.ranking, game.departed, actions.onPlayerStats) }
+            if (game.finished) {
+                item(key = "replay") {
+                    ReplayButtons(onResume = actions.onResume, onDuplicate = actions.onDuplicate)
+                }
+            }
             if (game.rounds.isNotEmpty()) {
                 item(key = "chart") {
                     ProgressCard(game, selected = selected, onSelect = { selected = it })
@@ -132,10 +153,18 @@ fun GameScreen(state: GameUiState, actions: GameActions, modifier: Modifier = Mo
             }
             if (!game.finished) {
                 item(key = "next") {
-                    NextRoundButtons(game, onNextRound = actions.onNextRound, onFinish = { confirmFinish = true })
+                    NextRoundButtons(
+                        game = game,
+                        onNextRound = actions.onNextRound,
+                        onFinish = { confirmFinish = true },
+                        onDuplicate = actions.onDuplicate,
+                    )
                 }
             }
         }
+    }
+    state.targetRequest?.let { request ->
+        TargetDialog(request, onConfirm = actions.onConfirmTarget, onDismiss = actions.onDismissTarget)
     }
     if (confirmFinish) {
         ConfirmDialog(
@@ -183,7 +212,7 @@ private fun Header(game: GameUi, onBack: () -> Unit, onUndo: () -> Unit, onEdit:
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
         }
-        // Une partie terminée se reprend depuis l'historique ; en cours, ses paramètres se modifient.
+        // Une partie terminée se reprend avec le bouton « Reprendre » ; en cours, ses paramètres se modifient.
         if (!game.finished) {
             IconButton(onClick = onEdit) {
                 Icon(painterResource(Res.drawable.ic_edit), contentDescription = stringResource(Res.string.edit_game))
@@ -320,7 +349,7 @@ private fun TableRow(label: String, values: List<String>, header: Boolean, modif
 }
 
 @Composable
-private fun NextRoundButtons(game: GameUi, onNextRound: () -> Unit, onFinish: () -> Unit) {
+private fun NextRoundButtons(game: GameUi, onNextRound: () -> Unit, onFinish: () -> Unit, onDuplicate: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(10.dp)) {
         Button(
             onClick = onNextRound,
@@ -345,6 +374,9 @@ private fun NextRoundButtons(game: GameUi, onNextRound: () -> Unit, onFinish: ()
                 shape = RoundedCornerShape(16.dp),
             ) {
                 Text(stringResource(Res.string.game_finish_now))
+            }
+            TextButton(onClick = onDuplicate, modifier = Modifier.align(Alignment.CenterHorizontally)) {
+                Text(stringResource(Res.string.history_duplicate))
             }
         }
     }

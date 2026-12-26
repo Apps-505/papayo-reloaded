@@ -39,7 +39,6 @@ import com.leclaude.papayooreloaded.resources.edit_game_arrival
 import com.leclaude.papayooreloaded.resources.edit_game_arrival_error
 import com.leclaude.papayooreloaded.resources.edit_game_arrival_label
 import com.leclaude.papayooreloaded.resources.edit_game_dealer_button
-import com.leclaude.papayooreloaded.resources.edit_game_dealer_hint
 import com.leclaude.papayooreloaded.resources.edit_game_dealer_missing
 import com.leclaude.papayooreloaded.resources.edit_game_dealer_next
 import com.leclaude.papayooreloaded.resources.edit_game_players_hint
@@ -63,7 +62,6 @@ import com.leclaude.papayooreloaded.resources.players_count
 import com.leclaude.papayooreloaded.resources.rotation_clockwise
 import com.leclaude.papayooreloaded.resources.rotation_counterclockwise
 import com.leclaude.papayooreloaded.ui.components.ChoiceRow
-import com.leclaude.papayooreloaded.ui.components.DealerHint
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
 import com.leclaude.papayooreloaded.ui.components.SeatName
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
@@ -83,7 +81,6 @@ internal fun PlayersIntro(defaultArrival: Int) {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        DealerHint(stringResource(Res.string.edit_game_dealer_hint))
     }
 }
 
