@@ -1,4 +1,4 @@
-<!doctype html><title>temoin</title><canvas id=c width=400 height=400></canvas><p>Texte HTML</p><script>
+<!doctype html><script>{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,a){return f.call(this,t,{...a,preserveDrawingBuffer:true})}}</script><title>temoin</title><canvas id=c width=400 height=400></canvas><p>Texte HTML</p><script>
 const g=c.getContext('webgl2');const s=(t,x)=>{const o=g.createShader(t);g.shaderSource(o,x);g.compileShader(o);return o};const p=g.createProgram()
 g.attachShader(p,s(g.VERTEX_SHADER,'#version 300 es\nvoid main(){vec2 v[3]=vec2[](vec2(-.8,-.8),vec2(.8,-.8),vec2(0,.8));gl_Position=vec4(v[gl_VertexID],0,1);}'))
 g.attachShader(p,s(g.FRAGMENT_SHADER,'#version 300 es\nprecision mediump float;out vec4 o;void main(){o=vec4(1,0,0,1);}'));g.linkProgram(p);g.useProgram(p)

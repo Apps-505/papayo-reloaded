@@ -165,6 +165,7 @@ export async function play(phone, server) {
         await tap('Nouvelle partie', { role: 'button' })
         for (const name of ['Alice', 'Bruno', 'Clara']) {
             await tap('Nouveau joueur')
+            if (name === 'Bruno') await phone.screenshot('nouveau-joueur')
             await tap('Nom')
             await phone.type(name)
             await tap('Ajouter', { role: 'button' })

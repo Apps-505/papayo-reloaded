@@ -1,6 +1,7 @@
 // Safari dans le simulateur d'iPhone d'Apple, piloté par safaridriver (fourni avec macOS, protocole WebDriver).
 // Le simulateur partage le réseau du Mac : http://localhost y est le site servi par run.mjs.
 import { execFileSync, spawn } from 'node:child_process'
+import { LIRE, ecrire } from '../../../essai/lire.mjs'
 import { READ_SCREEN } from './scenario.mjs'
 
 // Essai : Safari du Mac, sans simulateur, dans une fenêtre étroite et à la souris.
@@ -130,7 +131,7 @@ export async function openIphone(url) {
         },
         // Tout l'écran du téléphone, clavier et fenêtres de Safari compris.
         async screenshot(name) {
-            if (MAC) return execFileSync('screencapture', ['-x', '-R', '0,25,500,1000', `mac-${name}.png`])
+            if (MAC) return ecrire(name, await phone.evaluate(LIRE).catch((e) => console.log('lecture', e.message)))
             execFileSync('xcrun', ['simctl', 'io', udid, 'screenshot', `iphone-${name}.png`], { stdio: 'ignore' })
         },
         async close() {

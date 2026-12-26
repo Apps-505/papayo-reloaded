@@ -1,0 +1,1 @@
+<script>{const f=HTMLCanvasElement.prototype.getContext;HTMLCanvasElement.prototype.getContext=function(t,a){return f.call(this,t,{...a,preserveDrawingBuffer:true})}}</script>
