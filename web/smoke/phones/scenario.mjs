@@ -33,7 +33,7 @@ const FOCUSED_KEYBOARD = `
 const COLLECT_ERRORS = `
     if (window.scenarioErrors) return
     window.scenarioErrors = []
-    addEventListener('error', (e) => window.scenarioErrors.push(e.message + ' ' + String(e.error?.stack).slice(0, 300)))`
+    addEventListener('error', (e) => window.scenarioErrors.push(e.message + ' ' + String(e.error?.stack).slice(0, 6000)))`
 
 export async function play(phone, server) {
     // Pendant un chargement, la page peut disparaître en pleine lecture : on relit.
@@ -58,6 +58,7 @@ export async function play(phone, server) {
             const screen = await readScreen().catch(() => null)
             console.log(`Erreurs : ${await phone.evaluate?.('return JSON.stringify(window.scenarioErrors)').catch(String)}`)
             console.log(`Écran : ${screen?.elements.map((e) => `[${e.role}] ${e.text}`).join(' | ')}`)
+            console.log(`Agent : ${await phone.evaluate?.('return navigator.userAgent + " dpr=" + devicePixelRatio').catch(String)}`)
             await phone.screenshot('echec').catch(() => {})
             throw Object.assign(new Error(`${name} : ${error.message}`), { simulator: error.simulator })
         }

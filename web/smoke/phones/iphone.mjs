@@ -85,7 +85,7 @@ export async function openIphone(url) {
     console.log(`Safari ${capabilities.browserVersion}, iOS ${capabilities['safari:platformVersion'] ?? ''}`)
     const session = `/session/${sessionId}`
     await request('POST', `${session}/timeouts`, { script: 30000, pageLoad: PAGE_LOAD })
-    if (MAC) console.log('Fenêtre', JSON.stringify(await request('POST', `${session}/window/rect`, { x: 0, y: 0, width: 500, height: 1000 })))
+    if (MAC) console.log('Fenêtre', JSON.stringify(await request('POST', `${session}/window/rect`, { x: 0, y: 0, width: Number(process.env.LARGEUR ?? 500), height: 1000 })))
     const actions = (list) => request('POST', `${session}/actions`, { actions: list })
     const touch = (steps) => actions([{ type: 'pointer', id: 'finger', parameters: { pointerType: MAC ? 'mouse' : 'touch' }, actions: steps }])
     // Safari ne transmet la fin d'un geste qu'à l'ordre suivant : on la demande.
