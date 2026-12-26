@@ -52,8 +52,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [macos-15, macos-26]
-        n: [1, 2]
+        os: [macos-26]
+        n: [1, 2, 3]
     steps:
       - uses: actions/checkout@v7
       - uses: actions/download-artifact@v7
@@ -73,8 +73,7 @@ jobs:
       - name: Dernière capture
         if: always()
         run: |
-          f=$(ls -t web/smoke/phones/*.png | head -1); echo "FICHIER $f"
-          sips -Z 700 -s format jpeg -s formatOptions 30 "$f" --out e.jpg > /dev/null; echo "IMG:$(base64 -i e.jpg | tr -d '\n')"
+          cd web/smoke/phones; for f in mac-*.png; do sips -Z 800 -s format jpeg -s formatOptions 40 "$f" --out e.jpg > /dev/null; echo "IMG:$f:$(base64 -i e.jpg | tr -d '\n')"; done
       - uses: actions/upload-artifact@v7
         if: always()
         with:
