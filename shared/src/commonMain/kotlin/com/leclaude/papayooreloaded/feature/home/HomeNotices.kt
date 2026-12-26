@@ -10,7 +10,6 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.MaterialTheme
@@ -39,6 +38,7 @@ import com.leclaude.papayooreloaded.resources.restore_text
 import com.leclaude.papayooreloaded.resources.restore_title
 import com.leclaude.papayooreloaded.resources.storage_warning_text
 import com.leclaude.papayooreloaded.resources.storage_warning_title
+import com.leclaude.papayooreloaded.ui.components.ActionButton
 import org.jetbrains.compose.resources.stringResource
 
 @Composable
@@ -78,7 +78,7 @@ internal fun RestoreCard(busy: Boolean, actions: BackupActions) {
             Text(stringResource(Res.string.restore_title), style = MaterialTheme.typography.titleSmall)
             Text(stringResource(Res.string.restore_text), style = MaterialTheme.typography.bodyMedium)
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-                Button(onClick = actions.onImport, enabled = !busy) { Text(stringResource(Res.string.restore_action)) }
+                ActionButton(stringResource(Res.string.restore_action), onClick = actions.onImport, enabled = !busy)
                 TextButton(onClick = actions.onStartWithout) { Text(stringResource(Res.string.restore_skip)) }
             }
         }

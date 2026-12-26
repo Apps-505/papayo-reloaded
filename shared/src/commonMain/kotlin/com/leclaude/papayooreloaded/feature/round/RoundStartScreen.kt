@@ -15,13 +15,10 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -61,7 +58,9 @@ import com.leclaude.papayooreloaded.resources.start_pass
 import com.leclaude.papayooreloaded.resources.start_roll
 import com.leclaude.papayooreloaded.resources.start_title
 import com.leclaude.papayooreloaded.ui.components.DealerLine
+import com.leclaude.papayooreloaded.ui.components.MainButton
 import com.leclaude.papayooreloaded.ui.components.PlayerAvatar
+import com.leclaude.papayooreloaded.ui.components.SecondaryButton
 import com.leclaude.papayooreloaded.ui.components.SectionTitle
 import com.leclaude.papayooreloaded.ui.components.digitsOnly
 import com.leclaude.papayooreloaded.ui.components.numberKeyboard
@@ -111,16 +110,7 @@ fun RoundStartScreen(state: RoundStartUiState, actions: RoundStartActions, modif
             item(key = "papayoo") { PapayooCard(round.papayooSuit, actions.onSuit, actions.onRollDie) }
             if (round.betsEnabled) item(key = "bets") { BetsCard(round, actions.onBet) }
             item(key = "continue") {
-                Button(
-                    onClick = actions.onContinue,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .heightIn(min = 56.dp),
-                    shape = RoundedCornerShape(16.dp),
-                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.secondary),
-                ) {
-                    Text(stringResource(Res.string.start_continue), style = MaterialTheme.typography.labelLarge)
-                }
+                MainButton(stringResource(Res.string.start_continue), onClick = actions.onContinue)
             }
         }
     }
@@ -190,7 +180,7 @@ private fun PapayooCard(suit: Suit?, onSuit: (Suit) -> Unit, onRollDie: () -> Un
         Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(10.dp)) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 SectionTitle(stringResource(Res.string.start_papayoo), modifier = Modifier.weight(1f))
-                OutlinedButton(onClick = onRollDie) { Text(stringResource(Res.string.start_roll)) }
+                SecondaryButton(stringResource(Res.string.start_roll), onClick = onRollDie)
             }
             Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 Suit.entries.forEach { option ->
@@ -257,7 +247,7 @@ private fun BetRow(seat: SeatUi, bet: Int?, onBet: (PlayerId, Int?) -> Unit) {
         PlayerAvatar(seat.name, seat.colorIndex, size = 36.dp)
         Text(seat.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
         if (bet == null) {
-            OutlinedButton(onClick = { onBet(seat.id, 0) }) { Text(stringResource(Res.string.start_bet_place)) }
+            SecondaryButton(stringResource(Res.string.start_bet_place), onClick = { onBet(seat.id, 0) })
         } else {
             var text by rememberSaveable(seat.id.value) { mutableStateOf(bet.toString()) }
             OutlinedTextField(

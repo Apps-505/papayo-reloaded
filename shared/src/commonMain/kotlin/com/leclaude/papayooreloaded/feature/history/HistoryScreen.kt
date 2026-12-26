@@ -66,6 +66,7 @@ import com.leclaude.papayooreloaded.resources.variant_exact_score
 import com.leclaude.papayooreloaded.resources.variant_grand_slam
 import com.leclaude.papayooreloaded.resources.variant_payoo_one
 import com.leclaude.papayooreloaded.resources.variant_rotation
+import com.leclaude.papayooreloaded.ui.components.DestructiveTextButton
 import com.leclaude.papayooreloaded.ui.format.rememberDateNames
 import com.leclaude.papayooreloaded.ui.theme.ScoreTextStyle
 import org.jetbrains.compose.resources.painterResource
@@ -169,7 +170,7 @@ private fun HistoryDialogs(state: HistoryUiState, actions: HistoryActions) {
             title = { Text(stringResource(Res.string.history_delete)) },
             text = { Text(stringResource(Res.string.history_delete_text)) },
             confirmButton = {
-                TextButton(onClick = actions.onConfirmDelete) { Text(stringResource(Res.string.action_delete)) }
+                DestructiveTextButton(stringResource(Res.string.action_delete), onClick = actions.onConfirmDelete)
             },
             dismissButton = {
                 TextButton(onClick = actions.onDismissDelete) { Text(stringResource(Res.string.action_cancel)) }
@@ -303,7 +304,7 @@ private fun CardMenu(onDelete: () -> Unit) {
         }
         DropdownMenu(expanded = expanded, onDismissRequest = { expanded = false }) {
             DropdownMenuItem(
-                text = { Text(stringResource(Res.string.history_delete)) },
+                text = { Text(stringResource(Res.string.history_delete), color = MaterialTheme.colorScheme.error) },
                 onClick = {
                     expanded = false
                     onDelete()

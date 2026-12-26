@@ -72,6 +72,12 @@ class HistoryStatsScreenshotTest : ScreenshotTest() {
     }
 
     @Test
+    @Config(qualifiers = "+fr")
+    fun deleteGame() = capture("history_delete_fr", screen = true) {
+        HistoryScreen(HistoryUiState(loading = false, deleteRequest = 1), HistoryActions())
+    }
+
+    @Test
     fun players() = capture("players") {
         PlayersScreen(PlayersUiMapper.map(games, SampleGames.players), onOpenPlayer = {})
     }
