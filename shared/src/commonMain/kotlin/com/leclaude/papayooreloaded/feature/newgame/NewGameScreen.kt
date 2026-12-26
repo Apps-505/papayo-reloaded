@@ -137,6 +137,9 @@ fun NewGameScreen(state: NewGameUiState, actions: NewGameActions, modifier: Modi
             item(key = "header") { Header(onBack = actions.onBack) }
             item(key = "playersTitle") { PlayersIntro() }
             seatItems(state, reorderState, actions)
+            if (state.seated.isNotEmpty()) {
+                item(key = "dealerHint") { DealerHint(stringResource(Res.string.new_game_dealer_hint)) }
+            }
             item(key = "playersFooter") { PlayersFooter(state, actions) }
             item(key = "dealing") {
                 DealingSection(
@@ -229,7 +232,6 @@ private fun PlayersIntro() {
             style = MaterialTheme.typography.bodySmall,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
-        DealerHint(stringResource(Res.string.new_game_dealer_hint))
     }
 }
 

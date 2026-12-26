@@ -4,6 +4,14 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ## [Non publié]
 
+### Ajouté
+
+- Partie ouverte depuis l'historique ou l'accueil : boutons « Reprendre » et « Dupliquer » sous le classement d'une partie terminée, « Dupliquer » en bas d'une partie en cours. Après une duplication, la copie s'ouvre.
+
+### Modifié
+
+- Nouvelle partie et modification d'une partie : l'explication du choix du donneur est maintenant juste sous la liste des joueurs.
+
 ### Projet
 
 - Essais avant fusion et publication : partie complète jouée aussi dans Safari sur Mac, plus récent que celui de l'iPhone simulé, avec contrôle de l'image affichée. Aucun effet sur l'application.

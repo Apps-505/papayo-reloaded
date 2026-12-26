@@ -11,4 +11,8 @@ data class GameActions(
     val onFinish: () -> Unit = {},
     val onDeleteLastRound: () -> Unit = {},
     val onPlayerStats: (PlayerId) -> Unit = {},
+    val onResume: () -> Unit = {},
+    val onDuplicate: () -> Unit = {},
+    val onConfirmTarget: (Int) -> Unit = {},
+    val onDismissTarget: () -> Unit = {},
 )

@@ -37,6 +37,7 @@ Une fois installée, l'appli apparaît sous le nom **Papayoo +** sur l'écran d'
 - Onglet **Historique** en bas de l'écran : toutes les parties, les plus récentes d'abord. Recherche par joueur ou par date (« Léa déc »), filtre Toutes / En cours / Terminées.
 - **Reprendre** : ouvre une partie en cours, qui devient celle de l'accueil ; rouvre une partie terminée. Si la cible était atteinte, choisissez la nouvelle cible (+50, +100, +250 ou une valeur libre).
 - **Dupliquer** : nouvelle partie qui reprend toutes les manches ; choisissez sa cible.
+- Les deux boutons sont aussi sur l'écran d'une partie terminée, sous le classement. Partie en cours : « Dupliquer » est en bas de son écran, et on la reprend simplement en jouant.
 - Menu ⋮ → **Supprimer la partie** (après confirmation).
 
 ## Statistiques

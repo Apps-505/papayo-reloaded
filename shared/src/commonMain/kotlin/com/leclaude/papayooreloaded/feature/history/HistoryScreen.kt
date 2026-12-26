@@ -10,14 +10,12 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.DropdownMenu
 import androidx.compose.material3.DropdownMenuItem
@@ -26,7 +24,6 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Surface
@@ -50,7 +47,6 @@ import com.leclaude.papayooreloaded.resources.action_delete
 import com.leclaude.papayooreloaded.resources.history_date_in_progress
 import com.leclaude.papayooreloaded.resources.history_delete
 import com.leclaude.papayooreloaded.resources.history_delete_text
-import com.leclaude.papayooreloaded.resources.history_duplicate
 import com.leclaude.papayooreloaded.resources.history_empty
 import com.leclaude.papayooreloaded.resources.history_filter_all
 import com.leclaude.papayooreloaded.resources.history_filter_finished
@@ -58,7 +54,6 @@ import com.leclaude.papayooreloaded.resources.history_filter_in_progress
 import com.leclaude.papayooreloaded.resources.history_grand_slams
 import com.leclaude.papayooreloaded.resources.history_more
 import com.leclaude.papayooreloaded.resources.history_no_match
-import com.leclaude.papayooreloaded.resources.history_resume
 import com.leclaude.papayooreloaded.resources.history_search
 import com.leclaude.papayooreloaded.resources.history_search_label
 import com.leclaude.papayooreloaded.resources.history_title
@@ -242,22 +237,11 @@ private fun HistoryCard(game: HistoryGameUi, actions: HistoryActions) {
                 )
             }
             HorizontalDivider(modifier = Modifier.padding(end = 10.dp))
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.padding(end = 10.dp)) {
-                Button(
-                    onClick = { actions.onResume(game) },
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 44.dp),
-                ) { Text(stringResource(Res.string.history_resume)) }
-                OutlinedButton(
-                    onClick = { actions.onDuplicate(game) },
-                    shape = RoundedCornerShape(12.dp),
-                    modifier = Modifier
-                        .weight(1f)
-                        .heightIn(min = 44.dp),
-                ) { Text(stringResource(Res.string.history_duplicate)) }
-            }
+            ReplayButtons(
+                onResume = { actions.onResume(game) },
+                onDuplicate = { actions.onDuplicate(game) },
+                modifier = Modifier.padding(end = 10.dp),
+            )
         }
     }
 }
