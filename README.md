@@ -2,6 +2,8 @@
 
 Application Android pour **compter les points au Papayoo**, avec les variantes de la maison, des graphes de progression, des statistiques par joueur et l'historique des parties.
 
+> **En stand-by depuis le 2026-12-26**, au profit d'une autre application. L'appli reste utilisable, mais elle n'évolue plus et ses dépendances ne sont plus mises à jour chaque semaine.
+
 > État actuel : toutes les fonctionnalités ci-dessous sont en place, sur Android et en version web (https://main.papayoo-reloaded.pages.dev, version de test). La version web fonctionne hors ligne et s'installe sur l'écran d'accueil (Android, iPhone).
 
 ## Fonctionnalités
@@ -132,5 +134,6 @@ La version release est signée seulement si ces Secrets GitHub existent : `RELEA
 - `titre-pr.yml`, à chaque pull request : vérifie le format du titre (workflow partagé du repo `Apps-505/standards`).
 - `nettoyer-branches.yml` (« Nettoyage des branches »), chaque lundi ou à la main (à blanc par défaut) : supprime les branches terminées et signale les autres (fichier commun, [README du repo standards](https://github.com/Apps-505/standards#nettoyage-des-branches)).
 - `screenshots.yml` (« Captures de référence », workflow commun `captures-reference.yml` du repo `Apps-505/standards`), à la demande : enregistre et committe les captures de référence des tests d'écran, le schéma Room et le verrou npm, et commente la PR avec les images avant et après. Un agent vérifie les images puis pousse un commit, qui lance la CI : sur le commit du robot, les checks restent en attente d'approbation.
-- Dependabot propose chaque semaine une PR pour toutes les dépendances Gradle, une pour les actions GitHub et une par dossier npm (`web/worker`, `web/smoke`). `dependabot-automerge.yml` active la fusion automatique d'une PR sans version majeure (en `0.x`, 0.5 → 0.6 compte comme majeure) : GitHub la fusionne quand la CI est verte. Une PR avec une majeure, ou rouge, reste ouverte pour le propriétaire. `dependabot-apres-fusion.yml` relance ensuite la CI et la version de test web sur `main` (ADR 0017).
+- **Dependabot est en pause** depuis le 2026-12-26 (stand-by) : plus de PR de mise à jour, sauf correctif de sécurité. Pour reprendre, supprimer les lignes `open-pull-requests-limit: 0` de `.github/dependabot.yml`.
+- Hors pause, Dependabot propose chaque semaine une PR pour toutes les dépendances Gradle, une pour les actions GitHub et une par dossier npm (`web/worker`, `web/smoke`). `dependabot-automerge.yml` active la fusion automatique d'une PR sans version majeure (en `0.x`, 0.5 → 0.6 compte comme majeure) : GitHub la fusionne quand la CI est verte. Une PR avec une majeure, ou rouge, reste ouverte pour le propriétaire. `dependabot-apres-fusion.yml` relance ensuite la CI et la version de test web sur `main` (ADR 0017).
 - Les étapes communes aux applis d'Apps-505 (préparation Java et Gradle, version, clé de test, tests sur émulateur, tri des vérifications, fusion automatique des PR de Dependabot) sont des actions partagées du repo [Apps-505/standards](https://github.com/Apps-505/standards#actions-de-ci-partagées). Une CI dépassée par un nouveau commit de la même branche est annulée.
