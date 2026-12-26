@@ -6,12 +6,13 @@ permissions:
   actions: read
 jobs:
   voir:
-    name: Mac ${{ matrix.cas }}
-    runs-on: macos-26
+    name: Mac ${{ matrix.os }}-${{ matrix.cas }}
+    runs-on: ${{ matrix.os }}
     timeout-minutes: 10
     strategy:
       fail-fast: false
       matrix:
+        os: [macos-26, macos-15, macos-15-intel]
         cas: [avec, sans]
     steps:
       - uses: actions/checkout@v7
