@@ -164,7 +164,7 @@ Voir [ADR 0005](adr/0005-interface.md).
 
 ### Pièges connus
 
-Dans les sections « Pièges » du dossier [`regles/`](https://github.com/Apps-505/standards/tree/main/regles) du repo standards, surtout [`code.md`](https://github.com/Apps-505/standards/blob/main/regles/code.md) ; un nouveau piège s'y ajoute (règles communes, § 11).
+Dans les sections « Pièges » du dossier [`regles/`](https://github.com/Apps-505/standards/tree/main/regles) du repo standards, surtout [`pieges-code.md`](https://github.com/Apps-505/standards/blob/main/regles/pieges-code.md) ; un nouveau piège s'y ajoute (règles communes, § 11).
 
 ## À venir
 
