@@ -22,6 +22,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 - Application en stand-by, au profit d'une autre : signalé dans le `README.md`, et mises à jour hebdomadaires des dépendances en pause. Aucun effet sur l'application.
 - Essais avant publication : l'ouverture de l'appli et l'ajout de joueurs sont aussi vérifiés dans Safari sur Mac, plus récent que celui de l'iPhone simulé, avec contrôle de l'image affichée. Safari n'est plus essayé avant chaque fusion (ADR 0030). Aucun effet sur l'application.
 - Agents : le hook de rappel des règles leur donne aussi les pièges connus du code (fichier commun).
+- Modèle de PR : un bug corrigé vient avec un test qui échouait avant la correction (fichier commun).
 
 ## [0.1.0] - 2026-12-25
 
