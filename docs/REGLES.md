@@ -154,6 +154,7 @@ Bouton ✎ de l'écran de la partie (pas sur une partie terminée : elle se repr
   - « Plus tard » sur le choix du fichier : la question revient à la fin de partie suivante.
   - Sur le web, après chaque rechargement de la page, le navigateur redemande une fois l'autorisation d'écrire dans ce fichier (un appui).
   - Si l'écriture échoue (fichier supprimé, autorisation retirée) : message « Sauvegarde impossible » avec un bouton pour choisir un autre fichier.
+  - Écriture qui échoue : la sauvegarde précédente n'est pas perdue. Écriture coupée par l'arrêt de l'application : terminée à la prochaine ouverture (Android).
 - **Safari et Firefox** (pas de réécriture possible) : à chaque fin de partie, fenêtre « Enregistrer une sauvegarde ? » (Enregistrer / Plus tard) ; chaque enregistrement télécharge un nouveau fichier. Case « Ne plus proposer », réactivable dans le menu ⋮.
 - Après chaque sauvegarde de fin de partie, un message bref le confirme : « Sauvegarde enregistrée ».
 - **Version web** : export (téléchargement ou fichier choisi), import (choix d'un fichier) et partage (menu de partage du téléphone, si le navigateur le permet) depuis le menu ⋮.

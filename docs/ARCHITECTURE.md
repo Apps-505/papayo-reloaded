@@ -86,7 +86,7 @@ Tout est **sans état** : on fournit les données, on obtient un résultat. La b
 | `BackupFile` | Format du fichier JSON (versionné) |
 | `BackupMapper` | Données ↔ fichier ; vérification complète à la lecture (règles du domaine) |
 | `BackupRepository` | Export, import en une transaction (fusion ou remplacement) |
-| `BackupFileStore` / `BackupFiles` | Lecture et écriture des documents choisis, copie partagée par `FileProvider` |
+| `BackupFileStore` / `BackupFiles` | Lecture et écriture des documents choisis, copie partagée par `FileProvider`. Android vide un document avant de l'écrire : `BackupFiles` garde donc d'abord la nouvelle sauvegarde dans l'appli (`PendingBackup`). Écriture refusée : la précédente est remise ; appli arrêtée au milieu : `MainActivity` termine l'écriture au démarrage suivant. |
 | `BackupReminder` | Quand afficher le rappel de sauvegarde (jamais si la sauvegarde automatique est active) |
 | `EndOfGameBackupViewModel` | Sauvegarde à chaque fin de partie (`GameRepository.finishedGames`), fenêtres associées ([ADR 0014](adr/0014-sauvegarde-fin-de-partie-et-pwa.md)) |
 | `PlatformFeatures` | Mode de sauvegarde (automatique ou proposée), installation, protection du stockage, mise à jour (une implémentation par plateforme) |
