@@ -15,6 +15,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 
 ### Corrigé
 
+- Android : une sauvegarde coupée au milieu (application arrêtée, stockage plein) ne fait plus perdre la sauvegarde précédente.
 - Fin de partie : l'écran remonte en haut pour montrer le gagnant, resté caché au-dessus du classement.
 
 ### Projet
