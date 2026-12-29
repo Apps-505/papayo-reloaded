@@ -34,5 +34,6 @@ Chaque décision structurante est notée dans un fichier numéroté : contexte, 
 | [0028](0028-essai-safari-sur-mac.md) | Essai dans Safari sur Mac | Remplacée par 0030 |
 | [0029](0029-boutons-communs.md) | Boutons communs à tous les écrans | Acceptée |
 | [0030](0030-test-safari-minimal.md) | Test Safari minimal | Acceptée |
+| [0031](0031-test-web-separe.md) | Test du site séparé de sa mise en ligne | Acceptée |
 
 Modèle d'une nouvelle fiche : [template.md](template.md).

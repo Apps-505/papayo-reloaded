@@ -26,7 +26,7 @@ Avant tout travail, lire les règles communes des projets Apps-505 : le sommaire
   - avant chaque publication : lancer sur `main` avec la case « Avant publication » (`-F inputs[safari]=true`), qui ajoute l'iPhone et Safari sur Mac, et rappeler au propriétaire l'essai sur un vrai iPhone (`README.md`) ;
   - « Safari sur Mac » annulé faute de machine : relancer une fois, puis continuer et le signaler au propriétaire. Essai en échec : corriger d'abord ;
   - avertissement « panne du simulateur, partie rejouée » : lire l'échec du premier essai avant de publier, et le signaler au propriétaire.
-- Checks exigés sur `main` : `build`, `instrumented` (Android CI), `deploy` (Web), `PR / Titre de la PR`.
+- Checks exigés sur `main` : `build`, `instrumented` (Android CI), `web` (Web, [ADR 0031](docs/adr/0031-test-web-separe.md)), `PR / Titre de la PR`.
 
 ### Données
 
