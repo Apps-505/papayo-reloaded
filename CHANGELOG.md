@@ -25,6 +25,7 @@ Toutes les évolutions notables du projet. Format : [Keep a Changelog](https://k
 - Modèle de PR : un bug corrigé vient avec un test qui échouait avant la correction (fichier commun).
 - Agents : le hook de rappel leur donne aussi la stratégie de test commune (`regles/tests.md`) (fichiers communs).
 - Site testé dans Chrome et mis en ligne par deux jobs séparés : une panne de Cloudflare ne bloque plus les fusions.
+- Tests : 90 % des branches des règles couvertes au minimum, en plus des lignes.
 
 ## [0.1.0] - 2026-12-25
 

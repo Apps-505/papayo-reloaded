@@ -81,7 +81,7 @@ Les règles de travail des agents (dont : lever les ambiguïtés avant d'implém
 | Tests d'écran (Roborazzi) | `app/src/test/.../screenshots` | Accueil, nouvelle partie, partie (en cours, graphe sélectionné, terminée), début de manche, saisie (rapide, incomplète, détaillée) ; références dans `app/src/test/snapshots/` |
 | Instrumentés | `app/src/androidTest` | Dépôts sur une vraie base Room : joueurs, création de partie (donneur, variantes mémorisées), saisie du début de manche, manches et paris, fin à la cible, correction, fin anticipée, reprise, duplication, thème ; migrations du schéma, de la version 1 à la version 6 |
 
-La couverture du module `domain` doit rester d'au moins 90 % (vérifiée par la CI). Les tests instrumentés tournent sur un émulateur Android 12 dans la CI.
+La couverture du module `domain` doit rester d'au moins 90 % des lignes et 90 % des branches (vérifiée par la CI). Les tests instrumentés tournent sur un émulateur Android 12 dans la CI.
 
 Après une modification volontaire de l'interface, mettre à jour les références avec le workflow « Captures de référence » (onglet Actions) sur la branche de la PR, puis vérifier chaque image dans le commentaire qu'il ajoute à la PR. Un commit d'agent (vide au besoin) lance ensuite la CI et débloque la PR.
 

@@ -15,7 +15,7 @@ Avant tout travail, lire les règles communes des projets Apps-505 : le sommaire
 
 - Règles du jeu : [docs/REGLES.md](docs/REGLES.md), qui fait foi (règles communes, § 11).
 - Les règles du jeu restent dans le module `domain` (Kotlin pur, fonctions pures, testées) ; les écrans n'en contiennent pas.
-- Couverture Kover de `domain` : au moins 90 % (la CI échoue en dessous).
+- Couverture Kover de `domain` : au moins 90 % des lignes et 90 % des branches (la CI échoue en dessous).
 
 ### Android et web
 
