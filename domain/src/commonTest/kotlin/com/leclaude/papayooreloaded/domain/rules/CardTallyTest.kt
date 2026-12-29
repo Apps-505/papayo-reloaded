@@ -54,9 +54,18 @@ class CardTallyTest {
     }
 
     @Test
+    fun a_payoo_counted_twice_makes_the_tally_incomplete() {
+        val twice = complete.copy(payoos = complete.payoos + (JULIE to setOf(1)))
+        assertEquals(emptySet(), twice.unassignedPayoos)
+        assertFalse(twice.isComplete)
+    }
+
+    @Test
     fun payoo_values_are_checked() {
-        assertFailsWith<IllegalArgumentException> {
-            CardTally(payoos = mapOf(CAMILLE to setOf(21)), papayooHolder = null)
+        listOf(0, 21).forEach { payoo ->
+            assertFailsWith<IllegalArgumentException> {
+                CardTally(payoos = mapOf(CAMILLE to setOf(payoo)), papayooHolder = null)
+            }
         }
     }
 }

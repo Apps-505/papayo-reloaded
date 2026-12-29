@@ -208,4 +208,28 @@ class GameEditingTest {
         assertFailsWith<IllegalArgumentException> { GameEngine.progress(setup, game.records, 350, listOf(change)) }
         assertFailsWith<IllegalArgumentException> { SetupChange(beforeRound = 0, setup = setup) }
     }
+
+    /** Vérifie que le refus vient bien de la vérification dont le message contient [reason]. */
+    private fun assertRefused(reason: String, block: () -> Unit) {
+        val message = assertFailsWith<IllegalArgumentException> { block() }.message.orEmpty()
+        assertTrue(reason in message, message)
+    }
+
+    @Test
+    fun inconsistent_changes_are_refused() {
+        fun replay(vararg changes: SetupChange) = GameEngine.progress(setup, game.records, 350, changes.toList())
+        assertRefused("même manche") { replay(SetupChange(2, setup), SetupChange(2, setup)) }
+        assertRefused("Score d'arrivée") { replay(SetupChange(2, setup, arrivals = mapOf(PlayerId(6) to 10))) }
+        assertRefused("Score d'arrivée") { replay(SetupChange(2, setup.copy(players = FIVE_PLAYERS + PlayerId(6)))) }
+        assertRefused("Cible avant et après") { SetupChange(2, setup, previousTarget = 300) }
+        assertRefused("Cible avant et après") { SetupChange(2, setup, target = 350) }
+    }
+
+    @Test
+    fun a_change_is_found_by_the_round_it_precedes() {
+        val change = SetupChange(beforeRound = 2, setup = setup)
+        val progress = GameEngine.progress(setup, game.records, 350, listOf(change))
+        assertEquals(change, progress.changeBefore(2))
+        assertNull(progress.changeBefore(1))
+    }
 }
